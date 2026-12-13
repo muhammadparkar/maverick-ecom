@@ -1,0 +1,1490 @@
+{
+ "url": "http://localhost:4010",
+ "at": "2026-12-13T09:33:35.179Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.18,
+    0.99,
+    0.98,
+    0.99,
+    1,
+    0.78,
+    0.69,
+    0.86,
+    0.56
+   ],
+   "motion": {
+    "elements": 39,
+    "css": 8,
+    "transitions": 31,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 8024,
+     "screens": 8.9,
+     "words": 883,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2Fimg%2Fflowers.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fcoorg-cherries.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fpicking.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fdrying.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fsacks.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Froaster.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Festate.jpg&w=750&q=75",
+      "image?url=%2Fimg%2Fcherry.jpg&w=256&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "High-grown coffee",
+     "words": 2,
+     "chars": 17,
+     "lines": 1,
+     "size": 131.2,
+     "vw": 9.1,
+     "font": "Erode",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.96,
+     "top": 125,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "High-grown coffee",
+     "words": 2,
+     "lines": 1,
+     "size": 131.2,
+     "font": "Erode"
+    },
+    "headings": [
+     {
+      "text": "High-grown coffee",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 131.2,
+      "vw": 9.1,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 125,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Pick a height",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 1073,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "This week’s offer sheet",
+      "words": 4,
+      "chars": 23,
+      "lines": 2,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 1145,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How a lot reaches you",
+      "words": 5,
+      "chars": 21,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 3064,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The standing order",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 5362,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹1,080",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 5436,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Before you order",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 6068,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Erode",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      14,
+      19,
+      26,
+      64,
+      131
+     ],
+     "sizeCount": 5,
+     "notLoaded": [],
+     "body": {
+      "font": "Erode",
+      "size": 19,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.4
+     },
+     "measureChars": 116,
+     "max": {
+      "size": 131.2,
+      "vw": 9.1,
+      "font": "Erode",
+      "text": "High-grown coffee"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.1,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#26251e",
+     "bodyBgHsl": {
+      "h": 53,
+      "s": 0.12,
+      "l": 0.13
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#26251e",
+       "top": 0,
+       "hsl": {
+        "h": 53,
+        "s": 0.12,
+        "l": 0.13
+       }
+      },
+      {
+       "color": "#d3d2ce",
+       "top": 900,
+       "hsl": {
+        "h": 48,
+        "s": 0.05,
+        "l": 0.82
+       }
+      },
+      {
+       "color": "#f2f1ed",
+       "top": 1073,
+       "hsl": {
+        "h": 48,
+        "s": 0.16,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#dfdedb",
+       "top": 2891,
+       "hsl": {
+        "h": 45,
+        "s": 0.06,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#5f5d55",
+       "top": 3992,
+       "hsl": {
+        "h": 48,
+        "s": 0.06,
+        "l": 0.35
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#26251e",
+       "share": 0.51
+      },
+      {
+       "color": "#5f5d55",
+       "share": 0.31
+      },
+      {
+       "color": "#a9a79e",
+       "share": 0.12
+      },
+      {
+       "color": "#dfdedb",
+       "share": 0.04
+      },
+      {
+       "color": "#f2f1ed",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#26251e",
+      "hsl": {
+       "h": 53,
+       "s": 0.12,
+       "l": 0.13
+      },
+      "fg": "#f2f1ed"
+     },
+     "lowContrast": [
+      {
+       "text": "12 of 12 lots on the sheet",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#5f5d55",
+       "bg": "#d3d2ce"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 16,
+     "inHero": 2,
+     "radius": 0,
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Offer sheet",
+      "Shop this week’s lots"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 9,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 900,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "erode"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    0.14,
+    1,
+    0.98,
+    0.98,
+    1,
+    0.93,
+    0.83,
+    1,
+    0.77,
+    0.28
+   ],
+   "motion": {
+    "elements": 39,
+    "css": 8,
+    "transitions": 31,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 9737,
+     "screens": 9.5,
+     "words": 881,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 6,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2Fimg%2Fflowers.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fcoorg-cherries.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fpicking.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Festate.jpg&w=384&q=75",
+      "image?url=%2Fimg%2Fcherry.jpg&w=128&q=75",
+      "image?url=%2Fmaverick-logo.png&w=1080&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "High-grown coffee",
+     "words": 2,
+     "chars": 17,
+     "lines": 1,
+     "size": 80,
+     "vw": 10.4,
+     "font": "Erode",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.96,
+     "top": 136,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "High-grown coffee",
+     "words": 2,
+     "lines": 1,
+     "size": 80,
+     "font": "Erode"
+    },
+    "headings": [
+     {
+      "text": "High-grown coffee",
+      "words": 2,
+      "chars": 17,
+      "lines": 1,
+      "size": 80,
+      "vw": 10.4,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 136,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Pick a height",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 1120,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "This week’s offer sheet",
+      "words": 4,
+      "chars": 23,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1938,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How a lot reaches you",
+      "words": 5,
+      "chars": 21,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.51,
+      "top": 4167,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The standing order",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 6204,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹1,080",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 122.9,
+      "vw": 16,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.38,
+      "top": 6482,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Before you order",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 7869,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Erode",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      13,
+      18,
+      23,
+      24,
+      30,
+      45,
+      69,
+      80,
+      123
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Erode",
+      "size": 17.9,
+      "leading": 1.4,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.4
+     },
+     "measureChars": 110,
+     "max": {
+      "size": 122.9,
+      "vw": 16,
+      "font": "Erode",
+      "text": "₹1,080"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.1,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "Skip or stop from any email",
+      "above": "₹1,080",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 17.9,
+      "top": 6406
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#26251e",
+     "bodyBgHsl": {
+      "h": 53,
+      "s": 0.12,
+      "l": 0.13
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#26251e",
+       "top": 0,
+       "hsl": {
+        "h": 53,
+        "s": 0.12,
+        "l": 0.13
+       }
+      },
+      {
+       "color": "#d3d2ce",
+       "top": 1024,
+       "hsl": {
+        "h": 48,
+        "s": 0.05,
+        "l": 0.82
+       }
+      },
+      {
+       "color": "#f2f1ed",
+       "top": 1882,
+       "hsl": {
+        "h": 48,
+        "s": 0.16,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#dfdedb",
+       "top": 4071,
+       "hsl": {
+        "h": 45,
+        "s": 0.06,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#5f5d55",
+       "top": 5192,
+       "hsl": {
+        "h": 48,
+        "s": 0.06,
+        "l": 0.35
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#26251e",
+       "share": 0.51
+      },
+      {
+       "color": "#5f5d55",
+       "share": 0.31
+      },
+      {
+       "color": "#a9a79e",
+       "share": 0.12
+      },
+      {
+       "color": "#dfdedb",
+       "share": 0.04
+      },
+      {
+       "color": "#f2f1ed",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#26251e",
+      "hsl": {
+       "h": 53,
+       "s": 0.12,
+       "l": 0.13
+      },
+      "fg": "#f2f1ed"
+     },
+     "lowContrast": [
+      {
+       "text": "12 of 12 lots on the sheet",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 13.4,
+       "fg": "#5f5d55",
+       "bg": "#d3d2ce"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 1,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Offer sheet"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 9,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 1024,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "erode"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.27,
+    1,
+    0.97,
+    0.97,
+    1,
+    0.99,
+    0.86,
+    0.83,
+    1,
+    0.57,
+    0.38
+   ],
+   "motion": {
+    "elements": 39,
+    "css": 8,
+    "transitions": 31,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 8789,
+     "screens": 10.4,
+     "words": 881,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 7,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2Fimg%2Fflowers.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fcoorg-cherries.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fpicking.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fdrying.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Festate.jpg&w=640&q=75",
+      "image?url=%2Fimg%2Fcherry.jpg&w=256&q=75",
+      "image?url=%2Fmaverick-logo.png&w=1080&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "High-grown coffee",
+     "words": 2,
+     "chars": 17,
+     "lines": 2,
+     "size": 58.5,
+     "vw": 15,
+     "font": "Erode",
+     "weight": 500,
+     "tracking": -0.025,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 136,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "High-grown coffee",
+     "words": 2,
+     "lines": 2,
+     "size": 58.5,
+     "font": "Erode"
+    },
+    "headings": [
+     {
+      "text": "High-grown coffee",
+      "words": 2,
+      "chars": 17,
+      "lines": 2,
+      "size": 58.5,
+      "vw": 15,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 136,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Pick a height",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 940,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "This week’s offer sheet",
+      "words": 4,
+      "chars": 23,
+      "lines": 1,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.85,
+      "top": 1727,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How a lot reaches you",
+      "words": 5,
+      "chars": 21,
+      "lines": 1,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.73,
+      "top": 3975,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The standing order",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 35.1,
+      "vw": 9,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 5811,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹1,080",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 62.4,
+      "vw": 16,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.38,
+      "top": 6082,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Before you order",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Erode",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6966,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "orders@mavericktrading.in",
+      "words": 1,
+      "chars": 25,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Erode",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 8076,
+      "tag": "li",
+      "kind": "statement"
+     },
+     {
+      "text": "+91 80 0000 0000",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Erode",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 8118,
+      "tag": "li",
+      "kind": "statement"
+     },
+     {
+      "text": "Indiranagar, Bengaluru",
+      "words": 2,
+      "chars": 22,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Erode",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 8160,
+      "tag": "li",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 10,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Erode",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      13,
+      17,
+      20,
+      24,
+      30,
+      33,
+      35,
+      59,
+      62
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Erode",
+      "size": 17,
+      "leading": 1.4,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.4
+     },
+     "measureChars": 55,
+     "max": {
+      "size": 62.4,
+      "vw": 16,
+      "font": "Erode",
+      "text": "₹1,080"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.1,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#26251e",
+     "bodyBgHsl": {
+      "h": 53,
+      "s": 0.12,
+      "l": 0.13
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#26251e",
+       "top": 0,
+       "hsl": {
+        "h": 53,
+        "s": 0.12,
+        "l": 0.13
+       }
+      },
+      {
+       "color": "#d3d2ce",
+       "top": 844,
+       "hsl": {
+        "h": 48,
+        "s": 0.05,
+        "l": 0.82
+       }
+      },
+      {
+       "color": "#f2f1ed",
+       "top": 1671,
+       "hsl": {
+        "h": 48,
+        "s": 0.16,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#dfdedb",
+       "top": 3879,
+       "hsl": {
+        "h": 45,
+        "s": 0.06,
+        "l": 0.87
+       }
+      },
+      {
+       "color": "#5f5d55",
+       "top": 4696,
+       "hsl": {
+        "h": 48,
+        "s": 0.06,
+        "l": 0.35
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#26251e",
+       "share": 0.51
+      },
+      {
+       "color": "#5f5d55",
+       "share": 0.31
+      },
+      {
+       "color": "#a9a79e",
+       "share": 0.12
+      },
+      {
+       "color": "#dfdedb",
+       "share": 0.04
+      },
+      {
+       "color": "#f2f1ed",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#26251e",
+      "hsl": {
+       "h": 53,
+       "s": 0.12,
+       "l": 0.13
+      },
+      "fg": "#f2f1ed"
+     },
+     "lowContrast": [
+      {
+       "text": "12 of 12 lots on the sheet",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 13,
+       "fg": "#5f5d55",
+       "bg": "#d3d2ce"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 1,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Offer sheet"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 7,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 844,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "erode"
+    ]
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #f2f1ed, text #f2f1ed).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"12 of 12 lots on the sheet\" 4.4:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "1 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "measure",
+   "width": 1440,
+   "message": "Longest paragraph runs about 116 characters per line.",
+   "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch).",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 768,
+   "message": "1 eyebrow/kicker label(s) above headings: \"Skip or stop from any email\" above \"₹1,080\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/desktop-fold.jpg",
+   "pages": [
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/desktop-page-01.jpg",
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/desktop-page-02.jpg",
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/desktop-page-03.jpg"
+   ]
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/tablet-fold.jpg",
+   "pages": [
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/tablet-page-01.jpg",
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/tablet-page-02.jpg"
+   ]
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/mobile-fold.jpg",
+   "pages": [
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/mobile-page-01.jpg",
+    "/Users/talisman/Desktop/QT/maverick-ecom/.taste-skill/inspect/mobile-page-02.jpg"
+   ]
+  }
+ ]
+}

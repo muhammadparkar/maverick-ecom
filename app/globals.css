@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Roastery palette: espresso, roast brown, crema, copper */
+  --color-espresso: #1a110b;
+  --color-roast: #2a1b12;
+  --color-cream: #f4ece0;
+  --color-paper: #f4ece0;
+  --color-surface: #e8dccb;
+  --color-ink: #1f140d;
+  --color-muted: #6a5646;
+  --color-copper: #c9844c;
+  --color-copper-light: #dc9c66;
+  --color-copper-dark: #9a5a26;
+  --color-chrome: #c8ccd0;
+  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Tailwind's default transition: faster start, stronger curve */
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Radius scale. Nested shapes: outer radius = inner radius + padding between them. */
+  --radius-tag: 6px;
+  --radius-ctl: 10px;
+  --radius-media: 16px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Slightly zoomed-out scale: every rem (type + spacing) shrinks together */
+  font-size: 93.75%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Condensed caps, echoing the MAVERICK wordmark */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+}
+
+/* Small labels: sentence case, readable */
+.label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+/* Buttons echo the wordmark: condensed caps, no tracking */
+.btn {
+  border-radius: var(--radius-ctl);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.drawer[data-open="false"] {
+  pointer-events: none;
+}
+
+/* Scroll-driven reveal — pure CSS, no JS */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Press feedback for everything pressable. :where() keeps specificity at zero so utilities still win. */
+:where(button, .btn, [role="tab"], [role="radio"], summary, label:has(> input[type="radio"])) {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease;
+}
+:where(button, .btn, [role="tab"], [role="radio"], label:has(> input[type="radio"])):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+/* Cart count pop when an item is added */
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.bump { animation: bump 280ms var(--ease-out); }
+
+/* Reduced motion: drop movement, keep short fades */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, background-color, color !important;
+  }
+  .reveal { animation: none !important; }
+}
+
+/* Slow drift on the hero photograph */
+@keyframes drift {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+.drift { animation: drift 14s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Faint roasted-bean pattern for dark coffee surfaces */
+@utility beans {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23c9844c' stroke-opacity='.09' stroke-width='1.4'><g transform='translate(30 30) rotate(35)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g><g transform='translate(90 85) rotate(-25)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g></g></svg>");
+}
+
+/* Same bean pattern in ink, for light latte surfaces */
+@utility beans-light {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%231f140d' stroke-opacity='.05' stroke-width='1.4'><g transform='translate(30 30) rotate(35)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g><g transform='translate(90 85) rotate(-25)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g></g></svg>");
+}
+
+/* Partner ticker */
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker { animation: ticker 40s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+
+/* Keep the footer clear of the phone buy bar on product pages */
+@media (max-width: 1023px) {
+  body:has([data-buybar]) footer { padding-bottom: 5.5rem; }
+}
+
+/* Hero product settles into place once on load */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise { animation: hero-rise 900ms var(--ease-out) both; }
+
+/* Hero wordmark dissolves toward its base so the product reads in front of it. taste-skill-ignore */
+.hero-word {
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
+  mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
+}
+/* Soft espresso-coloured halo hugging the product's silhouette */
+.hero-halo {
+  filter: drop-shadow(0 -18px 36px rgb(26 17 11 / 0.95)) drop-shadow(0 0 60px rgb(26 17 11 / 0.8));
+}
+
+/* Landing reveal, once per load: wordmark wipes up -> machine rises in -> details either side.
+   Transform/opacity/clip-path only; reduced-motion collapses every step to its end state. */
+@keyframes intro-word {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(14%); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+.intro-word { animation: intro-word 1100ms cubic-bezier(0.77, 0, 0.175, 1) 120ms both; }
+
+@keyframes intro-product {
+  from { opacity: 0; transform: translateY(48px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.intro-product { animation: intro-product 1000ms var(--ease-out) 520ms both; }
+
+@keyframes intro-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.intro-up { animation: intro-up 700ms var(--ease-out) both; }
+
+/* The header settles in first so the page never feels empty */
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+header.sticky { animation: intro-fade 500ms ease both; }
