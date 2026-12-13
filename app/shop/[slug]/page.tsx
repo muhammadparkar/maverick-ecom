@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
       <section className="mx-auto grid max-w-[1600px] gap-6 px-5 pb-24 pt-4 sm:gap-10 sm:pt-6 md:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16">
         <div className="relative aspect-square overflow-hidden rounded-[var(--radius-media)] bg-roast sm:aspect-[4/5] lg:col-span-7 lg:self-start">
-          <Image src={p.image} alt={p.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+          <Image src={p.image} alt={p.imageAlt} fill preload fetchPriority="high" sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
           {p.tag && <span className="absolute left-[10px] top-[10px] rounded-[var(--radius-tag)] bg-copper px-3 py-1.5 font-semibold text-ink">{p.tag}</span>}
         </div>
 

@@ -157,10 +157,7 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
   mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
 }
-/* Soft espresso-coloured halo hugging the product's silhouette */
-.hero-halo {
-  filter: drop-shadow(0 -18px 36px rgb(26 17 11 / 0.95)) drop-shadow(0 0 60px rgb(26 17 11 / 0.8));
-}
+
 
 /* Landing reveal, once per load: wordmark wipes up -> machine rises in -> details either side.
    Transform/opacity/clip-path only; reduced-motion collapses every step to its end state. */

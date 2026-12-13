@@ -60,7 +60,7 @@ export default function Home() {
     <>
       {/* HERO — giant wordmark, the machine breaking into it, product details either side */}
       <section id="top" className="relative isolate overflow-hidden bg-espresso text-cream">
-        <div className="pointer-events-none absolute left-1/2 top-[62%] -z-10 aspect-square w-[min(100vw,900px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3d2617] opacity-70 blur-[110px]" aria-hidden />
+        <div className="pointer-events-none absolute left-1/2 top-[62%] -z-10 aspect-square w-[min(120vw,1100px)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(61_38_23/0.75),transparent)]" aria-hidden />
         <div className="mx-auto flex max-w-[1600px] flex-col justify-center px-5 pb-8 pt-6 md:px-10 lg:h-[calc(100svh-4.5rem)] lg:min-h-[560px] lg:px-16 lg:pb-9 lg:pt-2">
           {/* wordmark sized to the container width */}
           <div className="@container">
@@ -73,16 +73,19 @@ export default function Home() {
           <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-10">
             {/* centre: the range, breaking into the wordmark */}
             <div className="relative z-10 -mt-[5%] lg:order-2 lg:-mx-[13%] lg:-mt-[13svh] lg:self-start min-[1700px]:!mx-0">
+              {/* cheap halo: an espresso pool behind the machine so the letters melt into it (no filter cost on Safari) */}
+              <div className="pointer-events-none absolute inset-x-[2%] -top-[10%] z-[5] h-[55%] bg-[radial-gradient(closest-side,rgb(26_17_11/0.95),rgb(26_17_11/0.6)_60%,transparent)]" aria-hidden />
               <Image
-                src="/img/hero-product.png"
+                src="/img/hero-product.webp"
                 alt="Maverick three-group espresso machine in steel and copper, with bags of coffee, beans and tins of Turkish spice"
                 width={1547}
                 height={1180}
-                priority
-                sizes="(min-width:1024px) 50vw, 100vw"
-                className="intro-product hero-halo relative z-10 mx-auto h-auto w-auto max-w-full lg:max-h-[66svh] min-[1700px]:!max-h-[60svh]"
+                preload
+                fetchPriority="high"
+                sizes="(min-width:1024px) 60vw, 100vw"
+                className="intro-product relative z-10 mx-auto h-auto w-auto max-w-full lg:max-h-[66svh] min-[1700px]:!max-h-[60svh]"
               />
-              <div className="absolute inset-x-[10%] bottom-[1%] h-[7%] rounded-[50%] bg-black/70 blur-2xl" aria-hidden />
+              <div className="absolute inset-x-[6%] bottom-[-2%] h-[12%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.65),transparent)]" aria-hidden />
             </div>
 
             {/* left: featured machine */}

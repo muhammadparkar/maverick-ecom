@@ -343,7 +343,7 @@ export function BuyBox({ p }: { p: Product }) {
         </button>
       </div>
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 bg-paper/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-30 bg-paper px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] lg:hidden ${
           showBar ? "translate-y-0 transition-transform duration-[240ms] ease-[var(--ease-out)]" : "pointer-events-none translate-y-full transition-transform duration-[160ms]"
         }`}
         aria-hidden={!showBar}

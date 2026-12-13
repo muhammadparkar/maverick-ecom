@@ -9,7 +9,7 @@ export function Header() {
       <header className="sticky top-0 z-40 bg-espresso text-cream">
         <nav className="mx-auto flex h-[4.5rem] max-w-[1600px] items-center gap-10 px-5 md:px-10 lg:px-16" aria-label="Main">
           <Link href="/" aria-label="Maverick Trading home" className="shrink-0">
-            <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} priority className="h-11 w-auto" />
+            <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} sizes="146px" loading="eager" className="h-11 w-auto" />
           </Link>
           <ul className="hidden items-center gap-8 text-[15px] text-cream/85 lg:flex">
             <li><Link href="/shop?cat=coffee" className="transition hover:text-white">Coffee</Link></li>
@@ -55,7 +55,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 lg:px-16">
         <div className="grid gap-14 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} className="h-auto w-full max-w-[320px]" />
+            <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} sizes="320px" className="h-auto w-full max-w-[320px]" />
             <p className="mt-6 max-w-sm text-cream/85">Maverick Engineered. Coffee, machines and Turkish spice for the trade since 1998.</p>
             <p className="mt-4 text-cream/85">{COMPANY.address}</p>
           </div>
