@@ -145,7 +145,7 @@ export default function Home() {
 
       {/* TRUST STRIP: bridges the brand hero and the storefront */}
       <section className="bg-roast text-cream" aria-label="Why trade with Maverick">
-        <ul className="mx-auto grid max-w-[1600px] grid-cols-2 gap-px bg-cream/10 lg:grid-cols-5">
+        <ul data-stagger className="mx-auto grid max-w-[1600px] grid-cols-2 gap-px bg-cream/10 lg:grid-cols-5">
           {TRUST.map(([v, l]) => (
             <li key={l} className="bg-roast px-5 py-5 last:col-span-2 md:px-8 lg:py-6 lg:last:col-span-1">
               <p className="text-lg font-semibold tabular-nums">{v}</p>
@@ -158,7 +158,7 @@ export default function Home() {
       {/* CATEGORY GALLERY: tall image tiles, name and arrow on the photo */}
       <section className="py-16 lg:py-20" aria-labelledby="cat-title">
         <h2 id="cat-title" className="sr-only">Shop by category</h2>
-        <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-2 [scrollbar-width:none] lg:grid lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+        <div data-stagger className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-2 [scrollbar-width:none] lg:grid lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           {SUB_LIST.map((s) => {
             const n = products.filter((p) => p.sub === s).length;
             return (
@@ -194,7 +194,7 @@ export default function Home() {
       <section id="trade" className={`${WRAP} scroll-mt-20 py-20 lg:py-28`}>
         <span id="quote" className="block scroll-mt-20" aria-hidden />
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div data-stagger className="lg:col-span-5">
             <h2 className={H2}>Open a trade account</h2>
             <p className="mt-3 max-w-[46ch] text-muted">
               For cafés, roasters, restaurants and retailers. One account for coffee, machines and spice.
@@ -210,7 +210,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-7">
+          <div data-reveal className="lg:col-span-7">
             <TradeForm />
           </div>
         </div>
@@ -219,10 +219,10 @@ export default function Home() {
       {/* MACHINES AND SERVICE */}
       <section id="machines" className="scroll-mt-20 bg-paper">
         <div className={`${WRAP} grid gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28`}>
-          <div className="lg:col-span-4">
+          <div data-stagger className="lg:col-span-4">
             <h2 className={H2}>Machines, installed and serviced</h2>
             <p className="mt-3 text-muted">Built and calibrated in London, installed by our own engineers.</p>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+            <ul data-stagger className="mt-8 divide-y divide-line border-y border-line">
               {SERVICE_LEVELS.map(([fig, t, d]) => (
                 <li key={t} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 py-4">
                   <span className="display text-[1.6rem] leading-none text-copper-dark">{fig}</span>
@@ -237,7 +237,7 @@ export default function Home() {
               Book a site survey · {COMPANY.phone}
             </a>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:col-span-8">
+          <div data-stagger className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:col-span-8">
             {MACHINES.map((s) => (
               <GalleryCard key={s} p={getProduct(s)!} />
             ))}
@@ -248,13 +248,13 @@ export default function Home() {
       {/* HOW WE WORK */}
       <section id="process" className={`${WRAP} scroll-mt-20 py-20 lg:py-28`}>
         <span id="story" className="block scroll-mt-20" aria-hidden />
-        <div className="max-w-[60ch]">
+        <div data-stagger className="max-w-[60ch]">
           <h2 className={H2}>From source to your counter</h2>
           <p className="mt-3 text-muted">
             Maverick Trading started in 1998 as a single roaster on Anatolia Wharf in East London. We still roast there.
           </p>
         </div>
-        <ol className="relative mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+        <ol data-stagger className="relative mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
           {PROCESS.map(([img, alt, t, d], i) => (
             <li key={t} className="relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-surface">
@@ -262,7 +262,7 @@ export default function Home() {
               </div>
               <div className="mt-5 flex items-center gap-3">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-semibold tabular-nums text-white">{i + 1}</span>
-                <span className="h-px flex-1 bg-line" aria-hidden />
+                <span className="draw-x h-px flex-1 bg-line" aria-hidden />
                 {i < PROCESS.length - 1 && <span className="text-muted" aria-hidden>→</span>}
               </div>
               <h3 className="mt-4 text-lg font-semibold">{t}</h3>
@@ -275,15 +275,15 @@ export default function Home() {
       {/* CUSTOMERS */}
       <section className="bg-paper">
         <div className={`${WRAP} py-20 lg:py-28`}>
-          <h2 className={H2}>Trusted by cafés, roasters and retailers</h2>
-          <ul className="mt-8 grid grid-cols-2 border-l border-t border-line sm:grid-cols-4">
+          <h2 data-reveal className={H2}>Trusted by cafés, roasters and retailers</h2>
+          <ul data-stagger className="mt-8 grid grid-cols-2 border-l border-t border-line sm:grid-cols-4">
             {PARTNERS.map((n) => (
               <li key={n} className="display flex h-20 items-center justify-center border-b border-r border-line px-3 text-center text-[1.15rem] leading-tight text-muted lg:h-24 lg:text-[1.35rem]">
                 {n}
               </li>
             ))}
           </ul>
-          <div className="mt-14 grid gap-10 lg:grid-cols-3 lg:gap-12">
+          <div data-stagger className="mt-14 grid gap-10 lg:grid-cols-3 lg:gap-12">
             {REVIEWS.map((r) => (
               <figure key={r.name} className="flex flex-col">
                 <span className="display text-5xl leading-none text-copper" aria-hidden>&ldquo;</span>
@@ -306,7 +306,7 @@ export default function Home() {
       {/* FAQ */}
       <section className={`${WRAP} py-20 lg:py-28`}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
+          <div data-stagger className="lg:col-span-4">
             <h2 className={H2}>Trade questions</h2>
             <p className="mt-3 text-muted">
               Anything else? Call the trade desk on{" "}
@@ -315,7 +315,7 @@ export default function Home() {
               </a>
             </p>
           </div>
-          <div className="lg:col-span-8">
+          <div data-reveal className="lg:col-span-8">
             {FAQ.map(([q, a], i) => (
               <details key={q} open={i === 0} className="group border-b border-line py-5 first:pt-0">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-medium">

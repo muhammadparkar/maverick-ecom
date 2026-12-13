@@ -121,7 +121,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
       {related.length > 0 && (
         <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 lg:px-16">
           <h2 className="text-[clamp(1.4rem,2vw,1.8rem)] font-semibold tracking-tight">Related products</h2>
-          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+          <div data-stagger className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
             {related.map((r) => (
               <GalleryCard key={r.slug} p={r} />
             ))}

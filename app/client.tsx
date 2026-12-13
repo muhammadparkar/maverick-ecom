@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -127,8 +129,8 @@ export function DeliveryProgress({ subtotal }: { subtotal: number }) {
           <>Free next-working-day delivery on this order.</>
         )}
       </p>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
-        <div className="h-full origin-left bg-ink transition-transform duration-300" style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_DELIVERY)})` }} />
+      <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-line">
+        <div className="h-full origin-left rounded-full bg-copper transition-transform duration-500 ease-[var(--ease-out)]" style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_DELIVERY)})` }} />
       </div>
     </div>
   );
@@ -137,13 +139,13 @@ export function DeliveryProgress({ subtotal }: { subtotal: number }) {
 export function LineItems({ compact = false }: { compact?: boolean }) {
   const { lines, setQty } = useCart();
   return (
-    <ul className="space-y-2">
+    <ul className="divide-y divide-line">
       {lines.map((l, i) => {
         const p = getProduct(l.slug)!;
         const v = variantsFor(p).find((x) => x.id === l.variant);
         return (
-          <li key={`${l.slug}-${l.variant}-${l.grind}`} className="flex gap-4 rounded-[calc(var(--radius-ctl)+0.75rem)] bg-surface p-3">
-            <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-[var(--radius-ctl)] bg-ink">
+          <li key={`${l.slug}-${l.variant}-${l.grind}`} className="flex gap-4 py-5 first:pt-0">
+            <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-[var(--radius-ctl)] bg-surface">
               <Image src={p.image} alt="" fill sizes="64px" className="object-cover" />
             </div>
             <div className="min-w-0 flex-1">
@@ -151,16 +153,16 @@ export function LineItems({ compact = false }: { compact?: boolean }) {
                 <Link href={`/shop/${p.slug}`} className="font-semibold hover:underline">
                   {p.name}
                 </Link>
-                <span className="tabular-nums">{gbp(lineUnit(l) * l.qty)}</span>
+                <span className="font-semibold tabular-nums">{gbp(lineUnit(l) * l.qty)}</span>
               </div>
               <p className="text-[15px] text-muted">
                 {v?.label}
                 {l.grind ? ` · ${l.grind}` : ""}
               </p>
               {!compact ? (
-                <div className="mt-2 flex items-center gap-3">
-                  <Stepper value={l.qty} onChange={(q) => setQty(i, q)} />
-                  <button onClick={() => setQty(i, 0)} className="text-[15px] text-muted underline underline-offset-2 hover:text-ink">
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <Stepper small value={l.qty} onChange={(q) => setQty(i, q)} />
+                  <button onClick={() => setQty(i, 0)} className="text-[14px] text-muted transition-colors hover:text-ink">
                     Remove
                   </button>
                 </div>
@@ -201,13 +203,13 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="bg-surface px-6 py-4">
+            <div className="mx-6 border-b border-line pb-5">
               <DeliveryProgress subtotal={subtotal} />
             </div>
-            <div className="flex-1 overflow-y-auto px-6 py-4">
+            <div className="flex-1 overflow-y-auto px-6 py-5">
               <LineItems />
             </div>
-            <div className="bg-surface px-6 py-5">
+            <div className="mx-6 border-t border-line py-5">
               <div className="flex justify-between text-lg font-semibold">
                 <span>Subtotal</span>
                 <span className="tabular-nums">{gbp(subtotal)}</span>
@@ -388,7 +390,12 @@ export function BuyBox({ p }: { p: Product }) {
         <ol className="grid grid-cols-3 gap-2">
           {tiers.map((t, i) => (
             <li key={t.label} className={i === tierIdx ? "text-ink" : "text-muted"} aria-current={i === tierIdx ? "true" : undefined}>
-              <span className={`block h-1.5 rounded-full ${i <= tierIdx ? "bg-copper" : "bg-line"}`} />
+              <span className="block h-1.5 overflow-hidden rounded-full bg-line">
+                <span
+                  className={`block h-full origin-left rounded-full bg-copper transition-transform duration-500 ease-[var(--ease-out)] ${i <= tierIdx ? "scale-x-100" : "scale-x-0"}`}
+                  style={{ transitionDelay: i <= tierIdx ? `${i * 90}ms` : "0ms" }}
+                />
+              </span>
               <span className="mt-2 block text-[13px]">{t.label}</span>
               <span className="block font-semibold tabular-nums">
                 {gbp(Math.round(p.price! * (1 - t.off) * 100) / 100)}
@@ -404,7 +411,7 @@ export function BuyBox({ p }: { p: Product }) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-[14px] text-muted">Total ex. VAT</p>
-            <p className="text-[2rem] font-semibold leading-tight tabular-nums">{gbp(unit * qty)}</p>
+            <p key={unit * qty} className="tick text-[2rem] font-semibold leading-tight tabular-nums">{gbp(unit * qty)}</p>
           </div>
           <p className="pb-1 text-right text-[14px] text-muted">
             {qty} × {variantLabel ?? ul}
@@ -768,6 +775,7 @@ export function CollectionRow({ title, href, items }: { title: string; href: str
       <div
         ref={track}
         onScroll={update}
+        data-stagger
         className={`-mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto ${edge.fits ? "justify-center" : ""} scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:gap-4 md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-16 lg:scroll-px-16 lg:px-16 [&::-webkit-scrollbar]:hidden`}
       >
         {items.map((s) => (
@@ -1006,4 +1014,29 @@ export function MobileMenu() {
       </div>
     </div>
   );
+}
+
+/* ---------------- Scroll reveal ---------------- */
+
+/** Marks [data-reveal]/[data-stagger] elements as shown the first time they enter the viewport. */
+export function RevealObserver() {
+  const path = usePathname();
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.setAttribute("data-shown", "");
+          io.unobserve(e.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    const scan = () => document.querySelectorAll("[data-reveal]:not([data-shown]), [data-stagger]:not([data-shown])").forEach((el) => io.observe(el));
+    scan();
+    // Streamed or client-rendered sections arrive after this effect; pick them up too.
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => (io.disconnect(), mo.disconnect());
+  }, [path]);
+  return null;
 }
