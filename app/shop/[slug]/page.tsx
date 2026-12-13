@@ -56,7 +56,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
       <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-16 pt-5 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-16">
         <div className="lg:col-span-6 lg:self-start">
-          <div className="relative aspect-square overflow-hidden rounded-[var(--radius-media)] border border-line bg-surface sm:aspect-[4/3]">
+          <div className="relative aspect-square overflow-hidden border border-line bg-surface sm:aspect-[4/3]">
             <Image src={p.image} alt={p.imageAlt} fill preload fetchPriority="high" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
           </div>
           <p className="mt-5 max-w-[60ch] leading-relaxed">{p.blurb}</p>
 
-          <div className="mt-8 border-t border-line pt-8">
+          <div className="mt-8 border border-line bg-paper p-5 lg:p-6">
             <BuyBox p={p} />
           </div>
         </div>
@@ -81,12 +81,12 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
         <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-12 md:px-10 lg:grid-cols-12 lg:px-16">
           <div className="lg:col-span-6">
             <h2 className="mb-3 text-lg font-semibold">Specification</h2>
-            <table className="w-full text-left text-[15px]">
+            <table className="w-full border border-line text-left text-[15px]">
               <tbody>
                 {specs.map(([k, v]) => (
-                  <tr key={k} className="border-b border-line align-top" /* taste-skill-ignore: real table */>
-                    <th scope="row" className="w-40 py-2.5 pr-4 font-medium text-muted">{k}</th>
-                    <td className="py-2.5">{v}</td>
+                  <tr key={k} className="border-b border-line align-top last:border-b-0" /* taste-skill-ignore: real table */>
+                    <th scope="row" className="w-40 border-r border-line bg-surface px-4 py-3 font-medium text-muted">{k}</th>
+                    <td className="px-4 py-3">{v}</td>
                   </tr>
                 ))}
               </tbody>
@@ -99,13 +99,13 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
             </div>
             <div>
               <h2 className="mb-3 text-lg font-semibold">Documents</h2>
-              <ul className="divide-y divide-line border-y border-line">
+              <ul className="divide-y divide-line border border-line">
                 {docs.map((d) => (
                   <li key={d}>
                     {/* ponytail: documents are requested by email until the PDFs exist; swap href for the file when available */}
                     <a
                       href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`${d}: ${p.name} (${p.sku})`)}`}
-                      className="flex items-center justify-between py-3 text-[15px] hover:text-copper-dark"
+                      className="flex items-center justify-between px-4 py-3 text-[15px] transition-colors hover:bg-surface"
                     >
                       {d}
                       <span className="text-[14px] text-muted">Request PDF</span>

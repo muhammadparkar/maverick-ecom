@@ -7,6 +7,7 @@
   --color-cream: #f4ece0; /* light text on the dark hero, header and footer */
   --color-page: #faf9f7;
   --color-paper: #ffffff;
+  --color-stone: #e9e3d9;
   --color-surface: #f1eee9;
   --color-line: #e3ddd4;
   --color-ink: #1a1512;
@@ -24,10 +25,10 @@
   /* Tailwind's default transition: faster start, stronger curve */
   --default-transition-duration: 160ms;
   --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  /* Radius scale. Nested shapes: outer radius = inner radius + padding between them. */
-  --radius-tag: 4px;
-  --radius-ctl: 6px;
-  --radius-media: 8px;
+  /* Shape language: pill actions and tags, softly rounded fields and cards (outer = inner + padding where nested) */
+  --radius-tag: 999px;
+  --radius-ctl: 10px;
+  --radius-media: 14px;
 }
 
 html {
@@ -65,12 +66,9 @@ body {
 
 /* Buttons echo the wordmark: condensed caps, no tracking */
 .btn {
-  border-radius: var(--radius-ctl);
-  font-family: var(--font-display);
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
 }
 
 .drawer[data-open="false"] {
@@ -140,45 +138,12 @@ body {
   }
 }
 
-/* Slow drift on the hero photograph */
-@keyframes drift {
-  from { transform: scale(1.06); }
-  to { transform: scale(1); }
-}
-.drift { animation: drift 14s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
 /* Keep the footer clear of the phone buy bar on product pages */
 @media (max-width: 1023px) {
   body:has([data-buybar]) footer { padding-bottom: 5.5rem; }
 }
 
-/* Hero product settles into place once on load */
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(24px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-.hero-rise { animation: hero-rise 900ms var(--ease-out) both; }
-
-/* Hero wordmark dissolves toward its base so the product reads in front of it. taste-skill-ignore */
-.hero-word {
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
-  mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
-}
-
-/* Landing reveal, once per load: wordmark wipes up -> machine rises in -> details either side.
-   Transform/opacity/clip-path only; reduced-motion collapses every step to its end state. */
-@keyframes intro-word {
-  from { clip-path: inset(0 0 100% 0); transform: translateY(14%); }
-  to { clip-path: inset(0 0 0 0); transform: none; }
-}
-.intro-word { animation: intro-word 1100ms cubic-bezier(0.77, 0, 0.175, 1) 120ms both; }
-
-@keyframes intro-product {
-  from { opacity: 0; transform: translateY(48px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-.intro-product { animation: intro-product 1000ms var(--ease-out) 520ms both; }
-
+/* Hero content settles in once on load */
 @keyframes intro-up {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }

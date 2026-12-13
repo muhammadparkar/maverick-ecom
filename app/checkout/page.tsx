@@ -89,7 +89,7 @@ export default function Checkout() {
         <button className="btn h-14 w-full bg-ink text-cream transition hover:bg-roast">Place order · {gbp(total)}</button>
       </form>
 
-      <aside className="h-fit rounded-[calc(var(--radius-ctl)+0.75rem+1.75rem)] bg-surface p-7 lg:sticky lg:top-24">
+      <aside className="h-fit bg-surface p-7 lg:sticky lg:top-24">
         <h2 className="display text-3xl">Order summary</h2>
         <div className="mt-4">
           <DeliveryProgress subtotal={subtotal} />
@@ -97,7 +97,7 @@ export default function Checkout() {
         <div className="mt-5">
           <LineItems compact />
         </div>
-        <dl className="mt-5 space-y-2 rounded-[calc(var(--radius-ctl)+0.75rem)] bg-paper p-4 tabular-nums">
+        <dl className="mt-5 space-y-2 bg-paper p-4 tabular-nums">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{gbp(subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Delivery</dt><dd>{delivery ? gbp(delivery) : "Free"}</dd></div>
           <div className="flex justify-between"><dt>VAT</dt><dd>{gbp(tax)}</dd></div>

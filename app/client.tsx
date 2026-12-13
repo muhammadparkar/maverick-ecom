@@ -105,7 +105,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 export function CartButton() {
   const { count, setOpen } = useCart();
   return (
-    <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-[15px] text-cream/85 transition hover:text-white" aria-label={`Open cart, ${count} items`}>
+    <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-[15px] text-cream/75 transition hover:text-white" aria-label={`Open cart, ${count} items`}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
         <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
@@ -129,8 +129,8 @@ export function DeliveryProgress({ subtotal }: { subtotal: number }) {
           <>Free next-working-day delivery on this order.</>
         )}
       </p>
-      <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-line">
-        <div className="h-full origin-left rounded-full bg-copper transition-transform duration-500 ease-[var(--ease-out)]" style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_DELIVERY)})` }} />
+      <div className="mt-2.5 h-1 overflow-hidden bg-line">
+        <div className="h-full origin-left bg-copper transition-transform duration-500 ease-[var(--ease-out)]" style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_DELIVERY)})` }} />
       </div>
     </div>
   );
@@ -185,7 +185,7 @@ export function CartDrawer() {
       <aside
         role="dialog"
         aria-label="Shopping cart"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col overflow-hidden bg-paper sm:rounded-l-[var(--radius-media)] transition-transform ${open ? "translate-x-0 duration-[400ms] ease-[var(--ease-drawer)]" : "translate-x-full duration-[250ms] ease-[var(--ease-out)]"}`}
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col overflow-hidden bg-paper transition-transform ${open ? "translate-x-0 duration-[400ms] ease-[var(--ease-drawer)]" : "translate-x-full duration-[250ms] ease-[var(--ease-out)]"}`}
       >
         <div className="flex items-center justify-between px-6 py-5">
           <h2 className="display text-3xl">Your order</h2>
@@ -279,7 +279,10 @@ export function AddToOrder({ p, compact }: { p: Product; compact?: boolean }) {
       >
         <span className={`${layer} ${added ? "opacity-0 blur-[2px]" : "opacity-100"}`}>{compact ? <>Add<span className="sm:hidden"> to order</span></> : `Add ${label}`}</span>
         <span className={`${layer} ${added ? "opacity-100" : "opacity-0 blur-[2px]"}`} aria-hidden={!added}>
-          Added ✓
+          Added
+          <svg viewBox="0 0 20 20" className="ml-1.5 size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M4 10.5l4 4 8-9" strokeLinecap="square" />
+          </svg>
         </span>
         <span className="sr-only" aria-live="polite">
           {added ? `${p.name} added to your order` : ""}
@@ -339,16 +342,15 @@ export function BuyBox({ p }: { p: Product }) {
       {p.category !== "machines" && (
         <fieldset>
           <legend className={`${LABEL} mb-2.5`}>Pack size</legend>
-          {/* Segmented control: outer radius 10 = inner 6 + 4 padding */}
-          <div className="grid grid-cols-3 gap-1 rounded-[10px] bg-surface p-1">
+          <div className="grid grid-cols-3 divide-x divide-line border border-line">
             {variantsFor(p).map((v) => (
               <label
                 key={v.id}
-                className="flex cursor-pointer flex-col items-center justify-center rounded-[var(--radius-ctl)] px-2 py-2.5 text-center text-muted transition-colors hover:text-ink has-[:checked]:bg-paper has-[:checked]:text-ink has-[:checked]:shadow-[0_1px_3px_rgb(26_21_18/0.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper"
+                className="flex cursor-pointer flex-col items-center justify-center bg-paper px-2 py-3 text-center transition-colors hover:bg-surface has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-copper"
               >
                 <input type="radio" name="variant" value={v.id} checked={variant === v.id} onChange={() => setVariant(v.id)} className="sr-only" />
                 <span className="whitespace-nowrap font-semibold">{v.label}</span>
-                <span className="whitespace-nowrap text-[13px] tabular-nums">{gbp(priceFor(p, v.id))}</span>
+                <span className="whitespace-nowrap text-[13px] tabular-nums opacity-75">{gbp(priceFor(p, v.id))}</span>
               </label>
             ))}
           </div>
@@ -364,7 +366,7 @@ export function BuyBox({ p }: { p: Product }) {
             {GRINDS.map((g) => (
               <label
                 key={g}
-                className="cursor-pointer rounded-full border border-line px-3.5 py-1.5 text-[14px] transition-colors hover:border-ink/40 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper"
+                className="cursor-pointer border border-line bg-paper px-3.5 py-2 text-[14px] transition-colors hover:border-ink/40 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper"
               >
                 <input type="radio" name="grind" value={g} checked={grind === g} onChange={() => setGrind(g)} className="sr-only" />
                 {g}
@@ -390,9 +392,9 @@ export function BuyBox({ p }: { p: Product }) {
         <ol className="grid grid-cols-3 gap-2">
           {tiers.map((t, i) => (
             <li key={t.label} className={i === tierIdx ? "text-ink" : "text-muted"} aria-current={i === tierIdx ? "true" : undefined}>
-              <span className="block h-1.5 overflow-hidden rounded-full bg-line">
+              <span className="block h-1.5 overflow-hidden bg-line">
                 <span
-                  className={`block h-full origin-left rounded-full bg-copper transition-transform duration-500 ease-[var(--ease-out)] ${i <= tierIdx ? "scale-x-100" : "scale-x-0"}`}
+                  className={`block h-full origin-left bg-copper transition-transform duration-500 ease-[var(--ease-out)] ${i <= tierIdx ? "scale-x-100" : "scale-x-0"}`}
                   style={{ transitionDelay: i <= tierIdx ? `${i * 90}ms` : "0ms" }}
                 />
               </span>
@@ -614,13 +616,13 @@ export function Newsletter() {
         e.preventDefault();
         setDone(true);
       }}
-      className="flex w-full max-w-md gap-1 rounded-[calc(var(--radius-ctl)+0.25rem)] bg-cream/10 p-1 focus-within:bg-cream/15"
+      className="flex w-full max-w-md gap-1 bg-cream/10 p-1 focus-within:bg-cream/15"
     >
       <label htmlFor="nl-email" className="sr-only">
         Email address
       </label>
       <input id="nl-email" type="email" required placeholder="you@yourcafe.co.uk" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-cream outline-none placeholder:text-cream/50" />
-      <button className="btn bg-cream px-5 text-ink transition hover:bg-white">Subscribe</button>
+      <button className="btn bg-ink px-5 text-cream transition hover:bg-roast">Subscribe</button>
     </form>
   );
 }
@@ -683,107 +685,165 @@ export function TradeForm() {
 /* ---------------- Collection carousel (gallery rows) ---------------- */
 
 /** Round quick-add on the product image: adds the default pack without opening the cart. */
-function QuickAddIcon({ p }: { p: Product }) {
+function CardAdd({ p }: { p: Product }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  if (p.price === undefined) return null;
+  const pill = "btn flex h-11 w-full items-center justify-center gap-2 transition-colors";
+  if (p.price === undefined)
+    return (
+      <Link href={`/shop/${p.slug}#quote`} className={`${pill} ring-1 ring-inset ring-ink/25 hover:ring-ink`}>
+        Request a quote
+      </Link>
+    );
   const v = defaultVariant(p);
   return (
     <button
-      onClick={(e) => {
-        e.preventDefault();
+      onClick={() => {
         add({ slug: p.slug, variant: v, grind: p.category === "coffee" ? "Whole bean" : undefined }, 1, false);
         setAdded(true);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setAdded(false), 1400);
       }}
-      aria-label={added ? `${p.name} added` : `Quick add ${p.name}, ${variantsFor(p).find((x) => x.id === v)!.label}`}
-      className={`absolute bottom-3 right-3 grid size-9 place-items-center rounded-full transition-colors ${added ? "bg-ink text-white" : "bg-paper/90 text-ink hover:bg-ink hover:text-white"}`}
+      aria-label={added ? `${p.name} added` : `Add ${p.name}, ${variantsFor(p).find((x) => x.id === v)!.label}, to order`}
+      className={`${pill} ${added ? "bg-ink text-white" : "bg-copper text-ink hover:bg-copper-light"}`}
     >
       {added ? (
-        <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <>
+          Added
+          <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </>
       ) : (
-        <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-          <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
-          <path d="M9 8V6a3 3 0 0 1 6 0v2M12 11.5v5M9.5 14h5" strokeLinecap="round" />
-        </svg>
+        "Add to order"
       )}
     </button>
   );
 }
 
+const STRENGTH: Record<Roast, number> = { Light: 1, Medium: 2, Dark: 3 };
+
+/** Roast strength as three beans, filled to the roast level. */
+function Strength({ roast }: { roast: Roast }) {
+  return (
+    <p className="flex items-center gap-2 text-[13px] text-muted">
+      Strength
+      <span className="flex gap-0.5" role="img" aria-label={`${roast} roast`}>
+        {[0, 1, 2].map((i) => (
+          <svg key={i} viewBox="0 0 16 16" className={`size-3.5 ${i < STRENGTH[roast] ? "text-copper-dark" : "text-line"}`} fill="currentColor" aria-hidden>
+            <ellipse cx="8" cy="8" rx="5" ry="6.5" transform="rotate(30 8 8)" />
+            <path d="M5.2 3.6c2.4 2.2 1.4 6.4 5.6 8.8" stroke="white" strokeWidth="1.1" fill="none" />
+          </svg>
+        ))}
+      </span>
+    </p>
+  );
+}
+
 export function GalleryCard({ p }: { p: Product }) {
   return (
-    <article className="group">
-      <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-surface">
-        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 31vw, 46vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
-        {p.tag && <span className="absolute left-2.5 top-2.5 rounded-[var(--radius-tag)] bg-ink px-2 py-0.5 text-[12px] font-semibold text-white">{p.tag}</span>}
-        <QuickAddIcon p={p} />
+    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper">
+      <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface">
+        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 72vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+        {p.tag && <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-ink">{p.tag}</span>}
       </Link>
-      <Link href={`/shop/${p.slug}`} className="mt-3 block text-[15px] font-medium leading-snug hover:underline">
-        {p.name}
-      </Link>
-      <p className="mt-1 text-[14px] tabular-nums text-muted">
-        {p.price === undefined ? "Price on request" : <>{p.category === "machines" ? "From " : ""}<span className="font-medium text-ink">{gbp(p.price)}</span> / {unitLabel(p)}</>}
-      </p>
+      <div className="flex flex-1 flex-col p-4 lg:p-5">
+        {p.roast ? <Strength roast={p.roast} /> : <p className="text-[13px] text-muted">{p.origin}</p>}
+        <Link href={`/shop/${p.slug}`} className="mt-2 block text-[17px] font-semibold leading-snug hover:underline">
+          {p.name}
+        </Link>
+        <p className="mt-1.5 line-clamp-3 text-[14px] leading-relaxed text-muted">{p.blurb}</p>
+        <p className="mt-3 text-[14px] tabular-nums text-muted">
+          {p.price === undefined ? (
+            "Price on request"
+          ) : (
+            <>
+              {p.category === "machines" ? "From " : ""}
+              <span className="text-[16px] font-semibold text-ink">{gbp(p.price)}</span> / {unitLabel(p)}
+            </>
+          )}
+        </p>
+        <div className="mt-auto pt-4">
+          <CardAdd p={p} />
+        </div>
+      </div>
     </article>
   );
 }
 
-/** Centred title between ‹ › arrows, "View all" beneath, and a snap-scrolling row of cards that peeks past the edge. */
-export function CollectionRow({ title, href, items }: { title: string; href: string; items: string[] }) {
+/** Product carousel: heading and line left, pill link right; cards snap-scroll; progress bar, counter and arrows beneath. */
+export function CollectionRow({ title, sub, href, cta, items }: { title: string; sub: string; href: string; cta: string; items: string[] }) {
   const track = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false, fits: false });
+  const [st, setSt] = useState({ start: true, end: false, fits: false, progress: 0, first: 1, shown: 1 });
   const update = () => {
     const el = track.current;
-    if (el)
-      setEdge({
-        start: el.scrollLeft < 8,
-        end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8,
-        // all cards visible: centre them and hide the arrows
-        fits: el.scrollWidth <= el.clientWidth + 1,
-      });
+    if (!el) return;
+    const card = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const max = el.scrollWidth - el.clientWidth;
+    const shown = Math.max(1, Math.round((el.clientWidth - 1) / (card + gap)));
+    setSt({
+      start: el.scrollLeft < 8,
+      end: el.scrollLeft >= max - 8,
+      fits: max <= 1,
+      // fraction of the row seen so far, never empty at rest
+      progress: Math.min(1, (el.scrollLeft + el.clientWidth) / el.scrollWidth),
+      first: Math.min(items.length, Math.round(el.scrollLeft / (card + gap)) + 1),
+      shown,
+    });
   };
   useEffect(() => {
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: "smooth" });
-  const arrow = "grid size-9 place-items-center rounded-full text-ink transition hover:bg-surface disabled:opacity-25 disabled:hover:bg-transparent";
+  const arrow = "grid size-11 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-ink disabled:opacity-30 disabled:hover:border-line";
 
   return (
     <div>
-      <div className="flex items-center justify-center gap-3">
-        <button onClick={() => go(-1)} disabled={edge.start} className={`${arrow} ${edge.fits ? "invisible" : ""}`} aria-label={`Previous ${title}`}>
-          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12.5 5l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-        <h2 className="text-center text-[clamp(1.5rem,2.2vw,2rem)] font-semibold tracking-tight">{title}</h2>
-        <button onClick={() => go(1)} disabled={edge.end} className={`${arrow} ${edge.fits ? "invisible" : ""}`} aria-label={`Next ${title}`}>
-          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-      </div>
-      <p className="mt-1 text-center">
-        <Link href={href} className="text-[15px] text-muted underline decoration-copper decoration-2 underline-offset-[6px] transition-colors hover:text-ink">
-          View all
+      <div className="flex items-end justify-between gap-6">
+        <div>
+          <h2 className="text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold tracking-tight">{title}</h2>
+          <p className="mt-1 text-muted">{sub}</p>
+        </div>
+        <Link href={href} className="btn hidden h-11 shrink-0 items-center bg-ink px-6 text-cream transition-colors hover:bg-roast sm:inline-flex">
+          {cta}
         </Link>
-      </p>
+      </div>
       <div
         ref={track}
         onScroll={update}
         data-stagger
-        className={`-mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto ${edge.fits ? "justify-center" : ""} scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:gap-4 md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-16 lg:scroll-px-16 lg:px-16 [&::-webkit-scrollbar]:hidden`}
+        className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-16 lg:scroll-px-16 lg:px-16 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((s) => (
-          <div key={s} className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-[22.5%]">
+          <div key={s} className="w-[74%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
             <GalleryCard p={getProduct(s)!} />
           </div>
         ))}
       </div>
+      {!st.fits && (
+        <div className="mt-6 flex items-center gap-5">
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
+            <div className="h-full origin-left rounded-full bg-ink transition-transform duration-300 ease-[var(--ease-out)]" style={{ transform: `scaleX(${st.progress})` }} />
+          </div>
+          <p className="text-[14px] tabular-nums text-muted" aria-live="polite">
+            {st.shown > 1 ? `${st.first}–${Math.min(items.length, st.first + st.shown - 1)}` : st.first} / {items.length}
+          </p>
+          <div className="hidden gap-2 sm:flex">
+            <button onClick={() => go(-1)} disabled={st.start} className={arrow} aria-label={`Previous ${title}`}>
+              <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12.5 5l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            <button onClick={() => go(1)} disabled={st.end} className={arrow} aria-label={`Next ${title}`}>
+              <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -917,7 +977,7 @@ export function Select({
             aria-selected={i === current}
             onPointerEnter={() => setActive(i)}
             onClick={() => choose(i)}
-            className={`flex cursor-pointer items-center justify-between gap-4 whitespace-nowrap rounded-[4px] px-3 py-2 text-[15px] ${i === active ? "bg-surface" : ""} ${
+            className={`flex cursor-pointer items-center justify-between gap-4 whitespace-nowrap px-3 py-2 text-[15px] ${i === active ? "bg-surface" : ""} ${
               i === current ? "font-semibold" : ""
             }`}
           >
@@ -992,21 +1052,21 @@ export function MobileMenu() {
           <ul>
             {MENU.map(([t, h, d], i) => (
               <li key={t} style={{ transitionDelay: open ? `${40 + i * 40}ms` : "0ms" }} className={`transition-[opacity,transform] duration-200 ${open ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
-                <Link href={h} onClick={close} tabIndex={open ? 0 : -1} className="block rounded-[var(--radius-ctl)] px-2 py-3 hover:bg-cream/5">
+                <Link href={h} onClick={close} tabIndex={open ? 0 : -1} className="block rounded-[var(--radius-ctl)] px-2 py-3 hover:bg-cream/10">
                   <span className="display block text-4xl">{t}</span>
-                  <span className="mt-0.5 block text-[15px] text-cream/70">{d}</span>
+                  <span className="mt-0.5 block text-[15px] text-cream/75">{d}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <div className="mt-auto space-y-3 pt-8">
-            <Link href="/#quote" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-copper text-ink">
+            <Link href="/#quote" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-copper text-cream">
               Request a quote
             </Link>
-            <Link href="/shop" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-cream/10 text-cream">
+            <Link href="/shop" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-ink text-cream">
               Shop all products
             </Link>
-            <p className="pt-3 text-center text-[15px] text-cream/70">
+            <p className="pt-3 text-center text-[15px] text-cream/75">
               Trade desk <a href="tel:+442079460820" tabIndex={open ? 0 : -1} className="text-cream underline underline-offset-2">+44 20 7946 0820</a>
             </p>
           </div>
@@ -1039,4 +1099,63 @@ export function RevealObserver() {
     return () => (io.disconnect(), mo.disconnect());
   }, [path]);
   return null;
+}
+
+/* ---------------- Origin explorer ---------------- */
+
+/** Pick a coffee by name; the card below shows where it comes from and how it tastes. */
+export function OriginExplorer({ slugs }: { slugs: string[] }) {
+  const list = slugs.map((s) => getProduct(s)!);
+  const [i, setI] = useState(0);
+  const p = list[i];
+  const facts: [string, string][] = [
+    ["Origin", p.origin],
+    ["Process", p.process ?? "—"],
+    ["Roast", p.roast ?? "—"],
+    ["Tasting notes", p.notes?.join(" · ") ?? "—"],
+  ];
+  return (
+    <div>
+      <div role="tablist" aria-label="Coffees" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {list.map((c, n) => (
+          <button
+            key={c.slug}
+            role="tab"
+            aria-selected={n === i}
+            onClick={() => setI(n)}
+            className={`shrink-0 rounded-full px-4 py-2 text-[15px] transition-colors ${n === i ? "bg-copper font-semibold text-ink" : "bg-paper text-ink ring-1 ring-inset ring-line hover:ring-ink/40"}`}
+          >
+            {c.name.replace(/^(Maverick|Single Origin) /, "")}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" className="mt-8 grid overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper lg:grid-cols-2">
+        <div key={p.slug} className="tick relative aspect-[4/3] bg-surface lg:aspect-auto lg:min-h-[420px]">
+          <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div key={`${p.slug}-t`} className="tick flex flex-col p-6 lg:p-10">
+          <h3 className="text-[clamp(1.5rem,2.2vw,2rem)] font-semibold tracking-tight">{p.name}</h3>
+          <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{p.blurb}</p>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6">
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-[13px] text-muted">{k}</dt>
+                <dd className="mt-0.5 font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
+            <Link href={`/shop/${p.slug}`} className="btn inline-flex h-12 items-center gap-2 bg-copper px-7 text-ink transition-colors hover:bg-copper-light">
+              Explore {p.name.replace(/^Maverick /, "")} <span aria-hidden>→</span>
+            </Link>
+            {p.price !== undefined && (
+              <p className="text-muted">
+                From <span className="font-semibold text-ink tabular-nums">{gbp(p.price)}</span> / {unitLabel(p)}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

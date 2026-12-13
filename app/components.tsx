@@ -10,7 +10,7 @@ export function Header() {
         <Link href="/" aria-label="Maverick Trading home" className="shrink-0">
           <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} sizes="146px" loading="eager" className="h-10 w-auto lg:h-11" />
         </Link>
-        <ul className="hidden items-center gap-6 text-[15px] text-cream/85 xl:flex">
+        <ul className="hidden items-center gap-6 text-[15px] text-cream/75 xl:flex">
           <li><Link href="/shop?cat=coffee" className="transition hover:text-white">Coffee</Link></li>
           <li><Link href="/shop?cat=machines" className="transition hover:text-white">Machines</Link></li>
           <li><Link href="/shop?cat=spices" className="transition hover:text-white">Spice</Link></li>
@@ -24,22 +24,22 @@ export function Header() {
             Search products
           </label>
           <div className="flex h-10 items-center rounded-[var(--radius-ctl)] bg-cream/10 focus-within:bg-cream/15">
-            <svg viewBox="0 0 20 20" className="ml-3 size-4 shrink-0 text-cream/70" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <svg viewBox="0 0 20 20" className="ml-3 size-4 shrink-0 text-cream/75" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <circle cx="8.5" cy="8.5" r="6" />
               <path d="M13 13l5 5" strokeLinecap="round" />
             </svg>
-            <input id="header-q" name="q" type="search" placeholder="Search products or SKU" className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[15px] text-cream outline-none placeholder:text-cream/55" />
+            <input id="header-q" name="q" type="search" placeholder="Search products or SKU" className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[15px] text-cream outline-none placeholder:text-cream/50" />
           </div>
         </form>
 
         <div className="ml-auto flex items-center gap-4 text-[15px] md:ml-0 lg:gap-5">
-          <Link href="/shop#search" aria-label="Search products" className="text-cream/85 hover:text-white md:hidden">
+          <Link href="/shop#search" aria-label="Search products" className="text-cream/75 hover:text-white md:hidden">
             <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <circle cx="8.5" cy="8.5" r="6" />
               <path d="M13 13l5 5" strokeLinecap="round" />
             </svg>
           </Link>
-          <a href={COMPANY.phoneHref} className="hidden whitespace-nowrap text-cream/85 hover:text-white 2xl:block">
+          <a href={COMPANY.phoneHref} className="hidden whitespace-nowrap text-cream/75 hover:text-white 2xl:block">
             {COMPANY.phone}
           </a>
           <Link href="/#trade" className="hidden whitespace-nowrap rounded-[var(--radius-ctl)] bg-copper px-4 py-2 text-[14px] font-semibold text-ink transition hover:bg-copper-light lg:block">
@@ -72,8 +72,8 @@ export function Footer() {
         <div className="grid gap-10 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} sizes="200px" className="h-auto w-full max-w-[200px]" />
-            <p className="mt-5 text-[15px] text-cream/80">Wholesale coffee, machines and Turkish spice for UK hospitality since 1998.</p>
-            <p className="mt-3 text-[15px] text-cream/80">{COMPANY.address}</p>
+            <p className="mt-5 text-[15px] text-cream/75">Wholesale coffee, machines and Turkish spice for UK hospitality since 1998.</p>
+            <p className="mt-3 text-[15px] text-cream/75">{COMPANY.address}</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6">
             {cols.map(([title, links]) => (
@@ -97,7 +97,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="grid gap-3 border-t border-cream/15 py-6 text-[14px] text-cream/65 md:grid-cols-2">
+        <div className="grid gap-3 border-t border-cream/15 py-6 text-[14px] text-cream/75 md:grid-cols-2">
           <div className="space-y-1">
             <p>© 2026 Maverick Trading. Trade customers only. All prices exclude VAT.</p>
             {/* TODO(client): add "Registered in England and Wales, company no. … · VAT reg. no. …" once supplied */}
