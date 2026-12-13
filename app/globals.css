@@ -4,17 +4,19 @@
   /* Roastery palette: espresso, roast brown, crema, copper */
   --color-espresso: #1a110b;
   --color-roast: #2a1b12;
-  --color-cream: #f4ece0;
-  --color-paper: #f4ece0;
-  --color-surface: #e8dccb;
-  --color-ink: #1f140d;
-  --color-muted: #6a5646;
+  --color-cream: #f4ece0; /* light text on the dark hero, header and footer */
+  --color-page: #faf9f7;
+  --color-paper: #ffffff;
+  --color-surface: #f1eee9;
+  --color-line: #e3ddd4;
+  --color-ink: #1a1512;
+  --color-muted: #5c544c;
   --color-copper: #c9844c;
   --color-copper-light: #dc9c66;
   --color-copper-dark: #9a5a26;
   --color-chrome: #c8ccd0;
   --font-display: var(--font-saira), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
   --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -23,19 +25,21 @@
   --default-transition-duration: 160ms;
   --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   /* Radius scale. Nested shapes: outer radius = inner radius + padding between them. */
-  --radius-tag: 6px;
-  --radius-ctl: 10px;
-  --radius-media: 16px;
+  --radius-tag: 4px;
+  --radius-ctl: 6px;
+  --radius-media: 8px;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Sticky header height: keeps route/anchor scroll targets clear of it */
+  scroll-padding-top: 4.5rem;
   /* Slightly zoomed-out scale: every rem (type + spacing) shrinks together */
   font-size: 93.75%;
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -125,21 +129,6 @@ body {
 }
 .drift { animation: drift 14s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Faint roasted-bean pattern for dark coffee surfaces */
-@utility beans {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23c9844c' stroke-opacity='.09' stroke-width='1.4'><g transform='translate(30 30) rotate(35)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g><g transform='translate(90 85) rotate(-25)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g></g></svg>");
-}
-
-/* Same bean pattern in ink, for light latte surfaces */
-@utility beans-light {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%231f140d' stroke-opacity='.05' stroke-width='1.4'><g transform='translate(30 30) rotate(35)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g><g transform='translate(90 85) rotate(-25)'><ellipse rx='9' ry='13'/><path d='M0 -12c-4 6 4 18 0 24'/></g></g></svg>");
-}
-
-/* Partner ticker */
-@keyframes ticker { to { transform: translateX(-50%); } }
-.ticker { animation: ticker 40s linear infinite; }
-.ticker:hover { animation-play-state: paused; }
-
 /* Keep the footer clear of the phone buy bar on product pages */
 @media (max-width: 1023px) {
   body:has([data-buybar]) footer { padding-bottom: 5.5rem; }
@@ -156,10 +145,6 @@ body {
 .hero-word {
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
   mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.55) 68%, rgb(0 0 0 / 0.12) 100%);
-}
-/* Soft espresso-coloured halo hugging the product's silhouette */
-.hero-halo {
-  filter: drop-shadow(0 -18px 36px rgb(26 17 11 / 0.95)) drop-shadow(0 0 60px rgb(26 17 11 / 0.8));
 }
 
 /* Landing reveal, once per load: wordmark wipes up -> machine rises in -> details either side.
