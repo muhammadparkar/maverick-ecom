@@ -77,18 +77,37 @@ body {
   pointer-events: none;
 }
 
-/* Scroll-driven reveal — pure CSS, no JS */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
-  }
+/* Scroll reveal, once per element. [data-reveal] rises itself; [data-stagger] rises its children in turn.
+   Hidden only when JS has run (html.js) and motion is allowed, so content never stays invisible.
+   Keyframes use the independent `translate` property with fill "backwards": after the move ends nothing
+   is left applied, so hover/press transforms on the same elements keep working. */
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 18px; }
 }
+@keyframes draw-x {
+  from { scale: 0 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not([data-shown]),
+  .js [data-stagger]:not([data-shown]) > * { opacity: 0; }
+  [data-reveal][data-shown],
+  [data-stagger][data-shown] > * { animation: reveal-up 720ms var(--ease-out) backwards; }
+  [data-stagger][data-shown] > :nth-child(2) { animation-delay: 70ms; }
+  [data-stagger][data-shown] > :nth-child(3) { animation-delay: 140ms; }
+  [data-stagger][data-shown] > :nth-child(4) { animation-delay: 210ms; }
+  [data-stagger][data-shown] > :nth-child(5) { animation-delay: 280ms; }
+  [data-stagger][data-shown] > :nth-child(6) { animation-delay: 350ms; }
+  [data-stagger][data-shown] > :nth-child(7) { animation-delay: 420ms; }
+  [data-stagger][data-shown] > :nth-child(n + 8) { animation-delay: 490ms; }
+  /* Connector lines draw left-to-right after their step has risen */
+  [data-shown] .draw-x { transform-origin: left; animation: draw-x 900ms var(--ease-in-out) 260ms backwards; }
+}
+
+/* Value changed: quick settle instead of a hard swap */
+@keyframes tick {
+  from { opacity: 0.35; translate: 0 4px; }
+}
+.tick { animation: tick 220ms var(--ease-out); }
 
 /* Press feedback for everything pressable. :where() keeps specificity at zero so utilities still win. */
 :where(button, .btn, [role="tab"], [role="radio"], summary, label:has(> input[type="radio"])) {
@@ -119,7 +138,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-property: opacity, background-color, color !important;
   }
-  .reveal { animation: none !important; }
 }
 
 /* Slow drift on the hero photograph */
