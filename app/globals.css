@@ -28,7 +28,7 @@
   /* Shape language: pill actions and tags, softly rounded fields and cards (outer = inner + padding where nested) */
   --radius-tag: 999px;
   --radius-ctl: 10px;
-  --radius-media: 14px;
+  --radius-media: 12px;
 }
 
 html {
@@ -43,9 +43,17 @@ body {
   background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  /* running text at 16px even though the rem is 15px (the zoomed-out spacing scale) */
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+/* Headings: balanced breaks, slightly tight tracking at size; paragraphs avoid one-word last lines */
+h1, h2, h3 { text-wrap: balance; }
+h2, h3 { letter-spacing: -0.015em; line-height: 1.2; }
+p, blockquote, dd { text-wrap: pretty; }
 
 /* Condensed caps, echoing the MAVERICK wordmark */
 .display {
@@ -68,7 +76,7 @@ body {
 .btn {
   border-radius: 999px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 16px;
 }
 
 .drawer[data-open="false"] {

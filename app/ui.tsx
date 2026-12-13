@@ -48,7 +48,7 @@ export function ProductCard({ p }: { p: Product; layout?: "row" }) {
           <p className="mt-0.5 line-clamp-1 text-[14px] text-muted">{meta(p)}</p>
           <StockBadge p={p} className="mt-1.5" />
           <div className="mt-3 sm:hidden">
-            <Price p={p} className="block text-[15px]" />
+            <Price p={p} className="block text-[16px]" />
             <div className="mt-2">
               <AddToOrder p={p} />
             </div>

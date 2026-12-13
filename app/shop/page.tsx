@@ -16,7 +16,7 @@ async function FilteredGrid({ searchParams }: { searchParams: PageProps<"/shop">
 
 export default function Shop({ searchParams }: PageProps<"/shop">) {
   return (
-    <div className="mx-auto max-w-[1600px] px-5 pb-20 pt-8 md:px-10 lg:px-16">
+    <div className="mx-auto max-w-[1600px] px-5 pb-20 pt-8 md:px-10 lg:px-[40px]">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold tracking-tight">Shop wholesale</h1>

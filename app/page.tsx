@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getProduct, CATEGORIES, COMPANY, gbp, type Category } from "@/lib/products";
 import { TradeForm, CollectionRow, OriginExplorer } from "./client";
 
-const WRAP = "mx-auto max-w-[1600px] px-5 md:px-10 lg:px-16";
+const WRAP = "mx-auto max-w-[1600px] px-5 md:px-10 lg:px-[40px]";
 const H2 = "text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold tracking-tight";
 
 // Benefits strip under the hero: icon path, title, line
@@ -55,20 +55,20 @@ export default function Home() {
   return (
     <>
       {/* HERO: tinted text panel left, full-bleed product right */}
-      <section id="top" className="grid lg:grid-cols-2 lg:h-[calc(100svh-4.5rem-5.5rem)] lg:min-h-[540px] lg:max-h-[720px]">
-        <div className="intro-up flex flex-col justify-center bg-stone px-5 py-12 md:px-10 lg:py-16 lg:pl-16 lg:pr-12 min-[1600px]:pl-[calc((100vw-1600px)/2+4rem)]">
-          <h1 className="display text-[7.6vw] leading-[0.92] text-ink sm:text-[6.2vw] lg:text-[min(3.5vw,4.2rem)]">
+      <section id="top" className="grid lg:h-[560px] lg:grid-cols-2">
+        <div className="intro-up flex flex-col justify-center bg-stone px-5 py-12 md:px-10 lg:py-16 lg:pl-[112px] lg:pr-[40px]">
+          <h1 className="display text-[7.6vw] leading-[0.92] text-ink sm:text-[6.2vw] lg:text-[min(3.2vw,3.9rem)]">
             {/* two lines at every width */}
             Wholesale coffee,
             <br className="sm:hidden" /> machines
             <br className="hidden sm:block" /> &amp; Turkish spice
           </h1>
-          <p className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-ink/80">
+          <p className="mt-5 max-w-[48ch] text-[16px] leading-relaxed text-ink/80">
             Freshly roasted on Anatolia Wharf, London. Beans, commercial espresso equipment and Anatolian spice blends for cafés,
             roasters and retailers, delivered across the UK next working day.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/shop" className="btn inline-flex h-13 items-center justify-center bg-ink px-12 text-cream transition-colors hover:bg-roast">
+            <Link href="/shop" className="btn inline-flex h-[54px] items-center justify-center bg-ink px-[50px] text-cream transition-colors hover:bg-roast">
               Shop the range
             </Link>
             <Link href="#trade" className="font-medium underline decoration-copper decoration-2 underline-offset-[6px] transition-colors hover:text-copper-dark">
@@ -111,10 +111,10 @@ export default function Home() {
       </section>
 
       {/* SHOP YOUR WAY: three category cards */}
-      <section className={`${WRAP} py-20 lg:py-24`} aria-labelledby="cat-title">
+      <section className={`${WRAP} py-16 lg:py-[72px]`} aria-labelledby="cat-title">
         <div className="text-center">
           <h2 id="cat-title" className={H2}>Shop the range</h2>
-          <p className="mt-2 text-muted">Coffee, machines and spice, on one trade account.</p>
+          <p className="mt-4 text-muted">Coffee, machines and spice, on one trade account.</p>
         </div>
         <div data-stagger className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
           {CAT_LIST.map((c) => (
@@ -123,7 +123,7 @@ export default function Home() {
               <span className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(to_top,rgb(20_14_10/0.88),transparent)]" aria-hidden />
               <span className="absolute inset-x-0 bottom-0 p-6 text-white">
                 <span className="block text-2xl font-semibold">{CATEGORIES[c].name}</span>
-                <span className="mt-1 block max-w-[34ch] text-[15px] text-white/80">{CATEGORIES[c].line}</span>
+                <span className="mt-1 block max-w-[34ch] text-[16px] text-white/80">{CATEGORIES[c].line}</span>
                 <span className="btn mt-5 inline-flex h-11 items-center bg-paper px-8 text-ink transition-colors group-hover:bg-copper">Shop {CATEGORIES[c].short.toLowerCase()}</span>
               </span>
             </Link>
@@ -132,27 +132,27 @@ export default function Home() {
       </section>
 
       {/* OUR COFFEES */}
-      <section className={`${WRAP} pb-20 lg:pb-24`}>
+      <section className={`${WRAP} pb-16 lg:pb-[72px]`}>
         <CollectionRow title="Our coffees" sub="Blends and single origins, roasted to order in London." href="/shop?cat=coffee" cta="Shop coffee" items={COFFEE_ROW} />
       </section>
 
       {/* ORIGINS */}
       <section className="bg-surface">
-        <div className={`${WRAP} py-20 lg:py-24`}>
+        <div className={`${WRAP} py-16 lg:py-[72px]`}>
           <div className="mb-8 text-center">
             <h2 className={H2}>Taste your way around the origins</h2>
-            <p className="mx-auto mt-2 max-w-[56ch] text-muted">Choose a coffee to see where it is grown, how it is processed and how it tastes in the cup.</p>
+            <p className="mx-auto mt-4 max-w-[56ch] text-muted">Choose a coffee to see where it is grown, how it is processed and how it tastes in the cup.</p>
           </div>
           <OriginExplorer slugs={COFFEE_ROW} />
         </div>
       </section>
 
       {/* MACHINES: two feature cards, service levels beneath */}
-      <section id="machines" className={`${WRAP} scroll-mt-20 py-20 lg:py-24`}>
+      <section id="machines" className={`${WRAP} scroll-mt-20 py-16 lg:py-[72px]`}>
         <div className="flex items-end justify-between gap-6">
           <div>
             <h2 className={H2}>Machines, installed and serviced</h2>
-            <p className="mt-2 text-muted">Built and calibrated in London, installed by our own engineers.</p>
+            <p className="mt-4 text-muted">Built and calibrated in London, installed by our own engineers.</p>
           </div>
           <Link href="/shop?cat=machines" className="btn hidden h-11 shrink-0 items-center bg-ink px-6 text-cream transition-colors hover:bg-roast sm:inline-flex">
             All machines
@@ -166,9 +166,9 @@ export default function Home() {
                 <div className="flex flex-col">
                   <p className="text-[13px] text-muted">{m.origin}</p>
                   <h3 className="mt-1 text-2xl font-semibold">{m.name}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{m.blurb}</p>
+                  <p className="mt-3 text-[16px] leading-relaxed text-muted">{m.blurb}</p>
                   <p className="mt-4 text-[14px] text-muted">
-                    {m.price === undefined ? "Price on request" : <>From <span className="text-[17px] font-semibold text-ink tabular-nums">{gbp(m.price)}</span> ex. VAT</>}
+                    {m.price === undefined ? "Price on request" : <>From <span className="text-[18px] font-semibold text-ink tabular-nums">{gbp(m.price)}</span> ex. VAT</>}
                   </p>
                   <Link href={`/shop/${slug}`} className="btn mt-5 inline-flex h-11 w-fit items-center bg-ink px-7 text-cream transition-colors hover:bg-roast sm:mt-auto">
                     View machine
@@ -193,7 +193,7 @@ export default function Home() {
       </section>
 
       {/* TURKISH SPICE */}
-      <section className={`${WRAP} pb-20 lg:pb-24`}>
+      <section className={`${WRAP} pb-16 lg:pb-[72px]`}>
         <CollectionRow title="Turkish spice" sub="Anatolian and Ottoman blends, packed for kitchens and retail shelves." href="/shop?cat=spices" cta="Shop spice" items={SPICE_ROW} />
       </section>
 
@@ -204,7 +204,7 @@ export default function Home() {
         <div className={`${WRAP} py-24 lg:py-32`}>
           <div data-stagger className="max-w-[44rem]">
             <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-semibold tracking-tight">Roasting on the wharf since 1998</h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-cream/85">
+            <p className="mt-5 text-[18px] leading-relaxed text-cream/85">
               Maverick Trading started as a single roaster on Anatolia Wharf in East London. We still roast there, build and test
               our machines there, and pack Anatolian spice from growers we have bought from for over twenty years.
             </p>
@@ -217,12 +217,12 @@ export default function Home() {
       </section>
 
       {/* TRADE ACCOUNT */}
-      <section id="trade" className={`${WRAP} scroll-mt-20 py-20 lg:py-24`}>
+      <section id="trade" className={`${WRAP} scroll-mt-20 py-16 lg:py-[72px]`}>
         <span id="quote" className="block scroll-mt-20" aria-hidden />
         <div className="grid overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper lg:grid-cols-12">
           <div data-stagger className="bg-surface p-6 lg:col-span-5 lg:p-10">
             <h2 className={H2}>Open a trade account</h2>
-            <p className="mt-3 max-w-[46ch] text-muted">For cafés, roasters, restaurants and retailers. One account for coffee, machines and spice.</p>
+            <p className="mt-4 max-w-[46ch] text-muted">For cafés, roasters, restaurants and retailers. One account for coffee, machines and spice.</p>
             <ul className="mt-8 space-y-3">
               {BENEFITS.map((b) => (
                 <li key={b} className="flex gap-3">
@@ -233,7 +233,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-[15px] text-muted">
+            <p className="mt-8 text-[16px] text-muted">
               Questions first? Trade desk{" "}
               <a href={COMPANY.phoneHref} className="text-ink underline decoration-copper decoration-2 underline-offset-[6px]">
                 {COMPANY.phone}
@@ -248,20 +248,20 @@ export default function Home() {
 
       {/* CUSTOMERS */}
       <section className="bg-surface">
-        <div className={`${WRAP} py-20 lg:py-24`}>
+        <div className={`${WRAP} py-16 lg:py-[72px]`}>
           <div className="text-center">
             <h2 className={H2}>Trusted by cafés, roasters and retailers</h2>
-            <p className="mx-auto mt-3 max-w-[70ch] text-[15px] text-muted">{PARTNERS.join("  ·  ")}</p>
+            <p className="mx-auto mt-4 max-w-[70ch] text-[16px] text-muted">{PARTNERS.join("  ·  ")}</p>
           </div>
           <div data-stagger className="mt-10 grid gap-4 lg:grid-cols-3 lg:gap-6">
             {REVIEWS.map((r) => (
               <figure key={r.name} className="flex flex-col rounded-[var(--radius-media)] bg-paper p-6 lg:p-8">
-                <blockquote className="flex-1 text-[17px] leading-relaxed">&ldquo;{r.quote}&rdquo;</blockquote>
+                <blockquote className="flex-1 text-[18px] leading-relaxed">&ldquo;{r.quote}&rdquo;</blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
                   <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-surface">
                     <Image src={r.avatar} alt="" fill sizes="48px" className="object-cover object-top" />
                   </span>
-                  <span className="text-[15px] leading-snug">
+                  <span className="text-[16px] leading-snug">
                     <span className="block font-semibold">{r.name}</span>
                     <span className="text-muted">{r.role}</span>
                   </span>
@@ -273,11 +273,11 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className={`${WRAP} py-20 lg:py-24`}>
+      <section className={`${WRAP} py-16 lg:py-[72px]`}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div data-stagger className="lg:col-span-4">
             <h2 className={H2}>Trade questions</h2>
-            <p className="mt-3 text-muted">
+            <p className="mt-4 text-muted">
               Anything else? Call the trade desk on{" "}
               <a href={COMPANY.phoneHref} className="text-ink underline decoration-copper decoration-2 underline-offset-[6px]">
                 {COMPANY.phone}

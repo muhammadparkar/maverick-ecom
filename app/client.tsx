@@ -105,7 +105,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 export function CartButton() {
   const { count, setOpen } = useCart();
   return (
-    <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-[15px] text-cream/75 transition hover:text-white" aria-label={`Open cart, ${count} items`}>
+    <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-[16px] text-cream/75 transition hover:text-white" aria-label={`Open cart, ${count} items`}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
         <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
@@ -120,7 +120,7 @@ export function DeliveryProgress({ subtotal }: { subtotal: number }) {
   const left = FREE_DELIVERY - subtotal;
   return (
     <div>
-      <p className="text-[15px]">
+      <p className="text-[16px]">
         {left > 0 ? (
           <>
             Add <strong className="tabular-nums">{gbp(left)}</strong> for free next-working-day delivery.
@@ -155,7 +155,7 @@ export function LineItems({ compact = false }: { compact?: boolean }) {
                 </Link>
                 <span className="font-semibold tabular-nums">{gbp(lineUnit(l) * l.qty)}</span>
               </div>
-              <p className="text-[15px] text-muted">
+              <p className="text-[16px] text-muted">
                 {v?.label}
                 {l.grind ? ` · ${l.grind}` : ""}
               </p>
@@ -167,7 +167,7 @@ export function LineItems({ compact = false }: { compact?: boolean }) {
                   </button>
                 </div>
               ) : (
-                <p className="text-[15px] text-muted">Qty {l.qty}</p>
+                <p className="text-[16px] text-muted">Qty {l.qty}</p>
               )}
             </div>
           </li>
@@ -189,7 +189,7 @@ export function CartDrawer() {
       >
         <div className="flex items-center justify-between px-6 py-5">
           <h2 className="display text-3xl">Your order</h2>
-          <button onClick={() => setOpen(false)} className="text-[15px] text-muted hover:text-ink" aria-label="Close cart">
+          <button onClick={() => setOpen(false)} className="text-[16px] text-muted hover:text-ink" aria-label="Close cart">
             Close
           </button>
         </div>
@@ -214,7 +214,7 @@ export function CartDrawer() {
                 <span>Subtotal</span>
                 <span className="tabular-nums">{gbp(subtotal)}</span>
               </div>
-              <p className="mt-1 text-[15px] text-muted">Excludes VAT. Delivery calculated at checkout.</p>
+              <p className="mt-1 text-[16px] text-muted">Excludes VAT. Delivery calculated at checkout.</p>
               <Link href="/checkout" onClick={() => setOpen(false)} className="btn mt-4 flex w-full justify-center bg-ink py-4 text-cream transition hover:bg-roast">
                 Checkout
               </Link>
@@ -468,7 +468,7 @@ const SORTS = {
 
 function Check({ label, count, checked, onChange }: { label: string; count?: number; checked: boolean; onChange: () => void }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-3 py-1.5 text-[15px]">
+    <label className="flex cursor-pointer items-center justify-between gap-3 py-1.5 text-[16px]">
       <span className="flex items-center gap-2.5">
         <input type="checkbox" checked={checked} onChange={onChange} className="size-4 accent-ink" />
         {label}
@@ -546,7 +546,7 @@ export function ShopGrid({ initialCat, initialSub, initialQ = "" }: { initialCat
             aria-label="Search products"
             className="h-11 min-w-0 flex-1 scroll-mt-40 rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 outline-none focus:border-ink sm:max-w-sm"
           />
-          <button onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} className="h-11 rounded-[var(--radius-ctl)] border border-line bg-paper px-4 text-[15px] font-medium lg:hidden">
+          <button onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} className="h-11 rounded-[var(--radius-ctl)] border border-line bg-paper px-4 text-[16px] font-medium lg:hidden">
             Filters{active ? ` (${active})` : ""}
           </button>
           <div className="ml-auto flex items-center gap-2">
@@ -652,29 +652,29 @@ export function TradeForm() {
       className="grid gap-3 sm:grid-cols-2"
     >
       <label>
-        <span className="mb-1.5 block text-[15px]">Your name</span>
+        <span className="mb-1.5 block text-[16px]">Your name</span>
         <input name="name" required autoComplete="name" className={field} />
       </label>
       <label>
-        <span className="mb-1.5 block text-[15px]">Business</span>
+        <span className="mb-1.5 block text-[16px]">Business</span>
         <input name="business" required autoComplete="organization" className={field} />
       </label>
       <label>
-        <span className="mb-1.5 block text-[15px]">Email</span>
+        <span className="mb-1.5 block text-[16px]">Email</span>
         <input name="email" type="email" required autoComplete="email" className={field} />
       </label>
       <label>
-        <span className="mb-1.5 block text-[15px]">Phone</span>
+        <span className="mb-1.5 block text-[16px]">Phone</span>
         <input name="phone" type="tel" autoComplete="tel" className={field} />
       </label>
       <div className="sm:col-span-2">
-        <span id="interest-label" className="mb-1.5 block text-[15px]">
+        <span id="interest-label" className="mb-1.5 block text-[16px]">
           Interested in
         </span>
         <Select labelledBy="interest-label" size="lg" name="interest" value={interest} onChange={setInterest} options={INTERESTS} />
       </div>
       <label className="sm:col-span-2">
-        <span className="mb-1.5 block text-[15px]">Sites, volumes and machines (optional)</span>
+        <span className="mb-1.5 block text-[16px]">Sites, volumes and machines (optional)</span>
         <textarea name="message" rows={4} className="w-full rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 py-3 text-ink outline-none focus:border-ink" />
       </label>
       <button className="h-12 rounded-[var(--radius-ctl)] bg-ink font-semibold text-white transition hover:bg-roast sm:col-span-2">Apply for a trade account</button>
@@ -747,11 +747,11 @@ export function GalleryCard({ p }: { p: Product }) {
     <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper">
       <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface">
         <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 72vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-        {p.tag && <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-ink">{p.tag}</span>}
+        {p.tag && <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1 text-[13px] font-semibold text-ink">{p.tag}</span>}
       </Link>
       <div className="flex flex-1 flex-col p-4 lg:p-5">
         {p.roast ? <Strength roast={p.roast} /> : <p className="text-[13px] text-muted">{p.origin}</p>}
-        <Link href={`/shop/${p.slug}`} className="mt-2 block text-[17px] font-semibold leading-snug hover:underline">
+        <Link href={`/shop/${p.slug}`} className="mt-2 block text-[18px] font-semibold leading-snug hover:underline">
           {p.name}
         </Link>
         <p className="mt-1.5 line-clamp-3 text-[14px] leading-relaxed text-muted">{p.blurb}</p>
@@ -808,7 +808,7 @@ export function CollectionRow({ title, sub, href, cta, items }: { title: string;
       <div className="flex items-end justify-between gap-6">
         <div>
           <h2 className="text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold tracking-tight">{title}</h2>
-          <p className="mt-1 text-muted">{sub}</p>
+          <p className="mt-4 text-muted">{sub}</p>
         </div>
         <Link href={href} className="btn hidden h-11 shrink-0 items-center bg-ink px-6 text-cream transition-colors hover:bg-roast sm:inline-flex">
           {cta}
@@ -818,7 +818,7 @@ export function CollectionRow({ title, sub, href, cta, items }: { title: string;
         ref={track}
         onScroll={update}
         data-stagger
-        className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-16 lg:scroll-px-16 lg:px-16 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-[40px] lg:scroll-px-[40px] lg:px-[40px] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((s) => (
           <div key={s} className="w-[74%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
@@ -949,7 +949,7 @@ export function Select({
         aria-labelledby={labelledBy}
         onClick={() => (open ? setOpen(false) : openAt(current))}
         onKeyDown={onKey}
-        className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-ctl)] border bg-paper pl-3.5 pr-3 text-left text-[15px] transition-colors ${
+        className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-ctl)] border bg-paper pl-3.5 pr-3 text-left text-[16px] transition-colors ${
           size === "lg" ? "h-12" : "h-11"
         } ${open ? "border-ink" : "border-line hover:border-ink/40"}`}
       >
@@ -977,7 +977,7 @@ export function Select({
             aria-selected={i === current}
             onPointerEnter={() => setActive(i)}
             onClick={() => choose(i)}
-            className={`flex cursor-pointer items-center justify-between gap-4 whitespace-nowrap px-3 py-2 text-[15px] ${i === active ? "bg-surface" : ""} ${
+            className={`flex cursor-pointer items-center justify-between gap-4 whitespace-nowrap px-3 py-2 text-[16px] ${i === active ? "bg-surface" : ""} ${
               i === current ? "font-semibold" : ""
             }`}
           >
@@ -1054,7 +1054,7 @@ export function MobileMenu() {
               <li key={t} style={{ transitionDelay: open ? `${40 + i * 40}ms` : "0ms" }} className={`transition-[opacity,transform] duration-200 ${open ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
                 <Link href={h} onClick={close} tabIndex={open ? 0 : -1} className="block rounded-[var(--radius-ctl)] px-2 py-3 hover:bg-cream/10">
                   <span className="display block text-4xl">{t}</span>
-                  <span className="mt-0.5 block text-[15px] text-cream/75">{d}</span>
+                  <span className="mt-0.5 block text-[16px] text-cream/75">{d}</span>
                 </Link>
               </li>
             ))}
@@ -1066,7 +1066,7 @@ export function MobileMenu() {
             <Link href="/shop" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-ink text-cream">
               Shop all products
             </Link>
-            <p className="pt-3 text-center text-[15px] text-cream/75">
+            <p className="pt-3 text-center text-[16px] text-cream/75">
               Trade desk <a href="tel:+442079460820" tabIndex={open ? 0 : -1} className="text-cream underline underline-offset-2">+44 20 7946 0820</a>
             </p>
           </div>
@@ -1123,7 +1123,7 @@ export function OriginExplorer({ slugs }: { slugs: string[] }) {
             role="tab"
             aria-selected={n === i}
             onClick={() => setI(n)}
-            className={`shrink-0 rounded-full px-4 py-2 text-[15px] transition-colors ${n === i ? "bg-copper font-semibold text-ink" : "bg-paper text-ink ring-1 ring-inset ring-line hover:ring-ink/40"}`}
+            className={`shrink-0 rounded-full px-4 py-2 text-[16px] transition-colors ${n === i ? "bg-copper font-semibold text-ink" : "bg-paper text-ink ring-1 ring-inset ring-line hover:ring-ink/40"}`}
           >
             {c.name.replace(/^(Maverick|Single Origin) /, "")}
           </button>

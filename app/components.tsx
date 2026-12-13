@@ -6,11 +6,11 @@ import { COMPANY } from "@/lib/products";
 export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-espresso text-cream">
-      <nav className="mx-auto flex h-[4.5rem] max-w-[1600px] items-center gap-6 px-5 md:px-10 lg:gap-8 lg:px-16" aria-label="Main">
+      <nav className="mx-auto flex h-[4.5rem] max-w-[1600px] items-center gap-6 px-5 md:px-10 lg:gap-8 lg:px-[40px]" aria-label="Main">
         <Link href="/" aria-label="Maverick Trading home" className="shrink-0">
           <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} sizes="146px" loading="eager" className="h-10 w-auto lg:h-11" />
         </Link>
-        <ul className="hidden items-center gap-6 text-[15px] text-cream/75 xl:flex">
+        <ul className="hidden items-center gap-6 text-[16px] text-cream/75 xl:flex">
           <li><Link href="/shop?cat=coffee" className="transition hover:text-white">Coffee</Link></li>
           <li><Link href="/shop?cat=machines" className="transition hover:text-white">Machines</Link></li>
           <li><Link href="/shop?cat=spices" className="transition hover:text-white">Spice</Link></li>
@@ -28,11 +28,11 @@ export function Header() {
               <circle cx="8.5" cy="8.5" r="6" />
               <path d="M13 13l5 5" strokeLinecap="round" />
             </svg>
-            <input id="header-q" name="q" type="search" placeholder="Search products or SKU" className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[15px] text-cream outline-none placeholder:text-cream/50" />
+            <input id="header-q" name="q" type="search" placeholder="Search products or SKU" className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[16px] text-cream outline-none placeholder:text-cream/50" />
           </div>
         </form>
 
-        <div className="ml-auto flex items-center gap-4 text-[15px] md:ml-0 lg:gap-5">
+        <div className="ml-auto flex items-center gap-4 text-[16px] md:ml-0 lg:gap-5">
           <Link href="/shop#search" aria-label="Search products" className="text-cream/75 hover:text-white md:hidden">
             <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <circle cx="8.5" cy="8.5" r="6" />
@@ -68,18 +68,18 @@ export function Footer() {
   ];
   return (
     <footer className="bg-espresso text-cream">
-      <div className="mx-auto max-w-[1600px] px-5 pt-14 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-[1600px] px-5 pt-14 md:px-10 lg:px-[40px]">
         <div className="grid gap-10 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Image src="/maverick-logo.png" alt="Maverick Trading" width={908} height={275} sizes="200px" className="h-auto w-full max-w-[200px]" />
-            <p className="mt-5 text-[15px] text-cream/75">Wholesale coffee, machines and Turkish spice for UK hospitality since 1998.</p>
-            <p className="mt-3 text-[15px] text-cream/75">{COMPANY.address}</p>
+            <p className="mt-5 text-[16px] text-cream/75">Wholesale coffee, machines and Turkish spice for UK hospitality since 1998.</p>
+            <p className="mt-3 text-[16px] text-cream/75">{COMPANY.address}</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6">
             {cols.map(([title, links]) => (
               <div key={title}>
                 <h3 className="text-[14px] font-semibold text-cream">{title}</h3>
-                <ul className="mt-3 space-y-2 text-[15px] text-cream/75">
+                <ul className="mt-3 space-y-2 text-[16px] text-cream/75">
                   {links.map(([t, h]) => (
                     <li key={t}>
                       <a href={h} className="transition hover:text-white">{t}</a>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
           <div className="lg:col-span-3">
             <h3 className="text-[14px] font-semibold text-cream">Monthly trade price list</h3>
-            <p className="mt-2 text-[15px] text-cream/75">New lots, machine stock and spice prices on the first of each month.</p>
+            <p className="mt-2 text-[16px] text-cream/75">New lots, machine stock and spice prices on the first of each month.</p>
             <div className="mt-4">
               <Newsletter />
             </div>

@@ -47,14 +47,14 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
   return (
     <>
-      <div className="mx-auto max-w-[1600px] px-5 pt-6 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-[1600px] px-5 pt-6 md:px-10 lg:px-[40px]">
         <nav className="text-[14px] text-muted" aria-label="Breadcrumb">
           <Link href="/shop" className="hover:text-ink">Shop</Link> /{" "}
           <Link href={`/shop?sub=${p.sub}`} className="hover:text-ink">{SUBS[p.sub].name}</Link> / <span className="text-ink">{p.name}</span>
         </nav>
       </div>
 
-      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-16 pt-5 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-16">
+      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-16 pt-5 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-[40px]">
         <div className="lg:col-span-6 lg:self-start">
           <div className="relative aspect-square overflow-hidden border border-line bg-surface sm:aspect-[4/3]">
             <Image src={p.image} alt={p.imageAlt} fill preload fetchPriority="high" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
@@ -78,10 +78,10 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
       </section>
 
       <section className="border-t border-line bg-paper">
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-12 md:px-10 lg:grid-cols-12 lg:px-16">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-12 md:px-10 lg:grid-cols-12 lg:px-[40px]">
           <div className="lg:col-span-6">
             <h2 className="mb-3 text-lg font-semibold">Specification</h2>
-            <table className="w-full border border-line text-left text-[15px]">
+            <table className="w-full border border-line text-left text-[16px]">
               <tbody>
                 {specs.map(([k, v]) => (
                   <tr key={k} className="border-b border-line align-top last:border-b-0" /* taste-skill-ignore: real table */>
@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
                     {/* ponytail: documents are requested by email until the PDFs exist; swap href for the file when available */}
                     <a
                       href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`${d}: ${p.name} (${p.sku})`)}`}
-                      className="flex items-center justify-between px-4 py-3 text-[15px] transition-colors hover:bg-surface"
+                      className="flex items-center justify-between px-4 py-3 text-[16px] transition-colors hover:bg-surface"
                     >
                       {d}
                       <span className="text-[14px] text-muted">Request PDF</span>
@@ -119,7 +119,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
       </section>
 
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 lg:px-16">
+        <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 lg:px-[40px]">
           <h2 className="text-[clamp(1.4rem,2vw,1.8rem)] font-semibold tracking-tight">Related products</h2>
           <div data-stagger className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
             {related.map((r) => (
