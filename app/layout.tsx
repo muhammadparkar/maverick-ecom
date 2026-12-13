@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Saira_Condensed, Montserrat } from "next/font/google";
+import { Saira_Condensed, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { CartProvider, CartDrawer } from "./client";
 import { Header, Footer } from "./components";
 
-// Saira Condensed echoes the heavy condensed MAVERICK wordmark; Montserrat matches "TRADING".
+// Saira Condensed for the brand moments (hero wordmark, buttons); IBM Plex Sans for everything people read.
 const saira = Saira_Condensed({ variable: "--font-saira", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
+const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: { default: "Maverick Trading: wholesale coffee, machines and Turkish spice", template: "%s · Maverick Trading" },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${saira.variable} ${montserrat.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${saira.variable} ${plex.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <CartProvider>
           <Header />

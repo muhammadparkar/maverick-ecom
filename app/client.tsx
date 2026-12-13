@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -8,14 +8,18 @@ import {
   getProduct,
   variantsFor,
   GRINDS,
-  CATEGORIES,
+  SUBS,
+  COMPANY,
+  tiersFor,
+  tierOff,
+  unitLabel,
   gbp,
   priceFor,
   defaultVariant,
   FREE_DELIVERY,
   type Product,
-  type Category,
   type Roast,
+  type Sub,
 } from "@/lib/products";
 import { ProductCard } from "./ui";
 
@@ -39,9 +43,12 @@ const CartCtx = createContext<Cart | null>(null);
 export const useCart = () => useContext(CartCtx)!;
 
 const KEY = "maverick-cart-v2";
+/** Unit price for a cart line, with the trade price break for the line's total quantity applied. */
 export const lineUnit = (l: Line) => {
   const p = getProduct(l.slug);
-  return p ? priceFor(p, l.variant) : 0;
+  if (!p) return 0;
+  const mult = variantsFor(p).find((v) => v.id === l.variant)?.mult ?? 1;
+  return Math.round(priceFor(p, l.variant) * (1 - tierOff(p, l.qty * mult)) * 100) / 100;
 };
 const sameLine = (a: Omit<Line, "qty">, b: Omit<Line, "qty">) => a.slug === b.slug && a.variant === b.variant && a.grind === b.grind;
 
@@ -217,16 +224,16 @@ export function CartDrawer() {
   );
 }
 
-function Stepper({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+function Stepper({ value, onChange, small }: { value: number; onChange: (n: number) => void; small?: boolean }) {
   return (
-    <div className="inline-flex h-10 items-center overflow-hidden rounded-[var(--radius-ctl)] bg-paper">
-      <button onClick={() => onChange(value - 1)} className="h-full w-9 text-lg hover:bg-ink/5" aria-label="Decrease quantity">
+    <div className={`inline-flex shrink-0 items-center overflow-hidden rounded-[var(--radius-ctl)] border border-line bg-paper ${small ? "h-10" : "h-12"}`}>
+      <button type="button" onClick={() => onChange(value - 1)} className="h-full w-8 text-lg text-muted hover:bg-surface hover:text-ink" aria-label="Decrease quantity">
         −
       </button>
-      <span className="w-8 text-center tabular-nums" aria-live="polite">
+      <span className="w-7 text-center tabular-nums" aria-live="polite">
         {value}
       </span>
-      <button onClick={() => onChange(value + 1)} className="h-full w-9 text-lg hover:bg-ink/5" aria-label="Increase quantity">
+      <button type="button" onClick={() => onChange(value + 1)} className="h-full w-8 text-lg text-muted hover:bg-surface hover:text-ink" aria-label="Increase quantity">
         +
       </button>
     </div>
@@ -235,50 +242,61 @@ function Stepper({ value, onChange }: { value: number; onChange: (n: number) => 
 
 /* ---------------- Buying ---------------- */
 
-export function QuickAdd({ p, dark }: { p: Product; dark?: boolean }) {
+/** Quantity + Add, used on cards and list rows. Adds the default pack without opening the cart. */
+export function AddToOrder({ p, compact }: { p: Product; compact?: boolean }) {
   const { add } = useCart();
+  const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const cls = `btn grid h-11 w-full place-items-center text-[0.95rem] transition sm:h-12 sm:text-[1.05rem] ${dark ? "bg-copper text-ink hover:bg-copper-light" : "bg-ink text-cream hover:bg-roast"}`;
   if (p.price === undefined)
     return (
-      <Link href="/#quote" className={cls}>
-        Request a demo
+      <Link href={`/shop/${p.slug}#quote`} className="flex h-10 w-full items-center justify-center rounded-[var(--radius-ctl)] border border-ink text-[14px] font-semibold transition hover:bg-ink hover:text-white">
+        Request a quote
       </Link>
     );
   const v = defaultVariant(p);
   const label = variantsFor(p).find((x) => x.id === v)!.label;
-  // Stack both labels in one grid cell and crossfade with a light blur, so the button never changes size.
+  // Both labels share one grid cell and crossfade, so the button never changes size.
   const layer = "col-start-1 row-start-1 transition-[opacity,filter] duration-200 ease-[ease]";
   return (
-    <button
-      onClick={() => {
-        add({ slug: p.slug, variant: v, grind: p.category === "coffee" ? "Whole bean" : undefined }, 1, false);
-        setAdded(true);
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => setAdded(false), 1400);
-      }}
-      className={cls}
-      aria-label={`Add ${p.name}, ${label}, to order`}
-    >
-      <span className={`${layer} ${added ? "opacity-0 blur-[2px]" : "opacity-100"}`}>Add {p.category === "machines" ? "to order" : label}</span>
-      <span className={`${layer} ${added ? "opacity-100" : "opacity-0 blur-[2px]"}`} aria-hidden={!added}>
-        Added ✓
-      </span>
-      <span className="sr-only" aria-live="polite">
-        {added ? `${p.name} added to your order` : ""}
-      </span>
-    </button>
+    <div className="flex gap-1.5">
+      {/* On narrow phone cards the stepper is hidden; quantity is set on the product page or in the cart. */}
+      <div className={compact ? "hidden sm:block" : ""}>
+        <Stepper small value={qty} onChange={(n) => setQty(Math.max(1, Math.min(999, n)))} />
+      </div>
+      <button
+        onClick={() => {
+          add({ slug: p.slug, variant: v, grind: p.category === "coffee" ? "Whole bean" : undefined }, qty, false);
+          setAdded(true);
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => setAdded(false), 1400);
+        }}
+        className="grid h-10 min-w-0 flex-1 place-items-center rounded-[var(--radius-ctl)] bg-ink px-2 text-[14px] font-semibold text-white transition hover:bg-roast"
+        aria-label={`Add ${qty} × ${p.name}, ${label}, to order`}
+      >
+        <span className={`${layer} ${added ? "opacity-0 blur-[2px]" : "opacity-100"}`}>{compact ? <>Add<span className="sm:hidden"> to order</span></> : `Add ${label}`}</span>
+        <span className={`${layer} ${added ? "opacity-100" : "opacity-0 blur-[2px]"}`} aria-hidden={!added}>
+          Added ✓
+        </span>
+        <span className="sr-only" aria-live="polite">
+          {added ? `${p.name} added to your order` : ""}
+        </span>
+      </button>
+    </div>
   );
 }
 
+/** Trade price breaks, with the row that applies to the current quantity highlighted. */
 export function BuyBox({ p }: { p: Product }) {
   const { add } = useCart();
   const [variant, setVariant] = useState(defaultVariant(p));
   const [grind, setGrind] = useState<string>(GRINDS[0]);
   const [qty, setQty] = useState(1);
-  const unit = priceFor(p, variant);
+  const line = { slug: p.slug, variant, grind: p.category === "coffee" ? grind : undefined, qty };
+  const unit = lineUnit(line);
+  const units = qty * (variantsFor(p).find((v) => v.id === variant)?.mult ?? 1);
+  const off = tierOff(p, units);
   // Phones: once the main add row scrolls away, a compact bar keeps the purchase in reach.
   const mainRow = useRef<HTMLDivElement>(null);
   const [showBar, setShowBar] = useState(false);
@@ -292,58 +310,120 @@ export function BuyBox({ p }: { p: Product }) {
 
   if (p.price === undefined)
     return (
-      <div className="space-y-3">
-        <p className="text-lg">Priced per installation. Our trade desk will quote, arrange a demo and survey your site.</p>
-        <Link href="/#quote" className="btn flex h-12 items-center justify-center bg-ink text-cream transition hover:bg-roast">
-          Request a demo
-        </Link>
+      <div id="quote" className="scroll-mt-24 space-y-3">
+        <p>Priced per installation. Our trade desk will quote, arrange a demo and survey your site.</p>
+        <a
+          href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Quote request: ${p.name} (${p.sku})`)}`}
+          className="flex h-12 items-center justify-center rounded-[var(--radius-ctl)] bg-ink font-semibold text-white transition hover:bg-roast"
+        >
+          Request a quote
+        </a>
+        <p className="text-[14px] text-muted">
+          Or call the trade desk on <a href={COMPANY.phoneHref} className="text-ink underline underline-offset-2">{COMPANY.phone}</a>.
+        </p>
       </div>
     );
 
+  const tiers = tiersFor(p);
+  const tierIdx = tiers.reduce((a, t, i) => (units >= t.min ? i : a), 0);
+  const next = tiers[tierIdx + 1];
+  const ul = unitLabel(p);
+  const plural = (n: number) => (n === 1 || ul === "kg" ? `${n} ${ul}` : `${n} ${ul}s`);
+  const variantLabel = variantsFor(p).find((v) => v.id === variant)?.label;
+  const LABEL = "text-[14px] font-semibold";
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {p.category !== "machines" && (
-      <fieldset>
-        <legend className="mb-3 font-semibold">Pack size</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {variantsFor(p).map((v) => (
-            <label
-              key={v.id}
-              className="flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[var(--radius-ctl)] bg-surface px-2 py-2.5 text-center sm:flex-row sm:justify-between sm:gap-3 sm:px-4 sm:py-3 sm:text-left transition hover:bg-[#ddd6cb] has-[:checked]:bg-ink has-[:checked]:text-cream has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper"
-            >
-              <input type="radio" name="variant" value={v.id} checked={variant === v.id} onChange={() => setVariant(v.id)} className="sr-only" />
-              <span className="whitespace-nowrap font-medium">{v.label}</span>
-              <span className="whitespace-nowrap text-[14px] tabular-nums opacity-80 sm:text-[15px]">{gbp(priceFor(p, v.id))}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+        <fieldset>
+          <legend className={`${LABEL} mb-2.5`}>Pack size</legend>
+          {/* Segmented control: outer radius 10 = inner 6 + 4 padding */}
+          <div className="grid grid-cols-3 gap-1 rounded-[10px] bg-surface p-1">
+            {variantsFor(p).map((v) => (
+              <label
+                key={v.id}
+                className="flex cursor-pointer flex-col items-center justify-center rounded-[var(--radius-ctl)] px-2 py-2.5 text-center text-muted transition-colors hover:text-ink has-[:checked]:bg-paper has-[:checked]:text-ink has-[:checked]:shadow-[0_1px_3px_rgb(26_21_18/0.12)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper"
+              >
+                <input type="radio" name="variant" value={v.id} checked={variant === v.id} onChange={() => setVariant(v.id)} className="sr-only" />
+                <span className="whitespace-nowrap font-semibold">{v.label}</span>
+                <span className="whitespace-nowrap text-[13px] tabular-nums">{gbp(priceFor(p, v.id))}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
       )}
 
       {p.category === "coffee" && (
-        <div>
-          <label htmlFor="grind" className="mb-3 block font-semibold">
-            Grind
-          </label>
-          <select id="grind" value={grind} onChange={(e) => setGrind(e.target.value)} className="h-12 w-full rounded-[var(--radius-ctl)] bg-surface px-4">
+        <fieldset>
+          <legend className={`${LABEL} mb-2.5`}>
+            Grind <span className="font-normal text-muted">· {grind}</span>
+          </legend>
+          <div className="flex flex-wrap gap-2">
             {GRINDS.map((g) => (
-              <option key={g}>{g}</option>
+              <label
+                key={g}
+                className="cursor-pointer rounded-full border border-line px-3.5 py-1.5 text-[14px] transition-colors hover:border-ink/40 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper"
+              >
+                <input type="radio" name="grind" value={g} checked={grind === g} onChange={() => setGrind(g)} className="sr-only" />
+                {g}
+              </label>
             ))}
-          </select>
-        </div>
+          </div>
+        </fieldset>
       )}
 
-      <div ref={mainRow} className="flex gap-2">
-        <Stepper value={qty} onChange={(n) => setQty(Math.max(1, Math.min(999, n)))} />
-        <button
-          onClick={() => add({ slug: p.slug, variant, grind: p.category === "coffee" ? grind : undefined }, qty)}
-          className="btn flex h-12 flex-1 items-center justify-center gap-3 bg-ink text-cream transition hover:bg-roast active:scale-[0.99]"
-        >
-          Add to order · <span className="tabular-nums">{gbp(unit * qty)}</span>
-        </button>
+      <div>
+        <div className="mb-3 flex items-baseline justify-between gap-4">
+          <p className={LABEL}>Trade price</p>
+          <p className="text-right text-[14px] text-muted" aria-live="polite">
+            {next ? (
+              <>
+                Add <span className="font-semibold text-ink">{plural(next.min - units)}</span> for {Math.round(next.off * 100)}% off
+              </>
+            ) : (
+              <span className="font-semibold text-copper-dark">Best trade price applied</span>
+            )}
+          </p>
+        </div>
+        <ol className="grid grid-cols-3 gap-2">
+          {tiers.map((t, i) => (
+            <li key={t.label} className={i === tierIdx ? "text-ink" : "text-muted"} aria-current={i === tierIdx ? "true" : undefined}>
+              <span className={`block h-1.5 rounded-full ${i <= tierIdx ? "bg-copper" : "bg-line"}`} />
+              <span className="mt-2 block text-[13px]">{t.label}</span>
+              <span className="block font-semibold tabular-nums">
+                {gbp(Math.round(p.price! * (1 - t.off) * 100) / 100)}
+                <span className="font-normal text-muted"> / {ul}</span>
+              </span>
+              {t.off > 0 && <span className="block text-[13px] text-copper-dark">−{Math.round(t.off * 100)}%</span>}
+            </li>
+          ))}
+        </ol>
       </div>
+
+      <div className="border-t border-line pt-6">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[14px] text-muted">Total ex. VAT</p>
+            <p className="text-[2rem] font-semibold leading-tight tabular-nums">{gbp(unit * qty)}</p>
+          </div>
+          <p className="pb-1 text-right text-[14px] text-muted">
+            {qty} × {variantLabel ?? ul}
+            {off > 0 && <span className="block text-copper-dark">{Math.round(off * 100)}% trade price</span>}
+          </p>
+        </div>
+        <div ref={mainRow} className="mt-4 flex gap-2">
+          <Stepper value={qty} onChange={(n) => setQty(Math.max(1, Math.min(999, n)))} />
+          <button
+            onClick={() => add(line, qty)}
+            className="flex h-12 flex-1 items-center justify-center rounded-[var(--radius-ctl)] bg-ink font-semibold text-white transition-colors hover:bg-roast"
+          >
+            Add to order
+          </button>
+        </div>
+      </div>
+
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 bg-paper px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden ${
           showBar ? "translate-y-0 transition-transform duration-[240ms] ease-[var(--ease-out)]" : "pointer-events-none translate-y-full transition-transform duration-[160ms]"
         }`}
         aria-hidden={!showBar}
@@ -353,126 +433,166 @@ export function BuyBox({ p }: { p: Product }) {
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold">{p.name}</p>
             <p className="text-[14px] text-muted">
-              {variantsFor(p).find((v) => v.id === variant)?.label} · {gbp(unit * qty)}
+              {qty} × {variantsFor(p).find((v) => v.id === variant)?.label} · {gbp(unit * qty)}
             </p>
           </div>
-          <button
-            tabIndex={showBar ? 0 : -1}
-            onClick={() => add({ slug: p.slug, variant, grind: p.category === "coffee" ? grind : undefined }, qty)}
-            className="btn h-12 shrink-0 bg-ink px-6 text-cream"
-          >
+          <button tabIndex={showBar ? 0 : -1} onClick={() => add(line, qty)} className="h-12 shrink-0 rounded-[var(--radius-ctl)] bg-ink px-5 font-semibold text-white">
             Add to order
           </button>
         </div>
       </div>
-      {p.category === "machines" && (
-        <p className="text-[15px] text-muted">
-          Need finance or a site survey first?{" "}
-          <Link href="/#quote" className="text-ink underline underline-offset-2">
-            Request a demo
-          </Link>
-          .
-        </p>
-      )}
     </div>
   );
 }
 
 /* ---------------- Shop ---------------- */
 
-const CATS: (Category | "all")[] = ["all", "coffee", "machines", "spices"];
+const SUB_ORDER: Sub[] = ["espresso", "single-origin", "machines", "grinders", "spice"];
+const CAT_SUBS: Record<string, Sub[]> = { coffee: ["espresso", "single-origin"], machines: ["machines", "grinders"], spices: ["spice"] };
 const SORTS = {
   featured: (a: Product, b: Product) => Number(!!b.tag) - Number(!!a.tag),
   "price-asc": (a: Product, b: Product) => (a.price ?? 1e9) - (b.price ?? 1e9),
   "price-desc": (a: Product, b: Product) => (b.price ?? 0) - (a.price ?? 0),
   name: (a: Product, b: Product) => a.name.localeCompare(b.name),
+  sku: (a: Product, b: Product) => a.sku.localeCompare(b.sku),
 };
 
-export function ShopGrid({ initialCat = "all" }: { initialCat?: string }) {
-  const [cat, setCat] = useState<Category | "all">(CATS.includes(initialCat as Category) ? (initialCat as Category) : "all");
+function Check({ label, count, checked, onChange }: { label: string; count?: number; checked: boolean; onChange: () => void }) {
+  return (
+    <label className="flex cursor-pointer items-center justify-between gap-3 py-1.5 text-[15px]">
+      <span className="flex items-center gap-2.5">
+        <input type="checkbox" checked={checked} onChange={onChange} className="size-4 accent-ink" />
+        {label}
+      </span>
+      {count !== undefined && <span className="text-[13px] tabular-nums text-muted">{count}</span>}
+    </label>
+  );
+}
+
+export function ShopGrid({ initialCat, initialSub, initialQ = "" }: { initialCat?: string; initialSub?: string; initialQ?: string }) {
+  const [subs, setSubs] = useState<Sub[]>(
+    initialSub && SUB_ORDER.includes(initialSub as Sub) ? [initialSub as Sub] : initialCat && CAT_SUBS[initialCat] ? CAT_SUBS[initialCat] : [],
+  );
+  const [roasts, setRoasts] = useState<Roast[]>([]);
+  const [inStock, setInStock] = useState(false);
   const [sort, setSort] = useState<keyof typeof SORTS>("featured");
-  const [q, setQ] = useState("");
-  const [roast, setRoast] = useState<Roast | "All">("All");
+  const [q, setQ] = useState(initialQ);
+  const [view, setView] = useState<"grid" | "list">("grid");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   const needle = q.trim().toLowerCase();
   const list = products
     .filter(
       (p) =>
-        (cat === "all" || p.category === cat) &&
-        (roast === "All" || p.roast === roast) &&
-        [p.name, p.origin, p.blurb, ...(p.notes ?? []), ...(p.blend ?? [])].join(" ").toLowerCase().includes(needle),
+        (!subs.length || subs.includes(p.sub)) &&
+        (!roasts.length || (p.roast && roasts.includes(p.roast))) &&
+        (!inStock || p.stock === "in") &&
+        [p.name, p.sku, p.origin, p.blurb, ...(p.notes ?? []), ...(p.blend ?? [])].join(" ").toLowerCase().includes(needle),
     )
     .sort(SORTS[sort]);
+  const active = subs.length + roasts.length + (inStock ? 1 : 0);
+  const clear = () => (setSubs([]), setRoasts([]), setInStock(false), setQ(""));
+
+  const filters = (
+    <div className="space-y-6">
+      <div>
+        <h3 className="mb-1 text-[14px] font-semibold">Category</h3>
+        {SUB_ORDER.map((s) => (
+          <Check key={s} label={SUBS[s].name} count={products.filter((p) => p.sub === s).length} checked={subs.includes(s)} onChange={() => setSubs((x) => toggle(x, s))} />
+        ))}
+      </div>
+      <div>
+        <h3 className="mb-1 text-[14px] font-semibold">Roast</h3>
+        {(["Light", "Medium", "Dark"] as Roast[]).map((r) => (
+          <Check key={r} label={r} count={products.filter((p) => p.roast === r).length} checked={roasts.includes(r)} onChange={() => setRoasts((x) => toggle(x, r))} />
+        ))}
+      </div>
+      <div>
+        <h3 className="mb-1 text-[14px] font-semibold">Availability</h3>
+        <Check label="In stock only" checked={inStock} onChange={() => setInStock((v) => !v)} />
+      </div>
+      {active > 0 && (
+        <button onClick={clear} className="text-[14px] font-medium underline underline-offset-2">
+          Clear all filters
+        </button>
+      )}
+    </div>
+  );
 
   return (
-    <>
-      <div className="-mx-5 bg-paper px-5 py-3 sm:sticky sm:top-[4.5rem] sm:z-20 md:-mx-10 md:px-10 lg:-mx-16 lg:px-16">
-        <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-          {/* Category chips: one swipeable row on phones */}
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-            {CATS.map((c) => (
-              <button
-                key={c}
-                onClick={() => (setCat(c), setRoast("All"))}
-                aria-pressed={cat === c}
-                className={`h-11 shrink-0 rounded-[var(--radius-ctl)] px-4 text-[15px] font-medium transition ${cat === c ? "bg-ink text-cream" : "bg-surface hover:bg-[#ddd6cb]"}`}
-              >
-                {c === "all" ? "All products" : CATEGORIES[c].name}
-              </button>
-            ))}
-          </div>
-          {cat === "coffee" && (
-            <div className="grid grid-cols-4 gap-2 sm:flex">
-              {(["All", "Light", "Medium", "Dark"] as const).map((r) => (
-                <button
-                  key={r}
-                  onClick={() => setRoast(r)}
-                  aria-pressed={roast === r}
-                  className={`h-10 rounded-[var(--radius-ctl)] px-2 text-[15px] transition sm:px-4 ${roast === r ? "bg-copper text-ink" : "bg-surface/60 hover:bg-surface"}`}
-                >
-                  {r === "All" ? "Any" : r}
+    <div className="grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-10">
+      <aside className="hidden lg:block" aria-label="Filters">
+        <div className="sticky top-24">{filters}</div>
+      </aside>
+
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
+          <input
+            id="search"
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search by name, SKU or origin"
+            aria-label="Search products"
+            className="h-11 min-w-0 flex-1 scroll-mt-40 rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 outline-none focus:border-ink sm:max-w-sm"
+          />
+          <button onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} className="h-11 rounded-[var(--radius-ctl)] border border-line bg-paper px-4 text-[15px] font-medium lg:hidden">
+            Filters{active ? ` (${active})` : ""}
+          </button>
+          <div className="ml-auto flex items-center gap-2">
+            <p className="hidden text-[14px] text-muted sm:block" aria-live="polite">
+              {list.length} {list.length === 1 ? "product" : "products"}
+            </p>
+            <Select
+              ariaLabel="Sort products"
+              className="w-48"
+              value={sort}
+              onChange={(v) => setSort(v as keyof typeof SORTS)}
+              options={[
+                { value: "featured", label: "Sort: Featured" },
+                { value: "name", label: "Name, A to Z" },
+                { value: "sku", label: "SKU" },
+                { value: "price-asc", label: "Price, low to high" },
+                { value: "price-desc", label: "Price, high to low" },
+              ]}
+            />
+            <div className="hidden overflow-hidden rounded-[var(--radius-ctl)] border border-line sm:flex" role="group" aria-label="View">
+              {(["grid", "list"] as const).map((v) => (
+                <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`h-11 px-3.5 text-[14px] font-medium ${view === v ? "bg-ink text-white" : "bg-paper hover:bg-surface"}`}>
+                  {v === "grid" ? "Grid" : "List"}
                 </button>
               ))}
             </div>
-          )}
-          {/* Search and sort share one row */}
-          <div className="flex gap-2 lg:ml-auto">
-            <input
-              id="search"
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search products"
-              aria-label="Search products"
-              className="h-11 min-w-0 flex-1 scroll-mt-40 rounded-[var(--radius-ctl)] bg-surface px-4 outline-none focus:ring-2 focus:ring-copper lg:w-64 lg:flex-none"
-            />
-            <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} className="h-11 w-[9.5rem] shrink-0 rounded-[var(--radius-ctl)] bg-surface px-3 text-[15px]" aria-label="Sort products">
-              <option value="featured">Featured</option>
-              <option value="name">Name, A to Z</option>
-              <option value="price-asc">Price, low to high</option>
-              <option value="price-desc">Price, high to low</option>
-            </select>
           </div>
         </div>
+        {filtersOpen && <div className="border-b border-line py-5 lg:hidden">{filters}</div>}
+        <p className="mt-4 text-[14px] text-muted sm:hidden">
+          {list.length} {list.length === 1 ? "product" : "products"}
+        </p>
+
+        {list.length === 0 ? (
+          <div className="py-20 text-center">
+            <p className="text-xl font-semibold">No products match these filters</p>
+            <button onClick={clear} className="mt-5 h-11 rounded-[var(--radius-ctl)] bg-ink px-5 font-semibold text-white">
+              Clear filters
+            </button>
+          </div>
+        ) : view === "list" ? (
+          <div className="mt-2">
+            {list.map((p) => (
+              <ProductCard key={p.slug} p={p} layout="row" />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 xl:grid-cols-3">
+            {list.map((p) => (
+              <GalleryCard key={p.slug} p={p} />
+            ))}
+          </div>
+        )}
       </div>
-      <p className="mt-6 text-[15px] text-muted" aria-live="polite">
-        {list.length} {list.length === 1 ? "product" : "products"}
-      </p>
-      {list.length ? (
-        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-12 sm:gap-x-5 lg:grid-cols-4">
-          {list.map((p) => (
-            <ProductCard key={p.slug} p={p} />
-          ))}
-        </div>
-      ) : (
-        <div className="py-24 text-center">
-          <p className="display text-3xl">No products match that search</p>
-          <button onClick={() => (setCat("all"), setQ(""), setRoast("All"))} className="btn mt-6 bg-ink px-6 py-3.5 text-cream">
-            Clear filters
-          </button>
-        </div>
-      )}
-    </>
+    </div>
   );
 }
 
@@ -498,13 +618,16 @@ export function Newsletter() {
   );
 }
 
+const INTERESTS = ["Coffee beans", "Machines and servicing", "Turkish spice", "Private-label packaging", "Everything for a new site"];
+
 export function TradeForm() {
   const [sent, setSent] = useState<string | null>(null);
-  const field = "h-12 w-full rounded-[var(--radius-ctl)] bg-cream px-4 text-ink outline-none focus:ring-2 focus:ring-copper";
+  const [interest, setInterest] = useState(INTERESTS[0]);
+  const field = "h-12 w-full rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 text-ink outline-none focus:border-ink";
   if (sent)
     return (
-      <div className="rounded-[var(--radius-media)] bg-cream p-8 text-ink">
-        <p className="display text-3xl">Request received</p>
+      <div className="rounded-[var(--radius-media)] border border-line bg-paper p-8 text-ink">
+        <p className="text-2xl font-semibold">Application received</p>
         <p className="mt-3">
           Thank you, {sent}. Our trade desk will be in touch within one working day, with a cupping sample pack for new accounts.
         </p>
@@ -535,294 +658,282 @@ export function TradeForm() {
         <span className="mb-1.5 block text-[15px]">Phone</span>
         <input name="phone" type="tel" autoComplete="tel" className={field} />
       </label>
+      <div className="sm:col-span-2">
+        <span id="interest-label" className="mb-1.5 block text-[15px]">
+          Interested in
+        </span>
+        <Select labelledBy="interest-label" size="lg" name="interest" value={interest} onChange={setInterest} options={INTERESTS} />
+      </div>
       <label className="sm:col-span-2">
-        <span className="mb-1.5 block text-[15px]">Interested in</span>
-        <select name="interest" className={field}>
-          <option>Coffee beans</option>
-          <option>Machines and servicing</option>
-          <option>Turkish spice</option>
-          <option>Private-label packaging</option>
-          <option>Everything for a new site</option>
-        </select>
+        <span className="mb-1.5 block text-[15px]">Sites, volumes and machines (optional)</span>
+        <textarea name="message" rows={4} className="w-full rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 py-3 text-ink outline-none focus:border-ink" />
       </label>
-      <label className="sm:col-span-2">
-        <span className="mb-1.5 block text-[15px]">Tell us about your bar</span>
-        <textarea name="message" rows={4} className="w-full rounded-[var(--radius-ctl)] bg-cream px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-copper" />
-      </label>
-      <button className="btn h-14 bg-copper text-ink transition hover:bg-copper-light sm:col-span-2">Send request</button>
+      <button className="h-12 rounded-[var(--radius-ctl)] bg-ink font-semibold text-white transition hover:bg-roast sm:col-span-2">Apply for a trade account</button>
     </form>
   );
 }
 
-/* ---------------- Home: coffee range with roast filter ---------------- */
+/* ---------------- Collection carousel (gallery rows) ---------------- */
 
-export function CoffeeRange() {
-  const [roast, setRoast] = useState<Roast | "All">("All");
-  const list = products.filter((p) => p.category === "coffee" && (roast === "All" || p.roast === roast));
+/** Round quick-add on the product image: adds the default pack without opening the cart. */
+function QuickAddIcon({ p }: { p: Product }) {
+  const { add } = useCart();
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  if (p.price === undefined) return null;
+  const v = defaultVariant(p);
   return (
-    <>
-      <div className="mt-10 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Filter by roast">
-        {(["All", "Light", "Medium", "Dark"] as const).map((r) => (
-          <button
-            key={r}
-            onClick={() => setRoast(r)}
-            aria-pressed={roast === r}
-            className={`h-11 rounded-[var(--radius-ctl)] px-2 text-[15px] font-medium transition sm:px-5 ${roast === r ? "bg-copper text-ink" : "bg-roast text-cream hover:bg-[#3a271b]"}`}
-          >
-            {r === "All" ? <>All<span className="hidden sm:inline"> roasts</span></> : r}
-          </button>
-        ))}
-      </div>
-      <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-14 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-3">
-        {list.map((p) => (
-          <ProductCard key={p.slug} p={p} dark />
-        ))}
-      </div>
-    </>
+    <button
+      onClick={(e) => {
+        e.preventDefault();
+        add({ slug: p.slug, variant: v, grind: p.category === "coffee" ? "Whole bean" : undefined }, 1, false);
+        setAdded(true);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setAdded(false), 1400);
+      }}
+      aria-label={added ? `${p.name} added` : `Quick add ${p.name}, ${variantsFor(p).find((x) => x.id === v)!.label}`}
+      className={`absolute bottom-3 right-3 grid size-9 place-items-center rounded-full transition-colors ${added ? "bg-ink text-white" : "bg-paper/90 text-ink hover:bg-ink hover:text-white"}`}
+    >
+      {added ? (
+        <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+          <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2M12 11.5v5M9.5 14h5" strokeLinecap="round" />
+        </svg>
+      )}
+    </button>
   );
 }
 
-/* ---------------- Home: machine selector ---------------- */
-
-export function MachineSelector() {
-  const machines = products.filter((p) => p.category === "machines");
-  const [i, setI] = useState(0);
-  const m = machines[i];
+export function GalleryCard({ p }: { p: Product }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-roast lg:col-span-6">
-        {machines.map((x, j) => (
-          <Image
-            key={x.slug}
-            src={x.image}
-            alt={x.imageAlt}
-            fill
-            sizes="(min-width:1024px) 45vw, 100vw"
-            className={`object-cover transition-[opacity,filter] duration-300 ease-[ease] ${j === i ? "opacity-100 blur-0" : "opacity-0 blur-[3px]"}`}
-          />
-        ))}
+    <article className="group">
+      <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-surface">
+        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 31vw, 46vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+        {p.tag && <span className="absolute left-2.5 top-2.5 rounded-[var(--radius-tag)] bg-ink px-2 py-0.5 text-[12px] font-semibold text-white">{p.tag}</span>}
+        <QuickAddIcon p={p} />
+      </Link>
+      <Link href={`/shop/${p.slug}`} className="mt-3 block text-[15px] font-medium leading-snug hover:underline">
+        {p.name}
+      </Link>
+      <p className="mt-1 text-[14px] tabular-nums text-muted">
+        {p.price === undefined ? "Price on request" : <>{p.category === "machines" ? "From " : ""}<span className="font-medium text-ink">{gbp(p.price)}</span> / {unitLabel(p)}</>}
+      </p>
+    </article>
+  );
+}
+
+/** Centred title between ‹ › arrows, "View all" beneath, and a snap-scrolling row of cards that peeks past the edge. */
+export function CollectionRow({ title, href, items }: { title: string; href: string; items: string[] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false, fits: false });
+  const update = () => {
+    const el = track.current;
+    if (el)
+      setEdge({
+        start: el.scrollLeft < 8,
+        end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8,
+        // all cards visible: centre them and hide the arrows
+        fits: el.scrollWidth <= el.clientWidth + 1,
+      });
+  };
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: "smooth" });
+  const arrow = "grid size-9 place-items-center rounded-full text-ink transition hover:bg-surface disabled:opacity-25 disabled:hover:bg-transparent";
+
+  return (
+    <div>
+      <div className="flex items-center justify-center gap-3">
+        <button onClick={() => go(-1)} disabled={edge.start} className={`${arrow} ${edge.fits ? "invisible" : ""}`} aria-label={`Previous ${title}`}>
+          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12.5 5l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <h2 className="text-center text-[clamp(1.5rem,2.2vw,2rem)] font-semibold tracking-tight">{title}</h2>
+        <button onClick={() => go(1)} disabled={edge.end} className={`${arrow} ${edge.fits ? "invisible" : ""}`} aria-label={`Next ${title}`}>
+          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
       </div>
-      <div className="lg:col-span-5 lg:col-start-8">
-        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Machines">
-          {machines.map((x, j) => (
-            <button
-              key={x.slug}
-              role="tab"
-              aria-selected={j === i}
-              onClick={() => setI(j)}
-              className={`h-11 rounded-[var(--radius-ctl)] px-4 text-[15px] font-medium transition ${j === i ? "bg-ink text-cream" : "bg-surface hover:bg-[#ddcfba]"}`}
-            >
-              {x.name.replace("Maverick ", "")}
-            </button>
-          ))}
-        </div>
-        <h3 className="display mt-8 text-[clamp(2.25rem,3.6vw,3.25rem)]">{m.name}</h3>
-        <p className="mt-3 max-w-[44ch] text-lg leading-relaxed">{m.blurb}</p>
-        <dl className="mt-8 grid grid-cols-[8rem_1fr] gap-y-3 rounded-[var(--radius-media)] bg-surface p-6">
-          {m.specs!.map(([k, v]) => (
-            <div key={k} className="contents">
-              <dt className="text-muted">{k}</dt>
-              <dd className="font-medium">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-6 text-xl">{m.price ? <>Trade price from <strong className="tabular-nums">{gbp(m.price)}</strong></> : "Priced per installation"}</p>
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <Link href="/#quote" className="btn bg-ink px-4 py-4 text-center text-cream transition hover:bg-roast sm:px-7">
-            Request a demo
-          </Link>
-          <Link href={`/shop/${m.slug}`} className="btn bg-surface px-4 py-4 text-center transition hover:bg-[#ddcfba] sm:px-7">
-            Full specification
-          </Link>
-        </div>
+      <p className="mt-1 text-center">
+        <Link href={href} className="text-[15px] text-muted underline decoration-copper decoration-2 underline-offset-[6px] transition-colors hover:text-ink">
+          View all
+        </Link>
+      </p>
+      <div
+        ref={track}
+        onScroll={update}
+        className={`-mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto ${edge.fits ? "justify-center" : ""} scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:gap-4 md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-16 lg:scroll-px-16 lg:px-16 [&::-webkit-scrollbar]:hidden`}
+      >
+        {items.map((s) => (
+          <div key={s} className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-[22.5%]">
+            <GalleryCard p={getProduct(s)!} />
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-/* ---------------- Process illustrations ---------------- */
+/* ---------------- Select ---------------- */
+
+type Opt = { value: string; label: string };
 
 /**
- * Technical line drawings of the four steps, animated with SVG SMIL so motion paths and
- * rotations stay exact. Paused for visitors who prefer reduced motion.
+ * Styled single-select dropdown (ARIA combobox + listbox) that replaces the native <select>.
+ * Keyboard: ↑/↓ to move, Home/End, Enter/Space to choose, Esc to close, type a letter to jump.
+ * `name` renders a hidden input so it still submits with a <form>.
  */
-export function ProcessArt({ step }: { step: "sourced" | "roasted" | "engineered" | "delivered" }) {
-  const ref = useRef<SVGSVGElement>(null);
+export function Select({
+  value,
+  onChange,
+  options,
+  name,
+  ariaLabel,
+  labelledBy,
+  className = "",
+  size = "md",
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: (string | Opt)[];
+  name?: string;
+  ariaLabel?: string;
+  labelledBy?: string;
+  className?: string;
+  size?: "md" | "lg";
+}) {
+  const opts: Opt[] = options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
+  const current = Math.max(0, opts.findIndex((o) => o.value === value));
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(current);
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const id = useId();
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) ref.current?.pauseAnimations();
-  }, []);
-  const ink = { fill: "none", stroke: "var(--color-ink)", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  const copper = "var(--color-copper-dark)";
-  const bean = (x: number, y: number, r = 0, k = 0) => (
-    <g key={`${x}-${y}-${k}`} transform={`translate(${x} ${y}) rotate(${r})`}>
-      <ellipse rx="3.2" ry="4.4" fill={copper} />
-      <path d="M0 -3.8c-1.4 1.8 1.4 5.8 0 7.6" stroke="var(--color-cream)" strokeWidth="0.8" fill="none" />
-    </g>
-  );
+    if (!open) return;
+    const away = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) list.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  const choose = (i: number) => {
+    onChange(opts[i].value);
+    setOpen(false);
+  };
+  const openAt = (i: number) => {
+    setActive(i);
+    setOpen(true);
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    const last = opts.length - 1;
+    if (!open) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        openAt(current);
+      }
+      return;
+    }
+    const move: Record<string, () => void> = {
+      ArrowDown: () => setActive((a) => Math.min(last, a + 1)),
+      ArrowUp: () => setActive((a) => Math.max(0, a - 1)),
+      Home: () => setActive(0),
+      End: () => setActive(last),
+      Enter: () => choose(active),
+      " ": () => choose(active),
+      Escape: () => setOpen(false),
+    };
+    if (move[e.key]) {
+      e.preventDefault();
+      move[e.key]();
+    }
+    else if (e.key === "Tab") setOpen(false);
+    else if (e.key.length === 1) {
+      const k = e.key.toLowerCase();
+      const n = opts.findIndex((o, i) => i > active && o.label.toLowerCase().startsWith(k));
+      const m = n >= 0 ? n : opts.findIndex((o) => o.label.toLowerCase().startsWith(k));
+      if (m >= 0) setActive(m);
+    }
+  };
 
   return (
-    <svg ref={ref} viewBox="0 0 200 120" className="h-36 w-full" aria-hidden>
-      {step === "sourced" && (
-        <g {...ink}>
-          {/* jute sack */}
-          <path d="M60 112c-5-20-5-40 3-53 3-5 7-8 10-10h54c3 2 7 5 10 10 8 13 8 33 3 53z" />
-          <ellipse cx="100" cy="49" rx="27" ry="4.5" />
-          <path d="M66 72h68M64 92h72" strokeDasharray="1.5 3" strokeWidth="1" opacity=".55" />
-          <text x="100" y="84" textAnchor="middle" fontSize="8" letterSpacing="1.2" fill="var(--color-ink)" stroke="none" fontFamily="var(--font-display)" fontWeight="600">
-            COLOMBIA · HUILA
-          </text>
-          <text x="100" y="104" textAnchor="middle" fontSize="6" letterSpacing="1" fill="var(--color-muted)" stroke="none" fontFamily="var(--font-display)">
-            GREEN COFFEE · 70 KG
-          </text>
-          {bean(92, 46, 30)}
-          {bean(101, 45, -20)}
-          {bean(109, 46, 50)}
-          {/* scoop */}
-          <path d="M150 6l26-8M122 30c-4-6-3-13 2-17l26-7 4 14c1 6-3 11-9 12z" />
-          {/* falling beans */}
-          {[0, 0.6, 1.2].map((d, i) => (
-            <g key={i}>
-              {bean(0, 0, 0, i)}
-              <animateMotion dur="1.8s" begin={`${d}s`} repeatCount="indefinite" path="M124 30 C118 34 108 38 102 46" keyTimes="0;1" keySplines=".5 0 .9 .6" calcMode="spline" />
-              <animateTransform attributeName="transform" type="rotate" additive="sum" from="0" to="220" dur="1.8s" begin={`${d}s`} repeatCount="indefinite" />
-            </g>
-          ))}
-        </g>
-      )}
-
-      {step === "roasted" && (
-        <g {...ink}>
-          {/* hopper and neck */}
-          <path d="M66 8h34l-9 16H75z" />
-          <path d="M79 24v8M87 24v8" />
-          {/* drum housing */}
-          <rect x="52" y="32" width="64" height="44" rx="5" />
-          <circle cx="78" cy="54" r="14" />
-          <circle cx="78" cy="54" r="10" strokeWidth="1" opacity=".6" />
-          <path d="M64 54h-6" strokeWidth="2.2" />
-          <circle cx="104" cy="42" r="3.5" />
-          <path d="M104 48v20" strokeDasharray="2 2" strokeWidth="1" opacity=".6" />
-          {/* chimney and smoke */}
-          <path d="M116 44h10V6h6v70h-6" />
-          {[0, 1.2].map((d, i) => (
-            <path key={i} d="M129 4c-3-4 3-6 0-10" stroke="var(--color-muted)" strokeWidth="1" opacity="0">
-              <animate attributeName="opacity" values="0;.7;0" dur="2.4s" begin={`${d}s`} repeatCount="indefinite" />
-              <animateTransform attributeName="transform" type="translate" values="0 6;2 -4" dur="2.4s" begin={`${d}s`} repeatCount="indefinite" />
-            </path>
-          ))}
-          {/* stand */}
-          <path d="M58 76v36M110 76v36M52 112h64" />
-          {/* chute into cooling tray */}
-          <path d="M70 66l-12 16M78 68l-12 16" />
-          {[0, 0.5, 1].map((d, i) => (
-            <g key={i}>
-              {bean(0, 0, 0, i)}
-              <animateMotion dur="1.5s" begin={`${d}s`} repeatCount="indefinite" path="M72 66 L60 86 L58 92" />
-            </g>
-          ))}
-          {/* cooling tray in perspective with rotating stirring arm */}
-          <path d="M18 92v8c0 4 18 8 40 8s40-4 40-8v-8" />
-          <ellipse cx="58" cy="92" rx="40" ry="8" fill="var(--color-cream)" />
-          {[[38, 93, 20], [46, 96, -30], [68, 95, 60], [76, 91, -10], [56, 90, 40], [84, 94, 15]].map(([x, y, r], i) => bean(x, y, r, i + 10))}
-          <g transform="translate(58 92) scale(1 .2)">
-            <g>
-              <path d="M-34 0H34M0 -34V34" stroke="var(--color-ink)" strokeWidth="1.6" />
-              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite" />
-            </g>
-          </g>
-          <path d="M58 92v-16" />
-        </g>
-      )}
-
-      {step === "engineered" && (
-        <g {...ink}>
-          {/* machine head */}
-          <path d="M30 6h140v28H30z" />
-          <path d="M30 14h140" strokeWidth="1" opacity=".5" />
-          {/* pressure gauge */}
-          <circle cx="146" cy="22" r="9" />
-          {[-120, -60, 0, 60, 120].map((a) => (
-            <path key={a} d="M146 14.5v2" transform={`rotate(${a} 146 22)`} strokeWidth="1" />
-          ))}
-          <path d="M146 22v-6.5" stroke={copper} strokeWidth="1.6">
-            <animateTransform attributeName="transform" type="rotate" values="-120 146 22;45 146 22;38 146 22;42 146 22;40 146 22;-120 146 22" keyTimes="0;.25;.35;.45;.9;1" dur="6s" repeatCount="indefinite" />
-          </path>
-          {/* group head and portafilter */}
-          <path d="M80 34h40v6H80z" />
-          <path d="M76 40h48l-3 9H79z" />
-          <path d="M124 43h44c3 0 3 4 0 4h-44" />
-          <path d="M92 49v5M108 49v5" />
-          {/* twin streams */}
-          {[92, 108].map((x) => (
-            <path key={x} d={`M${x} 55V${x === 92 ? 86 : 86}`} stroke={copper} strokeWidth="1.4" strokeDasharray="4 3">
-              <animate attributeName="stroke-dashoffset" from="14" to="0" dur=".6s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.85;.9;1" dur="6s" repeatCount="indefinite" />
-            </path>
-          ))}
-          {/* demitasse with rising crema */}
-          <clipPath id="cup">
-            <path d="M84 86h32l-3 14c-1 4-5 5-13 5s-12-1-13-5z" />
-          </clipPath>
-          <rect x="84" y="105" width="32" height="20" fill={copper} clipPath="url(#cup)">
-            <animate attributeName="y" values="105;105;93;93;105" keyTimes="0;.1;.85;.95;1" dur="6s" repeatCount="indefinite" />
-          </rect>
-          <path d="M84 86h32l-3 14c-1 4-5 5-13 5s-12-1-13-5z" />
-          <path d="M115 90h3a4 4 0 0 1 0 8h-5" />
-          <path d="M76 108h48" />
-          {/* drip tray */}
-          <path d="M40 112h120M40 116h120" />
-          {[48, 60, 72, 128, 140, 152].map((x) => (
-            <path key={x} d={`M${x} 112v4`} strokeWidth="1" opacity=".6" />
-          ))}
-        </g>
-      )}
-
-      {step === "delivered" && (
-        <g {...ink}>
-          {/* wharf roastery: sawtooth roof */}
-          <path d="M10 104V72l16-10v10l16-10v10l16-10v42" />
-          <path d="M22 104V88h12v16M44 82h8v8h-8z" />
-          <path d="M52 62V50h4v6" />
-          {/* café */}
-          <path d="M146 104V74h44v30" />
-          <path d="M142 74l4-10h44l4 10z" />
-          <path d="M150 64l-4 10M160 64l-2 10M170 64v10M180 64l2 10" strokeWidth="1" opacity=".7" />
-          <path d="M152 104V86h12v18M170 84h14v10h-14z" />
-          <path d="M175 81h4c0 3-1 4-2 4s-2-1-2-4zM179 82h1a1 1 0 0 1 0 2h-1" strokeWidth="1" />
-          {/* ground */}
-          <path d="M4 104h192" />
-          {/* route */}
-          {/* road with lane markings moving under the van */}
-          <path d="M58 110h90" strokeDasharray="6 5" stroke="var(--color-muted)" strokeWidth="1.2">
-            <animate attributeName="stroke-dashoffset" from="0" to="22" dur="1s" repeatCount="indefinite" />
-          </path>
-          <path id="route" d="M60 104H144" stroke="none" />
-          {/* van following the route */}
-          <g>
-            <g transform="translate(-9 -14)">
-              <path d="M1 3h10v8H1zM11 6h4l3 3v2h-7z" fill="var(--color-cream)" stroke="var(--color-ink)" strokeWidth="1.2" />
-              <circle cx="5" cy="12" r="1.8" fill="var(--color-ink)" />
-              <circle cx="14" cy="12" r="1.8" fill="var(--color-ink)" />
-              <ellipse cx="6" cy="7" rx="1.6" ry="2.2" fill={copper} />
-            </g>
-            <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear">
-              <mpath href="#route" />
-            </animateMotion>
-          </g>
-        </g>
-      )}
-    </svg>
+    <div ref={root} className={`relative ${className}`}>
+      {name && <input type="hidden" name={name} value={opts[current]?.value ?? ""} />}
+      <button
+        type="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-list`}
+        aria-activedescendant={open ? `${id}-${active}` : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={labelledBy}
+        onClick={() => (open ? setOpen(false) : openAt(current))}
+        onKeyDown={onKey}
+        className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-ctl)] border bg-paper pl-3.5 pr-3 text-left text-[15px] transition-colors ${
+          size === "lg" ? "h-12" : "h-11"
+        } ${open ? "border-ink" : "border-line hover:border-ink/40"}`}
+      >
+        <span className="truncate">{opts[current]?.label}</span>
+        <svg viewBox="0 0 20 20" className={`size-4 shrink-0 text-muted transition-transform duration-150 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <ul
+        ref={list}
+        id={`${id}-list`}
+        role="listbox"
+        tabIndex={-1}
+        aria-label={ariaLabel}
+        aria-labelledby={labelledBy}
+        className={`absolute left-0 top-full z-30 mt-1 max-h-72 min-w-full origin-top overflow-auto rounded-[var(--radius-ctl)] border border-line bg-paper p-1 shadow-[0_12px_32px_rgb(26_21_18/0.14)] transition-[opacity,transform,visibility] ${
+          open ? "visible scale-100 opacity-100 duration-150 ease-[var(--ease-out)]" : "invisible scale-[0.97] opacity-0 duration-100"
+        }`}
+      >
+        {opts.map((o, i) => (
+          <li
+            key={o.value}
+            id={`${id}-${i}`}
+            role="option"
+            aria-selected={i === current}
+            onPointerEnter={() => setActive(i)}
+            onClick={() => choose(i)}
+            className={`flex cursor-pointer items-center justify-between gap-4 whitespace-nowrap rounded-[4px] px-3 py-2 text-[15px] ${i === active ? "bg-surface" : ""} ${
+              i === current ? "font-semibold" : ""
+            }`}
+          >
+            {o.label}
+            {i === current && (
+              <svg viewBox="0 0 20 20" className="size-4 text-copper-dark" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 /* ---------------- Mobile menu ---------------- */
 
 const MENU: [string, string, string][] = [
-  ["Coffee", "/shop?cat=coffee", "Single origins and signature blends"],
-  ["Machines", "/shop?cat=machines", "M-3 Tower, M-2 Bar, Mill G1"],
+  ["Coffee", "/shop?cat=coffee", "Espresso blends and single origins"],
+  ["Machines", "/shop?cat=machines", "Espresso machines and grinders"],
   ["Spice", "/shop?cat=spices", "Anatolian and Ottoman blends"],
-  ["Process", "/#process", "Sourced to delivered"],
-  ["Our story", "/#story", "On Anatolia Wharf since 1998"],
+  ["Trade accounts", "/#trade", "Price breaks and 30-day terms"],
+  ["About", "/#story", "On Anatolia Wharf since 1998"],
 ];
 
 export function MobileMenu() {

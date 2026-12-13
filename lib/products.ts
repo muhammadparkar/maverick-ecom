@@ -3,8 +3,16 @@ export type Roast = "Light" | "Medium" | "Dark";
 
 export type Variant = { id: string; label: string; mult: number };
 
+export type Stock = "in" | "low" | "order";
+
+export type Sub = "espresso" | "single-origin" | "machines" | "grinders" | "spice";
+
 export type Product = {
   slug: string;
+  sku: string;
+  sub: Sub;
+  stock: Stock;
+  leadTime: string; // dispatch promise shown on cards and product pages
   name: string;
   category: Category;
   origin: string;
@@ -32,6 +40,44 @@ export const CATEGORIES: Record<Category, { name: string; short: string; image: 
   spices: { name: "Turkish spice", short: "Spice", image: "/img/site/spice-1.jpg", line: "Anatolian and Ottoman blends from the bazaars of Marmara to Eastern Anatolia." },
 };
 
+export const SUBS: Record<Sub, { name: string; image: string; blurb: string }> = {
+  espresso: { name: "Espresso blends", image: "/img/beans-espresso-roast.jpg", blurb: "House, dark and value blends built for milk" },
+  "single-origin": { name: "Single origin", image: "/img/beans-medium.jpg", blurb: "Ethiopia, Guatemala and rotating lots" },
+  machines: { name: "Espresso machines", image: "/img/site/machine-1.jpg", blurb: "Two- and three-group, installed and serviced" },
+  grinders: { name: "Grinders", image: "/img/beans-dark-01.jpg", blurb: "On-demand flat-burr grinding" },
+  spice: { name: "Turkish spice", image: "/img/site/spice-1.jpg", blurb: "Anatolian and Ottoman blends" },
+};
+
+export const STOCK: Record<Stock, { label: string; tone: string }> = {
+  in: { label: "In stock", tone: "bg-emerald-600" },
+  low: { label: "Low stock", tone: "bg-amber-500" },
+  order: { label: "Made to order", tone: "bg-sky-600" },
+};
+
+/** Trade price breaks. `min` is measured in the unit the product is priced in (kg, 250 g pack, machine). */
+export type Tier = { min: number; off: number; label: string };
+export const tiersFor = (p: Product): Tier[] =>
+  p.category === "coffee"
+    ? [
+        { min: 0, off: 0, label: "Up to 24 kg" },
+        { min: 25, off: 0.08, label: "25–99 kg" },
+        { min: 100, off: 0.15, label: "100 kg and over" },
+      ]
+    : p.category === "spices"
+      ? [
+          { min: 0, off: 0, label: "1–11 packs" },
+          { min: 12, off: 0.06, label: "12–47 packs" },
+          { min: 48, off: 0.12, label: "48 packs and over" },
+        ]
+      : [
+          { min: 0, off: 0, label: "1 machine" },
+          { min: 2, off: 0.05, label: "2–4 machines" },
+          { min: 5, off: 0.1, label: "5 and over" },
+        ];
+
+export const tierOff = (p: Product, units: number) =>
+  tiersFor(p).reduce((off, t) => (units >= t.min ? t.off : off), 0);
+
 export const COFFEE_SIZES: Variant[] = [
   { id: "1kg", label: "1 kg", mult: 1 },
   { id: "5kg", label: "5 kg", mult: 5 },
@@ -55,6 +101,10 @@ export const products: Product[] = [
   // Coffee
   {
     slug: "maverick-house-blend",
+    sku: "MT-CB-101",
+    sub: "espresso",
+    stock: "in",
+    leadTime: "Roasted to order, dispatched in 48 h",
     name: "Maverick House Blend",
     category: "coffee",
     origin: "Brazil · Colombia",
@@ -70,6 +120,10 @@ export const products: Product[] = [
   },
   {
     slug: "yirgacheffe",
+    sku: "MT-CB-201",
+    sub: "single-origin",
+    stock: "in",
+    leadTime: "Roasted to order, dispatched in 48 h",
     name: "Single Origin Yirgacheffe",
     category: "coffee",
     origin: "Ethiopia",
@@ -84,6 +138,10 @@ export const products: Product[] = [
   },
   {
     slug: "twilight-blend",
+    sku: "MT-CB-102",
+    sub: "espresso",
+    stock: "in",
+    leadTime: "Roasted to order, dispatched in 48 h",
     name: "Twilight Blend",
     category: "coffee",
     origin: "Sumatra · Guatemala",
@@ -98,6 +156,10 @@ export const products: Product[] = [
   },
   {
     slug: "antigua-reserve",
+    sku: "MT-CB-202",
+    sub: "single-origin",
+    stock: "low",
+    leadTime: "Roasted to order, dispatched in 48 h",
     name: "Antigua Reserve",
     category: "coffee",
     origin: "Guatemala",
@@ -113,6 +175,10 @@ export const products: Product[] = [
   },
   {
     slug: "sidamo-heirloom",
+    sku: "MT-CB-203",
+    sub: "single-origin",
+    stock: "in",
+    leadTime: "Roasted to order, dispatched in 48 h",
     name: "Sidamo Heirloom",
     category: "coffee",
     origin: "Ethiopia",
@@ -128,6 +194,10 @@ export const products: Product[] = [
   },
   {
     slug: "espresso-forte",
+    sku: "MT-CB-103",
+    sub: "espresso",
+    stock: "in",
+    leadTime: "Roasted to order, dispatched in 48 h",
     name: "Espresso Forte",
     category: "coffee",
     origin: "India · Brazil",
@@ -143,6 +213,10 @@ export const products: Product[] = [
   // Machines
   {
     slug: "m-3-tower",
+    sku: "MT-EM-300",
+    sub: "machines",
+    stock: "in",
+    leadTime: "Delivered and installed in 5–10 working days",
     name: "Maverick M-3 Tower",
     category: "machines",
     origin: "Built and calibrated in London",
@@ -156,6 +230,10 @@ export const products: Product[] = [
   },
   {
     slug: "m-2-bar",
+    sku: "MT-EM-200",
+    sub: "machines",
+    stock: "order",
+    leadTime: "Built to order, about 4 weeks",
     name: "Maverick M-2 Bar",
     category: "machines",
     origin: "Built and calibrated in London",
@@ -167,6 +245,10 @@ export const products: Product[] = [
   },
   {
     slug: "mill-g1",
+    sku: "MT-GR-100",
+    sub: "grinders",
+    stock: "low",
+    leadTime: "Delivered in 3–5 working days",
     name: "Maverick Mill G1",
     category: "machines",
     origin: "Built and calibrated in London",
@@ -179,6 +261,10 @@ export const products: Product[] = [
   // Spice
   {
     slug: "anatolian-sumac-blend",
+    sku: "MT-SP-401",
+    sub: "spice",
+    stock: "in",
+    leadTime: "Dispatched in 48 h",
     name: "Anatolian Sumac Blend",
     category: "spices",
     origin: "Eastern Anatolia",
@@ -192,6 +278,10 @@ export const products: Product[] = [
   },
   {
     slug: "ottoman-spice-mix",
+    sku: "MT-SP-402",
+    sub: "spice",
+    stock: "in",
+    leadTime: "Dispatched in 48 h",
     name: "Ottoman Spice Mix",
     category: "spices",
     origin: "Marmara",
@@ -205,6 +295,10 @@ export const products: Product[] = [
   },
   {
     slug: "urfa-chilli-flake",
+    sku: "MT-SP-403",
+    sub: "spice",
+    stock: "in",
+    leadTime: "Dispatched in 48 h",
     name: "Urfa Chilli Flake",
     category: "spices",
     origin: "Şanlıurfa",
@@ -218,6 +312,10 @@ export const products: Product[] = [
   },
   {
     slug: "baharat-seven-spice",
+    sku: "MT-SP-404",
+    sub: "spice",
+    stock: "low",
+    leadTime: "Dispatched in 48 h",
     name: "Baharat Seven-Spice",
     category: "spices",
     origin: "Levant",
