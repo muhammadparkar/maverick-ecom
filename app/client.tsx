@@ -664,60 +664,6 @@ export function Newsletter() {
   );
 }
 
-const INTERESTS = ["Coffee beans", "Machines and servicing", "Turkish spice", "Private-label packaging", "Everything for a new site"];
-
-export function TradeForm() {
-  const [sent, setSent] = useState<string | null>(null);
-  const [interest, setInterest] = useState(INTERESTS[0]);
-  const field = "h-12 w-full rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 text-ink outline-none focus:border-ink";
-  if (sent)
-    return (
-      <div className="rounded-[var(--radius-media)] border border-line bg-paper p-8 text-ink">
-        <p className="text-2xl font-semibold">Application received</p>
-        <p className="mt-3">
-          Thank you, {sent}. Our trade desk will be in touch within one working day, with a cupping sample pack for new accounts.
-        </p>
-      </div>
-    );
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        // ponytail: no CRM yet; enquiries are acknowledged client-side. Post to the trade desk inbox/CRM when going live.
-        setSent(String(new FormData(e.currentTarget).get("business")));
-      }}
-      className="grid gap-3 sm:grid-cols-2"
-    >
-      <label>
-        <span className="mb-1.5 block text-[16px]">Your name</span>
-        <input name="name" required autoComplete="name" className={field} />
-      </label>
-      <label>
-        <span className="mb-1.5 block text-[16px]">Business</span>
-        <input name="business" required autoComplete="organization" className={field} />
-      </label>
-      <label>
-        <span className="mb-1.5 block text-[16px]">Email</span>
-        <input name="email" type="email" required autoComplete="email" className={field} />
-      </label>
-      <label>
-        <span className="mb-1.5 block text-[16px]">Phone</span>
-        <input name="phone" type="tel" autoComplete="tel" className={field} />
-      </label>
-      <div className="sm:col-span-2">
-        <span id="interest-label" className="mb-1.5 block text-[16px]">
-          Interested in
-        </span>
-        <Select labelledBy="interest-label" size="lg" name="interest" value={interest} onChange={setInterest} options={INTERESTS} />
-      </div>
-      <label className="sm:col-span-2">
-        <span className="mb-1.5 block text-[16px]">Sites, volumes and machines (optional)</span>
-        <textarea name="message" rows={4} className="w-full rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 py-3 text-ink outline-none focus:border-ink" />
-      </label>
-      <button className="h-12 rounded-[var(--radius-ctl)] bg-ink font-semibold text-white transition hover:bg-roast sm:col-span-2">Apply for a trade account</button>
-    </form>
-  );
-}
 
 /* ---------------- Collection carousel (gallery rows) ---------------- */
 
@@ -730,7 +676,7 @@ function CardAdd({ p }: { p: Product }) {
   const pill = "btn flex h-10 w-full items-center justify-center gap-2 text-[15px] transition-colors sm:h-11 sm:text-[16px]"; // full-width variant of btn()
   if (p.price === undefined)
     return (
-      <Link href={`/shop/${p.slug}#quote`} className={`${pill} ring-1 ring-inset ring-ink/25 hover:ring-ink`}>
+      <Link href={`/shop/${p.slug}#quote`} className={`${pill} text-cream ring-1 ring-inset ring-cream/30 hover:ring-cream/70`}>
         Request a quote
       </Link>
     );
@@ -744,7 +690,7 @@ function CardAdd({ p }: { p: Product }) {
         timer.current = setTimeout(() => setAdded(false), 1400);
       }}
       aria-label={added ? `${p.name} added` : `Add ${p.name}, ${variantsFor(p).find((x) => x.id === v)!.label}, to order`}
-      className={`${pill} ${added ? "bg-ink text-white" : "text-ink ring-1 ring-inset ring-ink/20 hover:bg-ink hover:text-cream hover:ring-ink"}`}
+      className={`${pill} ${added ? "bg-copper text-ink" : "bg-cream text-ink hover:bg-white"}`}
     >
       {/* both labels stay mounted and crossfade with a touch of blur, so the swap reads as one change */}
       <span className="grid place-items-center [&>*]:col-start-1 [&>*]:row-start-1">
@@ -765,13 +711,13 @@ const STRENGTH: Record<Roast, number> = { Light: 1, Medium: 2, Dark: 3 };
 /** Roast strength as three beans, filled to the roast level. */
 function Strength({ roast }: { roast: Roast }) {
   return (
-    <p className="flex items-center gap-2 text-[13px] text-muted">
+    <p className="flex items-center gap-2 text-[13px] text-cream/65">
       Strength
       <span className="flex gap-0.5" role="img" aria-label={`${roast} roast`}>
         {[0, 1, 2].map((i) => (
-          <svg key={i} viewBox="0 0 16 16" className={`size-3.5 ${i < STRENGTH[roast] ? "text-copper-dark" : "text-line"}`} fill="currentColor" aria-hidden>
+          <svg key={i} viewBox="0 0 16 16" className={`size-3.5 ${i < STRENGTH[roast] ? "text-copper-light" : "text-cream/20"}`} fill="currentColor" aria-hidden>
             <ellipse cx="8" cy="8" rx="5" ry="6.5" transform="rotate(30 8 8)" />
-            <path d="M5.2 3.6c2.4 2.2 1.4 6.4 5.6 8.8" stroke="white" strokeWidth="1.1" fill="none" />
+            <path d="M5.2 3.6c2.4 2.2 1.4 6.4 5.6 8.8" stroke="var(--color-espresso)" strokeWidth="1.1" fill="none" />
           </svg>
         ))}
       </span>
@@ -781,24 +727,24 @@ function Strength({ roast }: { roast: Roast }) {
 
 export function GalleryCard({ p }: { p: Product }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden bg-paper">
-      <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface">
+    <article className="group flex h-full flex-col overflow-hidden bg-espresso text-cream">
+      <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-roast">
         <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 72vw" className="object-cover" />
         {p.tag && <span className="absolute left-3 top-3 rounded-[var(--radius-tag)] bg-paper px-2.5 py-1 text-[13px] font-semibold text-ink">{p.tag}</span>}
       </Link>
       <div className="flex flex-1 flex-col p-3.5 sm:p-4 lg:p-5">
-        {p.roast ? <Strength roast={p.roast} /> : <p className="text-[13px] text-muted">{p.origin}</p>}
+        {p.roast ? <Strength roast={p.roast} /> : <p className="text-[13px] text-cream/65">{p.origin}</p>}
         <Link href={`/shop/${p.slug}`} className="mt-2 block text-[16px] font-semibold leading-snug hover:underline sm:text-[18px]">
           {p.name}
         </Link>
-        <p className="mt-1.5 line-clamp-3 hidden text-[14px] leading-relaxed text-muted sm:block">{p.blurb}</p>
-        <p className="mt-3 text-[14px] tabular-nums text-muted">
+        <p className="mt-1.5 line-clamp-3 hidden text-[14px] leading-relaxed text-cream/70 sm:block">{p.blurb}</p>
+        <p className="mt-3 text-[14px] tabular-nums text-cream/65">
           {p.price === undefined ? (
             "Price on request"
           ) : (
             <>
               {p.category === "machines" ? "From " : ""}
-              <span className="text-[16px] font-semibold text-ink">{money(p.price)}</span> / {unitLabel(p)}
+              <span className="text-[16px] font-semibold text-cream">{money(p.price)}</span> / {unitLabel(p)}
             </>
           )}
         </p>
@@ -1040,7 +986,6 @@ const MENU: [string, string, string][] = [
   ["Coffee", "/shop?cat=coffee", "Espresso blends and single origins"],
   ["Machines", "/shop?cat=machines", "Espresso machines and grinders"],
   ["Spice", "/shop?cat=spices", "Anatolian and Ottoman blends"],
-  ["Trade accounts", "/#trade", "Price breaks and 30-day terms"],
   ["About", "/#story", "On Anatolia Wharf since 1998"],
 ];
 
@@ -1100,9 +1045,6 @@ export function MobileMenu() {
             ))}
           </ul>
           <div className="mt-auto space-y-3 pt-8">
-            <Link href="/#quote" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-copper text-ink">
-              Request a quote
-            </Link>
             <Link href="/shop" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-ink text-cream">
               Shop all products
             </Link>

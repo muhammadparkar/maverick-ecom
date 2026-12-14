@@ -79,3 +79,5 @@ export function SectionHeader({
   );
 }
 
+
+/** One roasted coffee bean, drawn: shaded body, centre crease with a lit edge, soft contact shadow. */

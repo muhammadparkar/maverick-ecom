@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { CartButton, Newsletter, MobileMenu } from "./client";
 import { COMPANY } from "@/lib/products";
-import { btn } from "./ds";
 
 export function Header() {
   return (
@@ -15,7 +14,6 @@ export function Header() {
           <li><Link href="/shop?cat=coffee" className="transition hover:text-copper-dark">Coffee</Link></li>
           <li><Link href="/shop?cat=machines" className="transition hover:text-copper-dark">Machines</Link></li>
           <li><Link href="/shop?cat=spices" className="transition hover:text-copper-dark">Spice</Link></li>
-          <li><Link href="/#trade" className="transition hover:text-copper-dark">Trade accounts</Link></li>
           <li><Link href="/#story" className="transition hover:text-copper-dark">About</Link></li>
         </ul>
 
@@ -43,9 +41,6 @@ export function Header() {
           <a href={COMPANY.phoneHref} className="hidden whitespace-nowrap text-muted hover:text-copper-dark 2xl:block">
             {COMPANY.phone}
           </a>
-          <Link href="/#trade" className={btn("secondary", "sm", "hidden lg:inline-flex")}>
-            Apply for trade account
-          </Link>
           <CartButton />
           <MobileMenu />
         </div>
@@ -64,7 +59,7 @@ const CREDITS = [
 export function Footer() {
   const cols: [string, [string, string][]][] = [
     ["Shop", [["Espresso blends", "/shop?sub=espresso"], ["Single origin", "/shop?sub=single-origin"], ["Espresso machines", "/shop?sub=machines"], ["Grinders", "/shop?sub=grinders"], ["Turkish spice", "/shop?sub=spice"]]],
-    ["Trade", [["Apply for a trade account", "/#trade"], ["Price breaks", "/#trade"], ["Machines and service", "/#machines"], ["Delivery and minimums", "/#process"], ["Trade questions", "/#trade"]]],
+    ["Service", [["Machines and service", "/#machines"], ["Delivery and minimums", "/#faq"], ["Questions", "/#faq"], ["Our story", "/#story"]]],
     ["Contact", [[COMPANY.phone, COMPANY.phoneHref], [COMPANY.email, `mailto:${COMPANY.email}`], [COMPANY.hours, COMPANY.phoneHref]]],
   ];
   return (
@@ -102,12 +97,13 @@ export function Footer() {
           <div className="space-y-1">
             <p>© 2026 Maverick Trading. Trade customers only. All prices exclude VAT.</p>
             {/* TODO(client): add "Registered in England and Wales, company no. … · VAT reg. no. …" once supplied */}
-            <p>Payment by bank transfer, card, or 30-day invoice for approved accounts.</p>
+            <p>Payment by bank transfer or card.</p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-1 md:justify-end">
-            <Link href="/#trade" className="hover:text-ink">Terms of trade</Link>
-            <Link href="/#trade" className="hover:text-ink">Delivery and returns</Link>
-            <Link href="/#trade" className="hover:text-ink">Privacy</Link>
+            {/* TODO(client): link these once the terms, delivery and privacy pages exist */}
+            <span>Terms of trade</span>
+            <span>Delivery and returns</span>
+            <span>Privacy</span>
             <details>
               <summary className="cursor-pointer hover:text-ink">Photo credits</summary>
               <ul className="mt-2 space-y-1">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getProduct, CATEGORIES, COMPANY, money, type Category } from "@/lib/products";
-import { TradeForm, CollectionRow, OriginExplorer } from "./client";
+import { CollectionRow, OriginExplorer } from "./client";
 import { ButtonLink, SectionHeader } from "./ds";
 
 
@@ -17,18 +17,12 @@ const HERO_STRIP: [string, string][] = [
   ["/img/site/spice-3.jpg", "Spice jars on a shelf"],
 ];
 
+// Hero bean scatter: two natural spills, dense at the edge and thinning inward, kept out of the text column.
+// Generated from a fixed seed so the arrangement is identical on every render.
 const CAT_LIST: Category[] = ["coffee", "machines", "spices"];
 const COFFEE_ROW = ["maverick-house-blend", "espresso-forte", "twilight-blend", "yirgacheffe", "antigua-reserve", "sidamo-heirloom"];
 const SPICE_ROW = ["urfa-chilli-flake", "anatolian-sumac-blend", "ottoman-spice-mix", "baharat-seven-spice"];
 const FEATURED_MACHINES = ["m-3-tower", "mill-g1"];
-
-const BENEFITS = [
-  "Volume price breaks on every product, applied automatically",
-  "30-day invoice terms for approved accounts",
-  "One account manager for coffee, machines and spice",
-  "Free cupping sample pack for new accounts",
-  "Private-label packaging from 50 units",
-];
 
 const SERVICE_LEVELS: [string, string, string][] = [
   ["10 days", "Installation", "From order, including water treatment and calibration"],
@@ -40,7 +34,7 @@ const SERVICE_LEVELS: [string, string, string][] = [
 
 const FAQ = [
   ["What are your minimum orders?", "Coffee starts at 5 kg per blend, with trade pricing from 25 kg and again at 100 kg. Spice starts at 12 packs. Machines are sold individually, with volume pricing for multi-site rollouts."],
-  ["Can I try the coffee before opening an account?", "Yes. Every new trade account receives a free cupping sample pack of our current blends and single origins."],
+  ["Can I try the coffee before ordering?", "Yes. Ask the trade desk for a free cupping sample pack of our current blends and single origins."],
   ["Do you offer private label?", "Yes: custom labels, valve bags and retail-ready cases from 50 units."],
   ["How fast is delivery?", "We roast to order and dispatch within 48 hours. Mainland UK deliveries arrive the next working day."],
   ["Do you service machines you didn't sell?", "Our engineers service most major commercial espresso machines and grinders, as well as our own."],
@@ -51,7 +45,8 @@ export default function Home() {
     <>
       {/* HERO: centred offer, then a row of photographs of varied heights, bottom-aligned and cropped at both edges.
           Light ground; runs up under the transparent header */}
-      <section id="top" className="-mt-[calc(4.5rem+1px)] flex flex-col justify-between gap-12 overflow-x-hidden bg-page pb-12 pt-[calc(4.5rem+2.5rem)] text-ink sm:pb-16 lg:pb-20 sm:gap-16 sm:pt-[calc(4.5rem+4rem)] lg:min-h-[100svh] lg:gap-20 lg:pt-[calc(4.5rem+5rem)]">
+      <section id="top" className="relative isolate -mt-[calc(4.5rem+1px)] flex flex-col justify-between gap-12 overflow-x-hidden bg-page pb-12 pt-[calc(4.5rem+2.5rem)] text-ink sm:pb-16 lg:pb-20 sm:gap-16 sm:pt-[calc(4.5rem+4rem)] lg:min-h-[100svh] lg:gap-20 lg:pt-[calc(4.5rem+5rem)]">
+        {/* roasted beans scattered in the margins around the headline, in three depth layers */}
         <div className="wrap intro-up flex flex-col items-center gap-7 text-center">
           <h1 className="display text-[clamp(2.4rem,6.4vw,5.6rem)] leading-[0.95] tracking-[-0.01em]">
             <span className="sr-only">Wholesale </span>
@@ -105,7 +100,7 @@ export default function Home() {
       {/* SHOP THE RANGE */}
       <section id="range" className="scroll-mt-20 bg-espresso text-cream" aria-labelledby="cat-title">
         <div className="wrap section-y">
-        <SectionHeader id="cat-title" title="Coffee, machines and spice" intro="Three lines, one trade account, one delivery." align="center" invert />
+        <SectionHeader id="cat-title" title="Coffee, machines and spice" intro="Three lines, one delivery." align="center" invert />
         <div data-stagger className="mt-10 grid gap-3 md:grid-cols-3 md:gap-4 lg:gap-6">
           {CAT_LIST.map((c) => (
             <Link key={c} href={`/shop?cat=${c}`} className="group relative block aspect-[16/10] overflow-hidden bg-roast md:aspect-[3/4]">
@@ -148,19 +143,19 @@ export default function Home() {
           {FEATURED_MACHINES.map((slug) => {
             const m = getProduct(slug)!;
             return (
-              <article key={slug} className="grid gap-5 border border-line bg-paper p-4 sm:grid-cols-2 sm:gap-6 sm:p-5 lg:p-7">
+              <article key={slug} className="grid gap-5 bg-espresso p-4 text-cream sm:grid-cols-2 sm:gap-6 sm:p-5 lg:p-7">
                 <div className="flex flex-col">
-                  <p className="text-caption text-muted">{m.origin}</p>
+                  <p className="text-caption text-cream/65">{m.origin}</p>
                   <h3 className="mt-1 text-h3 font-semibold">{m.name}</h3>
-                  <p className="mt-3 text-body text-muted">{m.blurb}</p>
-                  <p className="mt-4 text-small text-muted">
-                    {m.price === undefined ? "Price on request" : <>From <span className="text-body font-semibold text-ink tabular-nums">{money(m.price)}</span> ex. VAT</>}
+                  <p className="mt-3 text-body text-cream/75">{m.blurb}</p>
+                  <p className="mt-4 text-small text-cream/65">
+                    {m.price === undefined ? "Price on request" : <>From <span className="text-body font-semibold text-cream tabular-nums">{money(m.price)}</span> ex. VAT</>}
                   </p>
-                  <ButtonLink href={`/shop/${slug}`} variant="primary" size="md" className="mt-5 w-fit sm:mt-auto">
+                  <ButtonLink href={`/shop/${slug}`} variant="inverse" size="md" className="mt-5 w-fit sm:mt-auto">
                     View machine
                   </ButtonLink>
                 </div>
-                <div className="relative -order-1 aspect-[16/10] overflow-hidden bg-surface sm:order-none sm:aspect-auto sm:min-h-[260px]">
+                <div className="relative -order-1 aspect-[16/10] overflow-hidden bg-roast sm:order-none sm:aspect-auto sm:min-h-[260px]">
                   <Image src={m.image} alt={m.imageAlt} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className="object-cover" />
                 </div>
               </article>
@@ -195,45 +190,15 @@ export default function Home() {
               our machines there, and pack Anatolian spice from growers we have bought from for over twenty years.
             </p>
             <p className="mt-5 text-lead font-semibold">Sourced direct. Roasted to order. Installed by our own engineers.</p>
-            <ButtonLink href="#trade" variant="inverse" size="lg" className="mt-8">
-              Open a trade account
+            <ButtonLink href="/shop" variant="inverse" size="lg" className="mt-8">
+              Shop the range
             </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* TRADE ACCOUNT */}
-      <section id="trade" className="wrap section-y scroll-mt-20">
-        <span id="quote" className="block scroll-mt-20" aria-hidden />
-        <div className="grid border border-line bg-paper lg:grid-cols-12">
-          <div data-stagger className="bg-surface p-6 lg:col-span-5 lg:p-10">
-            <h2 className="display text-h2">Open a trade account</h2>
-            <p className="mt-4 max-w-[46ch] text-body text-muted">For cafés, roasters, restaurants and retailers. One account for coffee, machines and spice.</p>
-            <ul className="mt-8 space-y-3">
-              {BENEFITS.map((b) => (
-                <li key={b} className="flex gap-3">
-                  <svg viewBox="0 0 20 20" className="mt-1 size-4 shrink-0 text-copper-dark" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 text-small text-muted">
-              Questions first? Trade desk{" "}
-              <a href={COMPANY.phoneHref} className="text-ink underline decoration-copper decoration-2 underline-offset-[6px]">
-                {COMPANY.phone}
-              </a>
-            </p>
-          </div>
-          <div data-reveal className="p-6 lg:col-span-7 lg:p-10">
-            <TradeForm />
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="wrap section-y">
+      <section id="faq" className="wrap section-y scroll-mt-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div data-stagger className="lg:col-span-4">
             <h2 className="display text-h2">Trade questions</h2>

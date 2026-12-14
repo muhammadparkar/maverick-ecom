@@ -78,7 +78,7 @@ export default function Checkout() {
         <fieldset>
           <legend className="mb-3 font-semibold">Payment</legend>
           <div className="space-y-2">
-            {["Bank transfer (BACS)", "Card on invoice", "30-day invoice (approved trade accounts)"].map((m, i) => (
+            {["Bank transfer (BACS)", "Card on invoice"].map((m, i) => (
               <label key={m} className="flex cursor-pointer items-center gap-3 rounded-[var(--radius-ctl)] bg-surface px-4 py-4 has-[:checked]:bg-ink has-[:checked]:text-cream">
                 <input type="radio" name="pay" value={m} defaultChecked={i === 0} className="accent-copper" />
                 {m}
