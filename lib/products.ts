@@ -111,7 +111,7 @@ export const products: Product[] = [
     roast: "Medium",
     notes: ["Milk chocolate", "Hazelnut", "Brown sugar"],
     process: "Pulped natural",
-    price: 21.5,
+    price: 100,
     unit: "kg",
     image: "/img/site/farm-2.jpg",
     imageAlt: "Medium-roasted coffee beans",
@@ -130,7 +130,7 @@ export const products: Product[] = [
     roast: "Light",
     notes: ["Jasmine", "Bergamot", "Stone fruit"],
     process: "Washed",
-    price: 26,
+    price: 120,
     unit: "kg",
     image: "/img/beans-medium.jpg",
     imageAlt: "Lightly roasted coffee beans, close up",
@@ -148,7 +148,7 @@ export const products: Product[] = [
     roast: "Dark",
     notes: ["Dark cocoa", "Molasses", "Cedar"],
     process: "Wet-hulled",
-    price: 23,
+    price: 105,
     unit: "kg",
     image: "/img/beans-dark-01.jpg",
     imageAlt: "Dark-roasted coffee beans on a black surface",
@@ -167,7 +167,7 @@ export const products: Product[] = [
     notes: ["Red apple", "Caramel", "Toffee"],
     process: "Washed",
     sizes: ["1kg", "5kg"],
-    price: 24.5,
+    price: 115,
     unit: "kg",
     image: "/img/beans-tin.jpg",
     imageAlt: "Roasted coffee beans spilling from a brass tin",
@@ -186,7 +186,7 @@ export const products: Product[] = [
     notes: ["Blueberry", "Floral", "Honey"],
     process: "Natural",
     sizes: ["1kg", "5kg"],
-    price: 27,
+    price: 125,
     unit: "kg",
     image: "/img/site/bag-1.jpg",
     imageAlt: "Roasted coffee beans in an open burlap sack",
@@ -204,7 +204,7 @@ export const products: Product[] = [
     roast: "Dark",
     notes: ["Bittersweet", "Walnut", "Treacle"],
     process: "Blend",
-    price: 20,
+    price: 90,
     unit: "kg",
     image: "/img/beans-espresso-roast.jpg",
     imageAlt: "Glossy espresso-roasted coffee beans",
@@ -220,7 +220,7 @@ export const products: Product[] = [
     name: "Maverick M-3 Tower",
     category: "machines",
     origin: "Built and calibrated in London",
-    price: 6400,
+    price: 29450,
     unit: "unit",
     image: "/img/site/machine-1.jpg",
     imageAlt: "Espresso pouring from a portafilter",
@@ -270,7 +270,7 @@ export const products: Product[] = [
     origin: "Eastern Anatolia",
     use: "Grills, salads, kebabs",
     blend: ["Sumac", "Sea salt", "Thyme", "Onion"],
-    price: 9.5,
+    price: 44,
     unit: "250g",
     image: "/img/site/spice-1.jpg",
     imageAlt: "Bowls of ground spices seen from above",
@@ -287,7 +287,7 @@ export const products: Product[] = [
     origin: "Marmara",
     use: "Rice, stews, lamb",
     blend: ["Cumin", "Allspice", "Cinnamon", "Black pepper", "Clove"],
-    price: 8,
+    price: 37,
     unit: "250g",
     image: "/img/site/spice-2.jpg",
     imageAlt: "Tubs of whole and ground spices at a market",
@@ -304,7 +304,7 @@ export const products: Product[] = [
     origin: "Şanlıurfa",
     use: "Finishing, marinades",
     blend: ["Urfa biber", "Sea salt", "Olive oil"],
-    price: 11,
+    price: 50,
     unit: "250g",
     image: "/img/site/spice-3.jpg",
     imageAlt: "Trays of red and orange spices with chalkboard labels",
@@ -321,7 +321,7 @@ export const products: Product[] = [
     origin: "Levant",
     use: "Köfte, soups, roasts",
     blend: ["Coriander", "Cumin", "Cardamom", "Nutmeg", "Paprika"],
-    price: 8.5,
+    price: 39,
     unit: "250g",
     image: "/img/site/spice-4.jpg",
     imageAlt: "Sacks of spices piled high at a bazaar",
@@ -331,7 +331,8 @@ export const products: Product[] = [
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-export const gbp = (n: number) => "£" + n.toLocaleString("en-GB", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+// Prices are in Qatari riyal (QAR). Whole riyals show without decimals.
+export const money = (n: number) => "QAR " + n.toLocaleString("en-GB", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export const priceFor = (p: Product, variantId: string) => {
   const v = variantsFor(p).find((x) => x.id === variantId) ?? variantsFor(p)[0];
@@ -342,7 +343,7 @@ export const defaultVariant = (p: Product) => variantsFor(p)[0].id;
 
 export const unitLabel = (p: Product) => (p.unit === "250g" ? "250 g" : p.unit);
 
-export const FREE_DELIVERY = 250;
+export const FREE_DELIVERY = 1150; // QAR
 
 export const COMPANY = {
   address: "Unit 7, Anatolia Wharf, London E1 9SX",

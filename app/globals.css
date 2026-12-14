@@ -2,14 +2,14 @@
 
 @theme {
   /* Roastery palette: espresso, roast brown, crema, copper */
-  --color-espresso: #1a110b;
-  --color-roast: #2a1b12;
-  --color-cream: #f4ece0; /* light text on the dark hero, header and footer */
-  --color-page: #faf9f7;
+  --color-espresso: #2c1a12;
+  --color-roast: #3a2419;
+  --color-cream: #f1efec; /* light text on the dark hero, header and footer */
+  --color-page: #fafaf9;
   --color-paper: #ffffff;
-  --color-stone: #e9e3d9;
-  --color-surface: #f1eee9;
-  --color-line: #e3ddd4;
+  --color-stone: #e6e3df;
+  --color-surface: #f2f1ef;
+  --color-line: #e2dfdb;
   --color-ink: #1a1512;
   --color-muted: #5c544c;
   --color-copper: #c9844c;
@@ -25,10 +25,41 @@
   /* Tailwind's default transition: faster start, stronger curve */
   --default-transition-duration: 160ms;
   --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  /* Shape language: pill actions and tags, softly rounded fields and cards (outer = inner + padding where nested) */
-  --radius-tag: 999px;
-  --radius-ctl: 10px;
-  --radius-media: 12px;
+  /* Shape language: square outer boxes (cards, panels, photos); rounded only on things you press or type into.
+     Buttons are pills (.btn), fields and small controls 8px, tags 4px. */
+  --radius-tag: 4px;
+  --radius-ctl: 8px;
+  --radius-media: 0px;
+
+  /* Type scale (the root rem is 15px, so body sizes are set in px). Utilities: text-display, text-h2 ... text-caption */
+  --text-display: clamp(2.1rem, 3.6vw, 3.9rem);
+  --text-display--line-height: 0.94;
+  --text-h2: clamp(2.1rem, 3.3vw, 3.4rem);
+  --text-h2--line-height: 1;
+  --text-h3: clamp(1.25rem, 1.5vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.6;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+}
+
+/* Layout primitives: one container and one section rhythm for every page */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1600px;
+  padding-inline: 20px;
+  @media (width >= 48rem) { padding-inline: 32px; }
+  @media (width >= 64rem) { padding-inline: 40px; }
+}
+@utility section-y {
+  padding-block: 64px;
+  @media (width >= 64rem) { padding-block: 88px; }
 }
 
 html {
@@ -87,26 +118,47 @@ p, blockquote, dd { text-wrap: pretty; }
    Hidden only when JS has run (html.js) and motion is allowed, so content never stays invisible.
    Keyframes use the independent `translate` property with fill "backwards": after the move ends nothing
    is left applied, so hover/press transforms on the same elements keep working. */
+/* Motion tokens. Entrances ease out; on-screen movement eases in-out; nothing over ~650ms except the landing loader.
+   Reveals: 600ms, 14px rise with opacity, 60ms stagger. Interactions: 160-300ms. Exits faster than entrances. */
 @keyframes reveal-up {
-  from { opacity: 0; translate: 0 18px; }
+  from { opacity: 0; translate: 0 14px; }
 }
-@keyframes draw-x {
-  from { scale: 0 1; }
+@keyframes swap-in {
+  from { opacity: 0; translate: 0 6px; filter: blur(3px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal]:not([data-shown]),
   .js [data-stagger]:not([data-shown]) > * { opacity: 0; }
   [data-reveal][data-shown],
-  [data-stagger][data-shown] > * { animation: reveal-up 720ms var(--ease-out) backwards; }
-  [data-stagger][data-shown] > :nth-child(2) { animation-delay: 70ms; }
-  [data-stagger][data-shown] > :nth-child(3) { animation-delay: 140ms; }
-  [data-stagger][data-shown] > :nth-child(4) { animation-delay: 210ms; }
-  [data-stagger][data-shown] > :nth-child(5) { animation-delay: 280ms; }
-  [data-stagger][data-shown] > :nth-child(6) { animation-delay: 350ms; }
-  [data-stagger][data-shown] > :nth-child(7) { animation-delay: 420ms; }
-  [data-stagger][data-shown] > :nth-child(n + 8) { animation-delay: 490ms; }
-  /* Connector lines draw left-to-right after their step has risen */
-  [data-shown] .draw-x { transform-origin: left; animation: draw-x 900ms var(--ease-in-out) 260ms backwards; }
+  [data-stagger][data-shown] > * { animation: reveal-up 600ms var(--ease-out) backwards; }
+  [data-stagger][data-shown] > :nth-child(2) { animation-delay: 60ms; }
+  [data-stagger][data-shown] > :nth-child(3) { animation-delay: 120ms; }
+  [data-stagger][data-shown] > :nth-child(4) { animation-delay: 180ms; }
+  [data-stagger][data-shown] > :nth-child(5) { animation-delay: 240ms; }
+  [data-stagger][data-shown] > :nth-child(6) { animation-delay: 300ms; }
+  [data-stagger][data-shown] > :nth-child(n + 7) { animation-delay: 340ms; }
+  /* inside horizontal scrollers: fade only, so nothing pokes out of the track while it animates */
+  [data-stagger="fade"][data-shown] > * { animation-name: reveal-fade; }
+
+  /* Taste the origins: the new coffee's details settle in, top to bottom */
+  .origin-swap > * { animation: swap-in 380ms var(--ease-out) backwards; }
+  .origin-swap > :nth-child(2) { animation-delay: 50ms; }
+  .origin-swap > :nth-child(3) { animation-delay: 100ms; }
+  .origin-swap > :nth-child(4) { animation-delay: 150ms; }
+}
+
+/* FAQ and other <details>: the answer opens smoothly (where supported) and closes a little faster */
+:root { interpolate-size: allow-keywords; }
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: block-size 220ms var(--ease-out), opacity 160ms ease, content-visibility 220ms allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+  transition: block-size 320ms var(--ease-out), opacity 260ms ease 60ms, content-visibility 320ms allow-discrete;
 }
 
 /* Value changed: quick settle instead of a hard swap */
@@ -123,7 +175,9 @@ p, blockquote, dd { text-wrap: pretty; }
   transform: scale(0.97);
 }
 
-:focus-visible {
+/* Keyboard focus ring for links, buttons and controls. Text fields are excluded: each draws its own focus state
+   on its whole box (border or ring), so the ring never sits on an inner input and misses its icon */
+:focus-visible:not(input, textarea, select) {
   outline: 2px solid var(--color-copper);
   outline-offset: 2px;
 }
@@ -151,13 +205,54 @@ p, blockquote, dd { text-wrap: pretty; }
   body:has([data-buybar]) footer { padding-bottom: 5.5rem; }
 }
 
+/* Header: solid espresso bar; over the home hero (page at the top) it turns transparent with a slight dark fade
+   from the top edge so the links stay legible on the photo */
+.site-header { transition: background-color 250ms ease, border-color 250ms ease; }
+html[data-top] .site-header {
+  border-color: transparent;
+  background: transparent; /* the hero's top gradient carries the nav */
+}
+
+
+/* Hero photo marquee: one steady linear drift; the track holds two copies, so moving it by half loops seamlessly */
+@keyframes marquee { to { translate: calc(-50% - 0.5rem) 0; } }
+@media (min-width: 640px) { @keyframes marquee { to { translate: calc(-50% - 0.75rem) 0; } } }
+.marquee-track { animation: marquee 60s linear infinite; }
+/* phones: smaller cards cover less ground per second, so the loop runs faster to keep the strip lively */
+@media (max-width: 639px) { .marquee-track { animation-duration: 28s; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
 /* Hero content settles in once on load */
 @keyframes intro-up {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
-.intro-up { animation: intro-up 700ms var(--ease-out) both; }
+.intro-up { animation: intro-up 700ms var(--ease-out) both; animation-delay: calc(var(--intro-delay, 0ms) + var(--d, 0ms)); }
 
 /* The header settles in first so the page never feels empty */
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
-header.sticky { animation: intro-fade 500ms ease both; }
+header.sticky { animation: intro-fade 500ms ease both; animation-delay: var(--intro-delay, 0ms); }
+
+/* Landing loader, first page of a visit only: logo settles, copper line fills, the panel lifts away.
+   ~1.2s total; the hero's own entrance waits for it via --intro-delay. */
+:root:not(.seen) { --intro-delay: 1150ms; }
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-page);
+  animation: loader-out 700ms var(--ease-in-out) 1050ms forwards;
+}
+.loader-logo { display: block; width: min(56vw, 260px); height: auto; animation: loader-logo 600ms var(--ease-out) 80ms backwards; }
+.loader-bar { width: min(56vw, 260px); height: 2px; margin-top: 28px; overflow: hidden; background: var(--color-line); }
+.loader-bar > span { display: block; height: 100%; background: var(--color-copper); transform-origin: left; animation: loader-bar 850ms var(--ease-in-out) 150ms backwards; }
+@keyframes loader-out { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes loader-logo { from { opacity: 0; transform: translateY(10px); } }
+@keyframes loader-bar { from { transform: scaleX(0); } }
+.seen .loader { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+  :root:not(.seen) { --intro-delay: 0ms; }
+}

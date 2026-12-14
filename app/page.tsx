@@ -1,17 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getProduct, CATEGORIES, COMPANY, gbp, type Category } from "@/lib/products";
+import { getProduct, CATEGORIES, COMPANY, money, type Category } from "@/lib/products";
 import { TradeForm, CollectionRow, OriginExplorer } from "./client";
+import { ButtonLink, SectionHeader } from "./ds";
 
-const WRAP = "mx-auto max-w-[1600px] px-5 md:px-10 lg:px-[40px]";
-const H2 = "text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold tracking-tight";
 
-// Benefits strip under the hero: icon path, title, line
-const TRUST: [string, string, string][] = [
-  ["M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18", "Roasted in London since 1998", "Small batches on Anatolia Wharf"],
-  ["M12 3c2 3 4 5 4 9a4 4 0 0 1-8 0c0-4 2-6 4-9Z", "Roast to dispatch in 48 h", "Every bag roasted to order"],
-  ["M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01", "Next working day delivery", "Free on mainland UK orders over £250"],
-  ["M4 5h16v14H4zM4 9h16M8 14h3", "30-day trade terms", "Invoice accounts for approved businesses"],
+// Hero photo marquee: [src, alt], all shown at one size
+const HERO_STRIP: [string, string][] = [
+  ["/img/site/bag-1.jpg", "Roasted coffee beans spilling from a jute sack"],
+  ["/img/site/machine-1.jpg", "Espresso pouring from a commercial machine"],
+  ["/img/site/spice-2.jpg", "Bowls of Turkish spice blends"],
+  ["/img/site/featured.jpg", "Flat white with latte art"],
+  ["/img/hero-bench.webp", "Portafilter among coffee beans and whole spice on the bench"],
+  ["/img/site/spice-1.jpg", "Turkish spice blends in a market"],
+  ["/img/site/bg-roaster.jpg", "Beans pouring from the drum roaster"],
+  ["/img/site/spice-3.jpg", "Spice jars on a shelf"],
 ];
 
 const CAT_LIST: Category[] = ["coffee", "machines", "spices"];
@@ -35,14 +38,6 @@ const SERVICE_LEVELS: [string, string, string][] = [
   ["On site", "Training", "Barista training at your bar or ours"],
 ];
 
-const PARTNERS = ["Kaya Coffee House", "Brooks & Co", "Demir Fine Foods", "Harbour Roasters", "The Daily Grind", "Anatolia Deli", "Meridian Cafés", "Wharf & Bean"];
-
-const REVIEWS = [
-  { avatar: "/img/site/avatar-1.jpg", name: "Aylin Kaya", role: "Owner, Kaya Coffee House", quote: "Three sites, one invoice, and the House Blend tastes the same in every one. The M-2s have not missed a morning." },
-  { avatar: "/img/site/avatar-2.jpg", name: "Daniel Brooks", role: "Head Roaster, Brooks & Co", quote: "The trade desk knows coffee. Samples arrive fast, roast profiles are shared openly, and our grinders are serviced on time." },
-  { avatar: "/img/site/avatar-3.jpg", name: "Mehmet Demir", role: "Buyer, Demir Fine Foods", quote: "The Anatolian blends sell out on our deli counter every week, and the margins work." },
-];
-
 const FAQ = [
   ["What are your minimum orders?", "Coffee starts at 5 kg per blend, with trade pricing from 25 kg and again at 100 kg. Spice starts at 12 packs. Machines are sold individually, with volume pricing for multi-site rollouts."],
   ["Can I try the coffee before opening an account?", "Yes. Every new trade account receives a free cupping sample pack of our current blends and single origins."],
@@ -54,175 +49,166 @@ const FAQ = [
 export default function Home() {
   return (
     <>
-      {/* HERO: tinted text panel left, full-bleed product right */}
-      <section id="top" className="grid lg:h-[560px] lg:grid-cols-2">
-        <div className="intro-up flex flex-col justify-center bg-stone px-5 py-12 md:px-10 lg:py-16 lg:pl-[112px] lg:pr-[40px]">
-          <h1 className="display text-[7.6vw] leading-[0.92] text-ink sm:text-[6.2vw] lg:text-[min(3.2vw,3.9rem)]">
-            {/* two lines at every width */}
-            Wholesale coffee,
-            <br className="sm:hidden" /> machines
-            <br className="hidden sm:block" /> &amp; Turkish spice
+      {/* HERO: centred offer, then a row of photographs of varied heights, bottom-aligned and cropped at both edges.
+          Light ground; runs up under the transparent header */}
+      <section id="top" className="-mt-[calc(4.5rem+1px)] flex flex-col justify-between gap-12 overflow-x-hidden bg-page pb-12 pt-[calc(4.5rem+2.5rem)] text-ink sm:pb-16 lg:pb-20 sm:gap-16 sm:pt-[calc(4.5rem+4rem)] lg:min-h-[100svh] lg:gap-20 lg:pt-[calc(4.5rem+5rem)]">
+        <div className="wrap intro-up flex flex-col items-center gap-7 text-center">
+          <h1 className="display text-[clamp(2.4rem,6.4vw,5.6rem)] leading-[0.95] tracking-[-0.01em]">
+            <span className="sr-only">Wholesale </span>
+            Coffee, machines &amp; spice
+            <br />
+            for the{" "}
+            <span className="relative inline-block text-copper-dark">
+              trade
+              {/* hand-drawn underline, one solid stroke in copper */}
+              <svg viewBox="0 0 223 12" fill="none" className="absolute inset-x-0 -bottom-1 w-full translate-y-1/2 text-copper" aria-hidden>
+                <path
+                  d="M1.117 10.428C39.784 4.973 75.907 2.705 114.894 1.989C143.706 1.46 175.684.314 204.212 3.316C209.925 3.605 215.144 4.599 221.535 5.746"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h1>
-          <p className="mt-5 max-w-[48ch] text-[16px] leading-relaxed text-ink/80">
-            Freshly roasted on Anatolia Wharf, London. Beans, commercial espresso equipment and Anatolian spice blends for cafés,
-            roasters and retailers, delivered across the UK next working day.
+
+          <p className="max-w-[44ch] text-lead text-muted">
+            Roasted on Anatolia Wharf since 1998, supplying cafés, roasters and retailers with beans, commercial espresso
+            machines and Turkish spice.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/shop" className="btn inline-flex h-[54px] items-center justify-center bg-ink px-[50px] text-cream transition-colors hover:bg-roast">
-              Shop the range
-            </Link>
-            <Link href="#trade" className="font-medium underline decoration-copper decoration-2 underline-offset-[6px] transition-colors hover:text-copper-dark">
-              Open a trade account
-            </Link>
+
+          <ButtonLink href="/shop" variant="primary" size="lg">
+            Shop the range
+            <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
+          </ButtonLink>
+        </div>
+
+        {/* photo marquee: evenly sized cards drifting left on a seamless loop (the set is rendered twice; the track moves
+            by exactly one set). Pauses on hover; still for reduced motion */}
+        <div className="marquee group/marquee relative w-full overflow-hidden" aria-label="From our range">
+          <div className="marquee-track flex w-max gap-4 group-hover/marquee:[animation-play-state:paused] sm:gap-6">
+            {[...HERO_STRIP, ...HERO_STRIP].map(([src, alt], n) => (
+              <div
+                key={n}
+                className="relative aspect-[4/5] w-[clamp(180px,22vw,330px)] shrink-0 overflow-hidden rounded-[20px] bg-surface"
+                aria-hidden={n >= HERO_STRIP.length}
+              >
+                <Image src={src} alt={n < HERO_STRIP.length ? alt : ""} fill preload={n < 4} sizes="(min-width:1024px) 22vw, 50vw" className="object-cover" />
+              </div>
+            ))}
           </div>
         </div>
-        <Link href="/shop/m-3-tower" className="group relative block aspect-[4/3] overflow-hidden bg-espresso lg:aspect-auto" aria-label="Maverick M-3 Tower, from £6,400 ex. VAT">
-          <Image
-            src="/img/hero-product.webp"
-            alt="Maverick M-3 Tower three-group espresso machine in steel and copper, with coffee bags and spice tins"
-            fill
-            preload
-            fetchPriority="high"
-            sizes="(min-width:1024px) 50vw, 100vw"
-            className="intro-up object-contain p-6 transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02] lg:p-12"
-            style={{ animationDelay: "150ms" }}
-          />
-          <span className="absolute bottom-4 left-4 rounded-full bg-paper px-4 py-2 text-[14px] text-ink lg:bottom-6 lg:left-6">
-            Maverick M-3 Tower <span className="text-muted">· from £6,400 ex. VAT</span>
-          </span>
-        </Link>
       </section>
 
-      {/* BENEFITS STRIP */}
-      <section className="bg-surface" aria-label="Why trade with Maverick">
-        <ul data-stagger className={`${WRAP} grid grid-cols-1 gap-x-8 gap-y-5 py-6 sm:grid-cols-2 lg:grid-cols-4`}>
-          {TRUST.map(([d, t, l]) => (
-            <li key={t} className="flex items-center gap-4">
-              <svg viewBox="0 0 24 24" className="size-7 shrink-0 text-copper-dark" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d={d} />
-              </svg>
-              <span>
-                <span className="block font-semibold">{t}</span>
-                <span className="block text-[14px] text-muted">{l}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* SHOP YOUR WAY: three category cards */}
-      <section className={`${WRAP} py-16 lg:py-[72px]`} aria-labelledby="cat-title">
-        <div className="text-center">
-          <h2 id="cat-title" className={H2}>Shop the range</h2>
-          <p className="mt-4 text-muted">Coffee, machines and spice, on one trade account.</p>
-        </div>
-        <div data-stagger className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
+      {/* SHOP THE RANGE */}
+      <section id="range" className="scroll-mt-20 bg-espresso text-cream" aria-labelledby="cat-title">
+        <div className="wrap section-y">
+        <SectionHeader id="cat-title" title="Coffee, machines and spice" intro="Three lines, one trade account, one delivery." align="center" invert />
+        <div data-stagger className="mt-10 grid gap-3 md:grid-cols-3 md:gap-4 lg:gap-6">
           {CAT_LIST.map((c) => (
-            <Link key={c} href={`/shop?cat=${c}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-roast md:aspect-[3/4]">
-              <Image src={CATEGORIES[c].image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+            <Link key={c} href={`/shop?cat=${c}`} className="group relative block aspect-[16/10] overflow-hidden bg-roast md:aspect-[3/4]">
+              <Image src={CATEGORIES[c].image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
               <span className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(to_top,rgb(20_14_10/0.88),transparent)]" aria-hidden />
-              <span className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <span className="block text-2xl font-semibold">{CATEGORIES[c].name}</span>
-                <span className="mt-1 block max-w-[34ch] text-[16px] text-white/80">{CATEGORIES[c].line}</span>
-                <span className="btn mt-5 inline-flex h-11 items-center bg-paper px-8 text-ink transition-colors group-hover:bg-copper">Shop {CATEGORIES[c].short.toLowerCase()}</span>
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white md:block lg:p-6">
+                <span>
+                  <span className="block text-h3 font-semibold">{CATEGORIES[c].name}</span>
+                  <span className="mt-1 hidden max-w-[34ch] text-body text-white/80 md:block">{CATEGORIES[c].line}</span>
+                </span>
+                <span className="btn inline-flex h-10 shrink-0 items-center bg-paper px-5 text-[15px] text-ink transition-colors group-hover:bg-cream md:mt-5 md:h-11 md:px-6 md:text-[16px]">
+                  Shop {CATEGORIES[c].short.toLowerCase()}
+                </span>
               </span>
             </Link>
           ))}
+        </div>
         </div>
       </section>
 
       {/* OUR COFFEES */}
-      <section className={`${WRAP} pb-16 lg:pb-[72px]`}>
+      <section className="wrap section-y">
         <CollectionRow title="Our coffees" sub="Blends and single origins, roasted to order in London." href="/shop?cat=coffee" cta="Shop coffee" items={COFFEE_ROW} />
       </section>
 
       {/* ORIGINS */}
       <section className="bg-surface">
-        <div className={`${WRAP} py-16 lg:py-[72px]`}>
-          <div className="mb-8 text-center">
-            <h2 className={H2}>Taste your way around the origins</h2>
-            <p className="mx-auto mt-4 max-w-[56ch] text-muted">Choose a coffee to see where it is grown, how it is processed and how it tastes in the cup.</p>
+        <div className="wrap section-y">
+          <SectionHeader title="Taste the origins" intro="Choose a coffee to see where it is grown, how it is processed and how it tastes in the cup." align="center" />
+          <div className="mt-8">
+            <OriginExplorer slugs={COFFEE_ROW} />
           </div>
-          <OriginExplorer slugs={COFFEE_ROW} />
         </div>
       </section>
 
-      {/* MACHINES: two feature cards, service levels beneath */}
-      <section id="machines" className={`${WRAP} scroll-mt-20 py-16 lg:py-[72px]`}>
-        <div className="flex items-end justify-between gap-6">
-          <div>
-            <h2 className={H2}>Machines, installed and serviced</h2>
-            <p className="mt-4 text-muted">Built and calibrated in London, installed by our own engineers.</p>
-          </div>
-          <Link href="/shop?cat=machines" className="btn hidden h-11 shrink-0 items-center bg-ink px-6 text-cream transition-colors hover:bg-roast sm:inline-flex">
-            All machines
-          </Link>
-        </div>
-        <div data-stagger className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-6">
+      {/* MACHINES */}
+      <section id="machines" className="wrap section-y scroll-mt-20">
+        <SectionHeader title="Machines, installed and serviced" intro="Built and calibrated in London, installed by our own engineers." action={{ href: "/shop?cat=machines", label: "All machines" }} />
+        <div data-stagger className="mt-10 grid gap-4 lg:grid-cols-2 lg:gap-6">
           {FEATURED_MACHINES.map((slug) => {
             const m = getProduct(slug)!;
             return (
-              <article key={slug} className="grid gap-6 rounded-[var(--radius-media)] bg-surface p-5 sm:grid-cols-2 lg:p-7">
+              <article key={slug} className="grid gap-5 border border-line bg-paper p-4 sm:grid-cols-2 sm:gap-6 sm:p-5 lg:p-7">
                 <div className="flex flex-col">
-                  <p className="text-[13px] text-muted">{m.origin}</p>
-                  <h3 className="mt-1 text-2xl font-semibold">{m.name}</h3>
-                  <p className="mt-3 text-[16px] leading-relaxed text-muted">{m.blurb}</p>
-                  <p className="mt-4 text-[14px] text-muted">
-                    {m.price === undefined ? "Price on request" : <>From <span className="text-[18px] font-semibold text-ink tabular-nums">{gbp(m.price)}</span> ex. VAT</>}
+                  <p className="text-caption text-muted">{m.origin}</p>
+                  <h3 className="mt-1 text-h3 font-semibold">{m.name}</h3>
+                  <p className="mt-3 text-body text-muted">{m.blurb}</p>
+                  <p className="mt-4 text-small text-muted">
+                    {m.price === undefined ? "Price on request" : <>From <span className="text-body font-semibold text-ink tabular-nums">{money(m.price)}</span> ex. VAT</>}
                   </p>
-                  <Link href={`/shop/${slug}`} className="btn mt-5 inline-flex h-11 w-fit items-center bg-ink px-7 text-cream transition-colors hover:bg-roast sm:mt-auto">
+                  <ButtonLink href={`/shop/${slug}`} variant="primary" size="md" className="mt-5 w-fit sm:mt-auto">
                     View machine
-                  </Link>
+                  </ButtonLink>
                 </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-media)-4px)] bg-paper sm:aspect-auto sm:min-h-[260px]">
+                <div className="relative -order-1 aspect-[16/10] overflow-hidden bg-surface sm:order-none sm:aspect-auto sm:min-h-[260px]">
                   <Image src={m.image} alt={m.imageAlt} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className="object-cover" />
                 </div>
               </article>
             );
           })}
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-5 lg:gap-x-8">
+        <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-10 lg:grid-cols-5 lg:gap-x-8">
           {SERVICE_LEVELS.map(([fig, t, d]) => (
             <li key={t}>
               <p className="display text-[1.6rem] leading-none text-copper-dark">{fig}</p>
               <p className="mt-2 font-semibold">{t}</p>
-              <p className="text-[14px] text-muted">{d}</p>
+              <p className="text-small text-muted">{d}</p>
             </li>
           ))}
         </ul>
       </section>
 
       {/* TURKISH SPICE */}
-      <section className={`${WRAP} pb-16 lg:pb-[72px]`}>
+      <section className="wrap pb-16 lg:pb-[88px]">
         <CollectionRow title="Turkish spice" sub="Anatolian and Ottoman blends, packed for kitchens and retail shelves." href="/shop?cat=spices" cta="Shop spice" items={SPICE_ROW} />
       </section>
 
       {/* STORY BANNER */}
       <section id="process" className="relative isolate scroll-mt-20 overflow-hidden bg-espresso text-cream">
         <span id="story" className="absolute -top-20" aria-hidden />
-        <Image src="/img/site/bg-roaster.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45 grayscale" />
-        <div className={`${WRAP} py-24 lg:py-32`}>
+        <Image src="/img/site/bg-roaster.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-40 grayscale" />
+        <div className="wrap py-24 lg:py-32">
           <div data-stagger className="max-w-[44rem]">
-            <h2 className="text-[clamp(2rem,3.4vw,3rem)] font-semibold tracking-tight">Roasting on the wharf since 1998</h2>
-            <p className="mt-5 text-[18px] leading-relaxed text-cream/85">
+            <h2 className="display text-h2">Roasting on the wharf since 1998</h2>
+            <p className="mt-5 text-lead text-cream/85">
               Maverick Trading started as a single roaster on Anatolia Wharf in East London. We still roast there, build and test
               our machines there, and pack Anatolian spice from growers we have bought from for over twenty years.
             </p>
-            <p className="mt-5 text-lg font-semibold">Sourced direct. Roasted to order. Installed by our own engineers.</p>
-            <Link href="#trade" className="btn mt-8 inline-flex h-12 items-center bg-copper px-8 text-ink transition-colors hover:bg-copper-light">
+            <p className="mt-5 text-lead font-semibold">Sourced direct. Roasted to order. Installed by our own engineers.</p>
+            <ButtonLink href="#trade" variant="inverse" size="lg" className="mt-8">
               Open a trade account
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       </section>
 
       {/* TRADE ACCOUNT */}
-      <section id="trade" className={`${WRAP} scroll-mt-20 py-16 lg:py-[72px]`}>
+      <section id="trade" className="wrap section-y scroll-mt-20">
         <span id="quote" className="block scroll-mt-20" aria-hidden />
-        <div className="grid overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper lg:grid-cols-12">
+        <div className="grid border border-line bg-paper lg:grid-cols-12">
           <div data-stagger className="bg-surface p-6 lg:col-span-5 lg:p-10">
-            <h2 className={H2}>Open a trade account</h2>
-            <p className="mt-4 max-w-[46ch] text-muted">For cafés, roasters, restaurants and retailers. One account for coffee, machines and spice.</p>
+            <h2 className="display text-h2">Open a trade account</h2>
+            <p className="mt-4 max-w-[46ch] text-body text-muted">For cafés, roasters, restaurants and retailers. One account for coffee, machines and spice.</p>
             <ul className="mt-8 space-y-3">
               {BENEFITS.map((b) => (
                 <li key={b} className="flex gap-3">
@@ -233,7 +219,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-[16px] text-muted">
+            <p className="mt-8 text-small text-muted">
               Questions first? Trade desk{" "}
               <a href={COMPANY.phoneHref} className="text-ink underline decoration-copper decoration-2 underline-offset-[6px]">
                 {COMPANY.phone}
@@ -246,54 +232,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CUSTOMERS */}
-      <section className="bg-surface">
-        <div className={`${WRAP} py-16 lg:py-[72px]`}>
-          <div className="text-center">
-            <h2 className={H2}>Trusted by cafés, roasters and retailers</h2>
-            <p className="mx-auto mt-4 max-w-[70ch] text-[16px] text-muted">{PARTNERS.join("  ·  ")}</p>
-          </div>
-          <div data-stagger className="mt-10 grid gap-4 lg:grid-cols-3 lg:gap-6">
-            {REVIEWS.map((r) => (
-              <figure key={r.name} className="flex flex-col rounded-[var(--radius-media)] bg-paper p-6 lg:p-8">
-                <blockquote className="flex-1 text-[18px] leading-relaxed">&ldquo;{r.quote}&rdquo;</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-surface">
-                    <Image src={r.avatar} alt="" fill sizes="48px" className="object-cover object-top" />
-                  </span>
-                  <span className="text-[16px] leading-snug">
-                    <span className="block font-semibold">{r.name}</span>
-                    <span className="text-muted">{r.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className={`${WRAP} py-16 lg:py-[72px]`}>
+      <section className="wrap section-y">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div data-stagger className="lg:col-span-4">
-            <h2 className={H2}>Trade questions</h2>
-            <p className="mt-4 text-muted">
+            <h2 className="display text-h2">Trade questions</h2>
+            <p className="mt-4 text-body text-muted">
               Anything else? Call the trade desk on{" "}
               <a href={COMPANY.phoneHref} className="text-ink underline decoration-copper decoration-2 underline-offset-[6px]">
                 {COMPANY.phone}
               </a>
             </p>
           </div>
-          <div data-reveal className="space-y-3 lg:col-span-8">
+          <div data-reveal className="border-t border-line lg:col-span-8">
             {FAQ.map(([q, a], i) => (
-              <details key={q} open={i === 0} className="group rounded-[var(--radius-media)] bg-surface px-5 py-4 lg:px-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-medium">
+              <details key={q} open={i === 0} className="group border-b border-line py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-body font-semibold">
                   {q}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-lg text-muted transition-transform group-open:rotate-45" aria-hidden>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface text-lg text-muted transition-transform group-open:rotate-45" aria-hidden>
                     +
                   </span>
                 </summary>
-                <p className="mt-2 max-w-[70ch] text-muted">{a}</p>
+                <p className="mt-2 max-w-[70ch] text-body text-muted">{a}</p>
               </details>
             ))}
           </div>

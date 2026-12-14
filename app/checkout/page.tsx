@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCart, LineItems, DeliveryProgress, lineUnit } from "../client";
-import { gbp, FREE_DELIVERY, getProduct } from "@/lib/products";
+import { money, FREE_DELIVERY, getProduct } from "@/lib/products";
 
 const field = "h-12 w-full rounded-[var(--radius-ctl)] bg-surface px-4 outline-none focus:ring-2 focus:ring-copper";
 
@@ -12,7 +12,7 @@ export default function Checkout() {
   // UK VAT: coffee beans and spice are zero-rated food; machines are standard-rated at 20%.
   const vatable = lines.reduce((s, l) => s + (getProduct(l.slug)?.category === "machines" ? lineUnit(l) * l.qty : 0), 0);
   const [order, setOrder] = useState<{ id: string; total: number; email: string; pay: string } | null>(null);
-  const delivery = subtotal >= FREE_DELIVERY || subtotal === 0 ? 0 : 12;
+  const delivery = subtotal >= FREE_DELIVERY || subtotal === 0 ? 0 : 55; // QAR
   const tax = Math.round(vatable * 0.2 * 100) / 100;
   const total = subtotal + delivery + tax;
 
@@ -22,7 +22,7 @@ export default function Checkout() {
         <p className="text-muted">Order {order.id}</p>
         <h1 className="display mt-3 text-6xl">Order placed</h1>
         <p className="mt-6 text-lg leading-relaxed">
-          A confirmation and pro-forma invoice for {gbp(order.total)} have been sent to <strong>{order.email}</strong>. Payment by{" "}
+          A confirmation and pro-forma invoice for {money(order.total)} have been sent to <strong>{order.email}</strong>. Payment by{" "}
           {order.pay.toLowerCase()}. Coffee joins the next roast; machines are scheduled for installation by your account manager.
         </p>
         <Link href="/shop" className="btn mt-10 inline-block bg-ink px-8 py-4 text-cream hover:bg-roast">
@@ -86,7 +86,7 @@ export default function Checkout() {
             ))}
           </div>
         </fieldset>
-        <button className="btn h-14 w-full bg-ink text-cream transition hover:bg-roast">Place order · {gbp(total)}</button>
+        <button className="btn h-14 w-full bg-ink text-cream transition hover:bg-roast">Place order · {money(total)}</button>
       </form>
 
       <aside className="h-fit bg-surface p-7 lg:sticky lg:top-24">
@@ -98,10 +98,10 @@ export default function Checkout() {
           <LineItems compact />
         </div>
         <dl className="mt-5 space-y-2 bg-paper p-4 tabular-nums">
-          <div className="flex justify-between"><dt>Subtotal</dt><dd>{gbp(subtotal)}</dd></div>
-          <div className="flex justify-between"><dt>Delivery</dt><dd>{delivery ? gbp(delivery) : "Free"}</dd></div>
-          <div className="flex justify-between"><dt>VAT</dt><dd>{gbp(tax)}</dd></div>
-          <div className="flex justify-between pt-2 text-lg font-semibold"><dt>Total</dt><dd>{gbp(total)}</dd></div>
+          <div className="flex justify-between"><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div>
+          <div className="flex justify-between"><dt>Delivery</dt><dd>{delivery ? money(delivery) : "Free"}</dd></div>
+          <div className="flex justify-between"><dt>VAT</dt><dd>{money(tax)}</dd></div>
+          <div className="flex justify-between pt-2 text-lg font-semibold"><dt>Total</dt><dd>{money(total)}</dd></div>
         </dl>
       </aside>
     </div>

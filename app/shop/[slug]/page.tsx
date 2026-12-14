@@ -47,14 +47,14 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
   return (
     <>
-      <div className="mx-auto max-w-[1600px] px-5 pt-6 md:px-10 lg:px-[40px]">
+      <div className="wrap pt-6">
         <nav className="text-[14px] text-muted" aria-label="Breadcrumb">
           <Link href="/shop" className="hover:text-ink">Shop</Link> /{" "}
           <Link href={`/shop?sub=${p.sub}`} className="hover:text-ink">{SUBS[p.sub].name}</Link> / <span className="text-ink">{p.name}</span>
         </nav>
       </div>
 
-      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-16 pt-5 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-[40px]">
+      <section className="wrap grid gap-8 pb-16 pt-5 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6 lg:self-start">
           <div className="relative aspect-square overflow-hidden border border-line bg-surface sm:aspect-[4/3]">
             <Image src={p.image} alt={p.imageAlt} fill preload fetchPriority="high" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
         <div className="lg:col-span-6">
           <p className="text-[14px] tabular-nums text-muted">SKU {p.sku}</p>
-          <h1 className="mt-1 text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold leading-tight tracking-tight">{p.name}</h1>
+          <h1 className="display mt-1 text-h2">{p.name}</h1>
           <p className="mt-1 text-muted">{p.origin}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Price p={p} className="text-xl" />
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
       </section>
 
       <section className="border-t border-line bg-paper">
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-12 md:px-10 lg:grid-cols-12 lg:px-[40px]">
+        <div className="wrap grid gap-10 py-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="mb-3 text-lg font-semibold">Specification</h2>
             <table className="w-full border border-line text-left text-[16px]">
@@ -119,7 +119,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
       </section>
 
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 lg:px-[40px]">
+        <section className="wrap py-14">
           <h2 className="text-[clamp(1.4rem,2vw,1.8rem)] font-semibold tracking-tight">Related products</h2>
           <div data-stagger className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
             {related.map((r) => (

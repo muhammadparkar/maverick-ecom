@@ -15,7 +15,7 @@ import {
   tiersFor,
   tierOff,
   unitLabel,
-  gbp,
+  money,
   priceFor,
   defaultVariant,
   FREE_DELIVERY,
@@ -24,6 +24,7 @@ import {
   type Sub,
 } from "@/lib/products";
 import { ProductCard } from "./ui";
+import { btn } from "./ds";
 
 /* ---------------- Cart ---------------- */
 
@@ -105,13 +106,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
 export function CartButton() {
   const { count, setOpen } = useCart();
   return (
-    <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-[16px] text-cream/75 transition hover:text-white" aria-label={`Open cart, ${count} items`}>
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-        <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
-        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-      </svg>
-      Cart
-      <span key={count} className={`min-w-6 rounded-[var(--radius-tag)] bg-copper px-1.5 py-0.5 text-center text-[13px] font-semibold text-ink tabular-nums ${count ? "bump" : ""}`}>{count}</span>
+    <button onClick={() => setOpen(true)} className="flex cursor-pointer items-center gap-3.5 text-[16px] text-ink transition-colors hover:text-copper-dark" aria-label={`Open cart, ${count} items`}>
+      {/* bag icon with the count as a small round badge on its corner; hidden while the cart is empty */}
+      <span className="relative">
+        <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+          <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        {count > 0 && (
+          <span
+            key={count}
+            className="bump absolute -right-2.5 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-copper px-1 text-[11px] font-semibold leading-none text-ink tabular-nums ring-2 ring-page"
+          >
+            {count > 99 ? "99+" : count}
+          </span>
+        )}
+      </span>
+      <span className="max-sm:sr-only">Cart</span>
     </button>
   );
 }
@@ -123,7 +134,7 @@ export function DeliveryProgress({ subtotal }: { subtotal: number }) {
       <p className="text-[16px]">
         {left > 0 ? (
           <>
-            Add <strong className="tabular-nums">{gbp(left)}</strong> for free next-working-day delivery.
+            Add <strong className="tabular-nums">{money(left)}</strong> for free next-working-day delivery.
           </>
         ) : (
           <>Free next-working-day delivery on this order.</>
@@ -153,7 +164,7 @@ export function LineItems({ compact = false }: { compact?: boolean }) {
                 <Link href={`/shop/${p.slug}`} className="font-semibold hover:underline">
                   {p.name}
                 </Link>
-                <span className="font-semibold tabular-nums">{gbp(lineUnit(l) * l.qty)}</span>
+                <span className="font-semibold tabular-nums">{money(lineUnit(l) * l.qty)}</span>
               </div>
               <p className="text-[16px] text-muted">
                 {v?.label}
@@ -212,7 +223,7 @@ export function CartDrawer() {
             <div className="mx-6 border-t border-line py-5">
               <div className="flex justify-between text-lg font-semibold">
                 <span>Subtotal</span>
-                <span className="tabular-nums">{gbp(subtotal)}</span>
+                <span className="tabular-nums">{money(subtotal)}</span>
               </div>
               <p className="mt-1 text-[16px] text-muted">Excludes VAT. Delivery calculated at checkout.</p>
               <Link href="/checkout" onClick={() => setOpen(false)} className="btn mt-4 flex w-full justify-center bg-ink py-4 text-cream transition hover:bg-roast">
@@ -350,7 +361,7 @@ export function BuyBox({ p }: { p: Product }) {
               >
                 <input type="radio" name="variant" value={v.id} checked={variant === v.id} onChange={() => setVariant(v.id)} className="sr-only" />
                 <span className="whitespace-nowrap font-semibold">{v.label}</span>
-                <span className="whitespace-nowrap text-[13px] tabular-nums opacity-75">{gbp(priceFor(p, v.id))}</span>
+                <span className="whitespace-nowrap text-[13px] tabular-nums opacity-75">{money(priceFor(p, v.id))}</span>
               </label>
             ))}
           </div>
@@ -400,7 +411,7 @@ export function BuyBox({ p }: { p: Product }) {
               </span>
               <span className="mt-2 block text-[13px]">{t.label}</span>
               <span className="block font-semibold tabular-nums">
-                {gbp(Math.round(p.price! * (1 - t.off) * 100) / 100)}
+                {money(Math.round(p.price! * (1 - t.off) * 100) / 100)}
                 <span className="font-normal text-muted"> / {ul}</span>
               </span>
               {t.off > 0 && <span className="block text-[13px] text-copper-dark">−{Math.round(t.off * 100)}%</span>}
@@ -413,7 +424,7 @@ export function BuyBox({ p }: { p: Product }) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-[14px] text-muted">Total ex. VAT</p>
-            <p key={unit * qty} className="tick text-[2rem] font-semibold leading-tight tabular-nums">{gbp(unit * qty)}</p>
+            <p key={unit * qty} className="tick text-[2rem] font-semibold leading-tight tabular-nums">{money(unit * qty)}</p>
           </div>
           <p className="pb-1 text-right text-[14px] text-muted">
             {qty} × {variantLabel ?? ul}
@@ -442,7 +453,7 @@ export function BuyBox({ p }: { p: Product }) {
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold">{p.name}</p>
             <p className="text-[14px] text-muted">
-              {qty} × {variantsFor(p).find((v) => v.id === variant)?.label} · {gbp(unit * qty)}
+              {qty} × {variantsFor(p).find((v) => v.id === variant)?.label} · {money(unit * qty)}
             </p>
           </div>
           <button tabIndex={showBar ? 0 : -1} onClick={() => add(line, qty)} className="h-12 shrink-0 rounded-[var(--radius-ctl)] bg-ink px-5 font-semibold text-white">
@@ -544,7 +555,7 @@ export function ShopGrid({ initialCat, initialSub, initialQ = "" }: { initialCat
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search by name, SKU or origin"
             aria-label="Search products"
-            className="h-11 min-w-0 flex-1 scroll-mt-40 rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 outline-none focus:border-ink sm:max-w-sm"
+            className="h-11 min-w-0 basis-full scroll-mt-40 rounded-[var(--radius-ctl)] border border-line bg-paper px-3.5 outline-none focus:border-ink sm:max-w-sm sm:flex-1 sm:basis-auto"
           />
           <button onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} className="h-11 rounded-[var(--radius-ctl)] border border-line bg-paper px-4 text-[16px] font-medium lg:hidden">
             Filters{active ? ` (${active})` : ""}
@@ -566,10 +577,36 @@ export function ShopGrid({ initialCat, initialSub, initialQ = "" }: { initialCat
                 { value: "price-desc", label: "Price, high to low" },
               ]}
             />
-            <div className="hidden overflow-hidden rounded-[var(--radius-ctl)] border border-line sm:flex" role="group" aria-label="View">
+            {/* view toggle: icon segments on a soft track; outer radius 10 = inner 6 + 4 padding */}
+            <div className="hidden h-11 items-center gap-1 rounded-[10px] bg-surface p-1 sm:flex" role="group" aria-label="View">
               {(["grid", "list"] as const).map((v) => (
-                <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`h-11 px-3.5 text-[14px] font-medium ${view === v ? "bg-ink text-white" : "bg-paper hover:bg-surface"}`}>
-                  {v === "grid" ? "Grid" : "List"}
+                <button
+                  key={v}
+                  onClick={() => setView(v)}
+                  aria-pressed={view === v}
+                  aria-label={v === "grid" ? "Grid view" : "List view"}
+                  title={v === "grid" ? "Grid view" : "List view"}
+                  className={`grid size-9 cursor-pointer place-items-center rounded-[6px] transition-colors duration-200 ${
+                    view === v ? "bg-paper text-ink shadow-[0_1px_2px_rgb(26_21_18/0.08)]" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {v === "grid" ? (
+                      <>
+                        <rect x="3" y="3" width="5.5" height="5.5" rx="1.2" />
+                        <rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2" />
+                        <rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2" />
+                        <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2" />
+                      </>
+                    ) : (
+                      <>
+                        <path d="M7.5 5h9.5M7.5 10h9.5M7.5 15h9.5" />
+                        <circle cx="3.75" cy="5" r=".9" fill="currentColor" stroke="none" />
+                        <circle cx="3.75" cy="10" r=".9" fill="currentColor" stroke="none" />
+                        <circle cx="3.75" cy="15" r=".9" fill="currentColor" stroke="none" />
+                      </>
+                    )}
+                  </svg>
                 </button>
               ))}
             </div>
@@ -609,20 +646,20 @@ export function ShopGrid({ initialCat, initialSub, initialQ = "" }: { initialCat
 
 export function Newsletter() {
   const [done, setDone] = useState(false);
-  if (done) return <p className="text-lg text-cream">Subscribed. The next trade price list arrives on the 1st.</p>;
+  if (done) return <p className="text-lg text-ink">Subscribed. The next trade price list arrives on the 1st.</p>;
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         setDone(true);
       }}
-      className="flex w-full max-w-md gap-1 bg-cream/10 p-1 focus-within:bg-cream/15"
+      className="flex w-full max-w-md gap-1 rounded-full bg-paper p-1 ring-1 ring-inset ring-line focus-within:ring-ink/40"
     >
       <label htmlFor="nl-email" className="sr-only">
         Email address
       </label>
-      <input id="nl-email" type="email" required placeholder="you@yourcafe.co.uk" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-cream outline-none placeholder:text-cream/50" />
-      <button className="btn bg-ink px-5 text-cream transition hover:bg-roast">Subscribe</button>
+      <input id="nl-email" type="email" required placeholder="you@yourcafe.co.uk" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-ink outline-none placeholder:text-muted" />
+      <button className="btn bg-ink px-5 text-cream transition-colors hover:bg-roast">Subscribe</button>
     </form>
   );
 }
@@ -690,7 +727,7 @@ function CardAdd({ p }: { p: Product }) {
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const pill = "btn flex h-11 w-full items-center justify-center gap-2 transition-colors";
+  const pill = "btn flex h-10 w-full items-center justify-center gap-2 text-[15px] transition-colors sm:h-11 sm:text-[16px]"; // full-width variant of btn()
   if (p.price === undefined)
     return (
       <Link href={`/shop/${p.slug}#quote`} className={`${pill} ring-1 ring-inset ring-ink/25 hover:ring-ink`}>
@@ -707,18 +744,18 @@ function CardAdd({ p }: { p: Product }) {
         timer.current = setTimeout(() => setAdded(false), 1400);
       }}
       aria-label={added ? `${p.name} added` : `Add ${p.name}, ${variantsFor(p).find((x) => x.id === v)!.label}, to order`}
-      className={`${pill} ${added ? "bg-ink text-white" : "bg-copper text-ink hover:bg-copper-light"}`}
+      className={`${pill} ${added ? "bg-ink text-white" : "text-ink ring-1 ring-inset ring-ink/20 hover:bg-ink hover:text-cream hover:ring-ink"}`}
     >
-      {added ? (
-        <>
+      {/* both labels stay mounted and crossfade with a touch of blur, so the swap reads as one change */}
+      <span className="grid place-items-center [&>*]:col-start-1 [&>*]:row-start-1">
+        <span className={`transition-[opacity,filter] duration-200 ease-out ${added ? "opacity-0 blur-[2px]" : "opacity-100"}`}>Add to order</span>
+        <span className={`inline-flex items-center gap-2 transition-[opacity,filter] duration-200 ease-out ${added ? "opacity-100" : "opacity-0 blur-[2px]"}`} aria-hidden={!added}>
           Added
           <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-        </>
-      ) : (
-        "Add to order"
-      )}
+        </span>
+      </span>
     </button>
   );
 }
@@ -744,24 +781,24 @@ function Strength({ roast }: { roast: Roast }) {
 
 export function GalleryCard({ p }: { p: Product }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper">
+    <article className="group flex h-full flex-col overflow-hidden bg-paper">
       <Link href={`/shop/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface">
-        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 72vw" className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-        {p.tag && <span className="absolute left-3 top-3 rounded-full bg-paper px-3 py-1 text-[13px] font-semibold text-ink">{p.tag}</span>}
+        <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 72vw" className="object-cover" />
+        {p.tag && <span className="absolute left-3 top-3 rounded-[var(--radius-tag)] bg-paper px-2.5 py-1 text-[13px] font-semibold text-ink">{p.tag}</span>}
       </Link>
-      <div className="flex flex-1 flex-col p-4 lg:p-5">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4 lg:p-5">
         {p.roast ? <Strength roast={p.roast} /> : <p className="text-[13px] text-muted">{p.origin}</p>}
-        <Link href={`/shop/${p.slug}`} className="mt-2 block text-[18px] font-semibold leading-snug hover:underline">
+        <Link href={`/shop/${p.slug}`} className="mt-2 block text-[16px] font-semibold leading-snug hover:underline sm:text-[18px]">
           {p.name}
         </Link>
-        <p className="mt-1.5 line-clamp-3 text-[14px] leading-relaxed text-muted">{p.blurb}</p>
+        <p className="mt-1.5 line-clamp-3 hidden text-[14px] leading-relaxed text-muted sm:block">{p.blurb}</p>
         <p className="mt-3 text-[14px] tabular-nums text-muted">
           {p.price === undefined ? (
             "Price on request"
           ) : (
             <>
               {p.category === "machines" ? "From " : ""}
-              <span className="text-[16px] font-semibold text-ink">{gbp(p.price)}</span> / {unitLabel(p)}
+              <span className="text-[16px] font-semibold text-ink">{money(p.price)}</span> / {unitLabel(p)}
             </>
           )}
         </p>
@@ -803,47 +840,50 @@ export function CollectionRow({ title, sub, href, cta, items }: { title: string;
   const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: "smooth" });
   const arrow = "grid size-11 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-ink disabled:opacity-30 disabled:hover:border-line";
 
+  const controls = !st.fits && (
+    <div className="mt-6 flex items-center gap-5">
+      <div className="h-1 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
+        <div className="h-full origin-left rounded-full bg-ink transition-transform duration-300 ease-[var(--ease-out)]" style={{ transform: `scaleX(${st.progress})` }} />
+      </div>
+      <p className="text-[14px] tabular-nums text-muted" aria-live="polite">
+        {st.shown > 1 ? `${st.first}–${Math.min(items.length, st.first + st.shown - 1)}` : st.first} / {items.length}
+      </p>
+      <div className="hidden gap-2 sm:flex">
+        <button onClick={() => go(-1)} disabled={st.start} className={arrow} aria-label={`Previous ${title}`}>
+          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12.5 5l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button onClick={() => go(1)} disabled={st.end} className={arrow} aria-label={`Next ${title}`}>
+          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+    </div>
+  );
+
+  // Desktop: heading, intro and "shop all" in a left column; the row runs to the page edge on the right.
   return (
-    <div>
-      <div className="flex items-end justify-between gap-6">
-        <div>
-          <h2 className="text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold tracking-tight">{title}</h2>
-          <p className="mt-4 text-muted">{sub}</p>
-        </div>
-        <Link href={href} className="btn hidden h-11 shrink-0 items-center bg-ink px-6 text-cream transition-colors hover:bg-roast sm:inline-flex">
-          {cta}
+    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+      <div className="lg:pt-2">
+        <h2 className="display text-h2">{title}</h2>
+        <p className="mt-4 max-w-[46ch] text-body text-muted">{sub}</p>
+        <Link href={href} className={btn("primary", "md", "mt-6 hidden sm:inline-flex")}>
+          {cta} <span aria-hidden>→</span>
         </Link>
       </div>
-      <div
-        ref={track}
-        onScroll={update}
-        data-stagger
-        className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:px-10 lg:-mx-[40px] lg:scroll-px-[40px] lg:px-[40px] [&::-webkit-scrollbar]:hidden"
-      >
-        {items.map((s) => (
-          <div key={s} className="w-[74%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
-            <GalleryCard p={getProduct(s)!} />
-          </div>
-        ))}
-      </div>
-      {!st.fits && (
-        <div className="mt-6 flex items-center gap-5">
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
-            <div className="h-full origin-left rounded-full bg-ink transition-transform duration-300 ease-[var(--ease-out)]" style={{ transform: `scaleX(${st.progress})` }} />
-          </div>
-          <p className="text-[14px] tabular-nums text-muted" aria-live="polite">
-            {st.shown > 1 ? `${st.first}–${Math.min(items.length, st.first + st.shown - 1)}` : st.first} / {items.length}
-          </p>
-          <div className="hidden gap-2 sm:flex">
-            <button onClick={() => go(-1)} disabled={st.start} className={arrow} aria-label={`Previous ${title}`}>
-              <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12.5 5l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <button onClick={() => go(1)} disabled={st.end} className={arrow} aria-label={`Next ${title}`}>
-              <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
+      <div className="min-w-0">
+        <div
+          ref={track}
+          onScroll={update}
+          data-stagger="fade"
+          className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-5 px-5 pb-2 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:px-10 lg:mt-0 lg:-mr-[40px] lg:ml-0 lg:scroll-pl-0 lg:pl-0 lg:pr-[40px] [&::-webkit-scrollbar]:hidden"
+        >
+          {items.map((s) => (
+            <div key={s} className="w-[74%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)]">
+              <GalleryCard p={getProduct(s)!} />
+            </div>
+          ))}
         </div>
-      )}
+        {controls}
+      </div>
     </div>
   );
 }
@@ -1026,7 +1066,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="grid size-10 place-items-center rounded-[var(--radius-ctl)] text-cream hover:bg-cream/10"
+        className="grid size-10 place-items-center rounded-[var(--radius-ctl)] text-ink hover:bg-surface"
       >
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
           <path d={open ? "M6 6l12 12" : "M4 8h16"} />
@@ -1039,7 +1079,7 @@ export function MobileMenu() {
         id="mobile-menu"
         aria-hidden={!open}
         style={{ top }}
-        className={`fixed inset-x-0 bottom-0 z-30 bg-espresso text-cream ${
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-page text-ink ${
           open ? "visible opacity-100 transition-[opacity,visibility] duration-[240ms]" : "invisible opacity-0 transition-[opacity,visibility] duration-[160ms]"
         }`}
       >
@@ -1052,22 +1092,22 @@ export function MobileMenu() {
           <ul>
             {MENU.map(([t, h, d], i) => (
               <li key={t} style={{ transitionDelay: open ? `${40 + i * 40}ms` : "0ms" }} className={`transition-[opacity,transform] duration-200 ${open ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
-                <Link href={h} onClick={close} tabIndex={open ? 0 : -1} className="block rounded-[var(--radius-ctl)] px-2 py-3 hover:bg-cream/10">
+                <Link href={h} onClick={close} tabIndex={open ? 0 : -1} className="block rounded-[var(--radius-ctl)] px-2 py-3 hover:bg-surface">
                   <span className="display block text-4xl">{t}</span>
-                  <span className="mt-0.5 block text-[16px] text-cream/75">{d}</span>
+                  <span className="mt-0.5 block text-[16px] text-muted">{d}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <div className="mt-auto space-y-3 pt-8">
-            <Link href="/#quote" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-copper text-cream">
+            <Link href="/#quote" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-copper text-ink">
               Request a quote
             </Link>
             <Link href="/shop" onClick={close} tabIndex={open ? 0 : -1} className="btn flex h-14 items-center justify-center bg-ink text-cream">
               Shop all products
             </Link>
-            <p className="pt-3 text-center text-[16px] text-cream/75">
-              Trade desk <a href="tel:+442079460820" tabIndex={open ? 0 : -1} className="text-cream underline underline-offset-2">+44 20 7946 0820</a>
+            <p className="pt-3 text-center text-[16px] text-muted">
+              Trade desk <a href="tel:+442079460820" tabIndex={open ? 0 : -1} className="text-ink underline underline-offset-2">+44 20 7946 0820</a>
             </p>
           </div>
         </nav>
@@ -1114,26 +1154,63 @@ export function OriginExplorer({ slugs }: { slugs: string[] }) {
     ["Roast", p.roast ?? "—"],
     ["Tasting notes", p.notes?.join(" · ") ?? "—"],
   ];
+
+  // Sliding indicator: one pill that moves to the active tab (transform + width, measured from the tab itself)
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  useEffect(() => {
+    const place = () => {
+      const t = tabs.current[i];
+      if (t) setPill({ x: t.offsetLeft, w: t.offsetWidth });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [i]);
+
   return (
     <div>
-      <div role="tablist" aria-label="Coffees" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <div role="tablist" aria-label="Coffees" className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-auto sm:w-fit sm:flex-wrap sm:justify-center sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {pill && (
+          <span
+            aria-hidden
+            className="absolute left-0 top-0 h-10 rounded-full bg-ink transition-[transform,width] duration-300 ease-[var(--ease-in-out)]"
+            style={{ transform: `translateX(${pill.x}px)`, width: pill.w }}
+          />
+        )}
         {list.map((c, n) => (
           <button
             key={c.slug}
+            ref={(el) => {
+              tabs.current[n] = el;
+            }}
             role="tab"
             aria-selected={n === i}
             onClick={() => setI(n)}
-            className={`shrink-0 rounded-full px-4 py-2 text-[16px] transition-colors ${n === i ? "bg-copper font-semibold text-ink" : "bg-paper text-ink ring-1 ring-inset ring-line hover:ring-ink/40"}`}
+            className={`relative h-10 shrink-0 cursor-pointer rounded-full px-4 text-[16px] transition-colors duration-200 ${
+              n === i ? "font-semibold text-cream" : `text-ink ring-1 ring-inset ring-line hover:ring-ink/40 ${pill ? "" : ""}`
+            } ${n === i && !pill ? "bg-ink" : ""}`}
           >
             {c.name.replace(/^(Maverick|Single Origin) /, "")}
           </button>
         ))}
       </div>
-      <div role="tabpanel" className="mt-8 grid overflow-hidden rounded-[var(--radius-media)] border border-line bg-paper lg:grid-cols-2">
-        <div key={p.slug} className="tick relative aspect-[4/3] bg-surface lg:aspect-auto lg:min-h-[420px]">
-          <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+
+      <div role="tabpanel" className="mt-8 grid overflow-hidden border border-line bg-paper lg:grid-cols-2">
+        {/* every photo stays mounted; switching crossfades instead of reloading */}
+        <div className="relative aspect-[4/3] bg-surface lg:aspect-auto lg:min-h-[420px]">
+          {list.map((c, n) => (
+            <Image
+              key={c.slug}
+              src={c.image}
+              alt={n === i ? c.imageAlt : ""}
+              fill
+              sizes="(min-width:1024px) 50vw, 100vw"
+              className={`object-cover transition-[opacity,scale] duration-[450ms] ease-[var(--ease-out)] ${n === i ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
+            />
+          ))}
         </div>
-        <div key={`${p.slug}-t`} className="tick flex flex-col p-6 lg:p-10">
+        <div key={p.slug} className="origin-swap flex flex-col p-6 lg:p-10">
           <h3 className="text-[clamp(1.5rem,2.2vw,2rem)] font-semibold tracking-tight">{p.name}</h3>
           <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{p.blurb}</p>
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6">
@@ -1145,12 +1222,12 @@ export function OriginExplorer({ slugs }: { slugs: string[] }) {
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
-            <Link href={`/shop/${p.slug}`} className="btn inline-flex h-12 items-center gap-2 bg-copper px-7 text-ink transition-colors hover:bg-copper-light">
+            <Link href={`/shop/${p.slug}`} className="btn inline-flex h-12 items-center gap-2 bg-ink px-7 text-cream transition-colors hover:bg-roast">
               Explore {p.name.replace(/^Maverick /, "")} <span aria-hidden>→</span>
             </Link>
             {p.price !== undefined && (
               <p className="text-muted">
-                From <span className="font-semibold text-ink tabular-nums">{gbp(p.price)}</span> / {unitLabel(p)}
+                From <span className="font-semibold text-ink tabular-nums">{money(p.price)}</span> / {unitLabel(p)}
               </p>
             )}
           </div>
@@ -1158,4 +1235,27 @@ export function OriginExplorer({ slugs }: { slugs: string[] }) {
       </div>
     </div>
   );
+}
+
+/* ---------------- Header over the hero ---------------- */
+
+/** On the home page, marks <html data-top> while the page sits at the top, so the header can be fully transparent
+ *  over the hero photo; it frosts as soon as the visitor scrolls. */
+export function HeaderOverHero() {
+  const path = usePathname();
+  useEffect(() => {
+    const root = document.documentElement;
+    if (path !== "/") {
+      delete root.dataset.top;
+      return;
+    }
+    const set = () => (window.scrollY < 24 ? (root.dataset.top = "") : delete root.dataset.top);
+    set();
+    window.addEventListener("scroll", set, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", set);
+      delete root.dataset.top;
+    };
+  }, [path]);
+  return null;
 }

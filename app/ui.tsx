@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { type Product, STOCK, gbp, unitLabel, variantsFor } from "@/lib/products";
+import { type Product, STOCK, money, unitLabel, variantsFor } from "@/lib/products";
 import { AddToOrder } from "./client";
 
 export function StockBadge({ p, withLead = false, className = "" }: { p: Product; withLead?: boolean; className?: string }) {
@@ -21,7 +21,7 @@ export function Price({ p, className = "" }: { p: Product; className?: string })
     <span className={`tabular-nums ${className}`}>
       <span className="font-semibold text-ink">
         {p.category === "machines" ? "From " : ""}
-        {gbp(p.price)}
+        {money(p.price)}
       </span>
       <span className="text-muted"> / {unitLabel(p)} ex. VAT</span>
     </span>
